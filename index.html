@@ -22,13 +22,16 @@ aside b{font:800 22px/1.25 Fraunces,Georgia,serif;color:var(--gold)}nav{display:
 .top{margin-top:32px;max-width:976px;width:calc(100% - 48px);padding:56px 44px 76px;border-radius:18px;background:linear-gradient(120deg,#0e1c33,#213f69);border-bottom:4px solid var(--gold)}.top h1{font-size:clamp(42px,6vw,72px);margin:0 0 18px;font-weight:800;color:#fff}.top p{max-width:520px;font-size:17px;color:#d5deec;margin:0}
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:48px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
-.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer}.btn.alt{background:none;color:var(--head)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
+.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:none;color:var(--head)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
 .list{display:grid;gap:16px}.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0e1c330f}.card img{width:240px;object-fit:cover}.body{padding:20px 24px}.body h3{margin:4px 0;font-size:22px}.body p{white-space:pre-line;color:var(--muted);margin:6px 0}.meta{font-size:12px;color:var(--muted)}.body a{color:var(--head);margin-right:14px}
 .link{background:none;border:0;padding:0;margin-right:14px;color:var(--head);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 .empty,.panel{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px}.empty{color:var(--muted);text-align:center;grid-column:1/-1}
 .honour{background:linear-gradient(135deg,#14294a,#0a1426);border-radius:18px;padding:36px}.honour h2{color:var(--gold)}.honour h2:after{background:#c8a65d55}.honour .card,.honour .empty{background:#ffffff0d;border-color:#d3b16a66;color:#d4dce8}.honour h3,.honour .body a,.honour .link{color:var(--gold)}.honour p,.honour .meta{color:#d4dce8}
 .values{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.values li{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.values h3{margin:0 0 8px;font-size:19px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.gallery-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.preview-box{margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.preview-box img{width:140px;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}label{font-size:13px;font-weight:600}.full{grid-column:1/-1}input,select,textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}textarea{min-height:100px}
 footer{margin-top:72px;padding:28px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .off{display:none!important}nav a[aria-current]{background:var(--gold);color:#101d32}
@@ -46,8 +49,8 @@ dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
     <nav>
       <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#activities">Activities</a>
       <a href="#achievements">Achievements</a>
+      <a href="#activities">Activities</a>
       <a href="#gallery">Media gallery</a>
       <a href="#admin" id="adminLink" hidden>Admin</a>
     </nav>
@@ -63,14 +66,27 @@ dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
 <div class="stats"><div><span class="num" id="nAll">0</span>Published posts</div><div><span class="num" id="nProj">0</span>Projects</div><div><span class="num" id="nWin">0</span>Achievements</div><div><span class="num">2026–2027</span>Academic year</div></div>
 <main class="in">
 <section id="about"><h2>Our mission</h2><p>Student leadership grows through meaningful action.</p><ul class="values"><li><h3>Participation</h3>Every student has a place to join in and contribute.</li><li><h3>Responsibility</h3>We lead by example and follow through on our work.</li><li><h3>Teamwork</h3>We work together to create positive change.</li></ul></section>
-<section id="activities"><h2>Latest activities</h2><div class="chips" id="chips"></div><div class="list" id="posts"></div></section>
 <section id="achievements"><div class="honour"><h2>Honour board</h2><div class="list" id="wins"></div></div></section>
-<section id="gallery"><h2>Media gallery</h2><div class="gallery" id="photos"></div></section>
+<section id="activities"><h2>Latest activities</h2><div class="chips" id="chips"></div><div class="list" id="posts"></div></section>
+<section id="gallery" class="off">
+  <div class="gallery-bar">
+    <h2 style="margin:0;flex:1">Media gallery</h2>
+    <a href="#home" class="btn alt" id="backFromGallery">Back to Home</a>
+  </div>
+  <div class="gallery" id="photos"></div>
+</section>
 <section id="admin" hidden><h2 id="formTitle">Create a post</h2><form class="panel" id="form"><div class="fields">
 <label>Title<input id="title" required maxlength="120"></label>
 <label>Category<select id="category"><option>Activity</option><option>Project</option><option>Competition</option><option>Achievement</option><option>Announcement</option></select></label>
 <label class="full">Description<textarea id="description" required maxlength="3000"></textarea></label>
-<label>Date<input id="date" type="date"></label><label>Photo<input id="image" type="file" accept="image/*"></label>
+<label>Date<input id="date" type="date"></label>
+<div>
+  <label>Photo<input id="image" type="file" accept="image/*"></label>
+  <div class="preview-box" id="previewBox" hidden>
+    <img id="previewImg" alt="Selected photo preview">
+    <button type="button" class="btn alt" id="removeImg">Remove photo</button>
+  </div>
+</div>
 <label class="full">Video link (optional, starts with https://)<input id="video" type="url" maxlength="500"></label>
 </div><p><button type="button" class="btn" id="save">Publish post</button> <button type="reset" class="btn alt">Clear</button></p><div class="meta" id="status" role="status"></div></form></section>
 </main>
@@ -111,8 +127,19 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-let items = [], editing = null, filter = 'All', admin = false, loadText = 'Loading posts…';
+let items = [], editing = null, filter = 'All', admin = false, loadText = 'Loading posts…', currentImageData = '';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+function setPreview(src) {
+  currentImageData = src || '';
+  if (currentImageData) {
+    $('previewImg').src = currentImageData;
+    $('previewBox').hidden = false;
+  } else {
+    $('previewImg').removeAttribute('src');
+    $('previewBox').hidden = true;
+  }
+}
 
 function card(x) {
   return `<article class="card">
@@ -157,6 +184,25 @@ function shrink(file) {
   });
 }
 
+$('image').onchange = async () => {
+  const file = $('image').files[0];
+  if (!file) {
+    if (!editing) setPreview('');
+    return;
+  }
+  try {
+    const shrunk = await shrink(file);
+    setPreview(shrunk);
+  } catch {
+    $('status').textContent = 'Could not preview this image.';
+  }
+};
+
+$('removeImg').onclick = () => {
+  $('image').value = '';
+  setPreview('');
+};
+
 onAuthStateChanged(auth, user => {
   admin = !!(user && user.email === OWNER_EMAIL);
   $('admin').hidden = !admin;
@@ -165,6 +211,7 @@ onAuthStateChanged(auth, user => {
   $('logoutBtn').hidden = !admin;
   if (!admin && location.hash === '#admin') location.hash = 'home';
   render();
+  route();
 });
 
 onSnapshot(collection(db, 'posts'), snapshot => {
@@ -185,17 +232,19 @@ $('save').onclick = async () => {
     const old = items.find(x => x.id === editing);
     const file = $('image').files[0];
     const id = editing || 'p' + Date.now();
+    const imgData = file ? await shrink(file) : currentImageData;
     const post = {
       title: $('title').value.trim(),
       category: $('category').value,
       description: $('description').value.trim(),
       date: $('date').value,
       video: $('video').value.trim(),
-      image: file ? await shrink(file) : (old?.image || ''),
+      image: imgData || '',
       created: old?.created || Date.now()
     };
     await setDoc(doc(db, 'posts', id), post);
     $('form').reset();
+    setPreview('');
     $('status').textContent = 'Published successfully.';
   } catch (e) {
     $('status').textContent = 'Permission denied or image too large.';
@@ -209,6 +258,7 @@ $('form').onreset = () => {
   $('formTitle').textContent = 'Create a post';
   $('save').textContent = 'Publish post';
   $('status').textContent = '';
+  setPreview('');
 };
 
 document.addEventListener('click', async e => {
@@ -221,6 +271,7 @@ document.addEventListener('click', async e => {
     $('form').reset();
     editing = x.id;
     ['title', 'category', 'description', 'date', 'video'].forEach(k => $(k).value = x[k] || '');
+    setPreview(x.image || '');
     $('formTitle').textContent = 'Edit post';
     $('save').textContent = 'Save changes';
     location.hash = 'admin';
@@ -257,13 +308,19 @@ $('loginForm').onsubmit = async e => {
 function route() {
   let v = location.hash.slice(1);
   if (v === 'admin' && !admin) v = 'home';
-  const isAdmin = v === 'admin';
   if (!['about', 'activities', 'achievements', 'gallery', 'admin'].includes(v)) v = 'home';
-  document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', isAdmin));
-  document.querySelectorAll('main>section').forEach(e => e.classList.toggle('off', (e.id === 'admin') !== isAdmin));
+  const isAdmin = v === 'admin';
+  const isGallery = v === 'gallery';
+  const isolated = isAdmin || isGallery;
+  document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', isolated));
+  document.querySelectorAll('main>section').forEach(sec => {
+    if (isAdmin) sec.classList.toggle('off', sec.id !== 'admin');
+    else if (isGallery) sec.classList.toggle('off', sec.id !== 'gallery');
+    else sec.classList.toggle('off', sec.id === 'admin' || sec.id === 'gallery');
+  });
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (isAdmin || v === 'home') scrollTo({ top: 0, behavior: 'instant' });
-  else $(v).scrollIntoView();
+  if (isolated || v === 'home') scrollTo({ top: 0, behavior: 'instant' });
+  else $(v)?.scrollIntoView();
 }
 addEventListener('hashchange', route);
 render();
