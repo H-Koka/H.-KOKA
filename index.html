@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Student Union Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0e1c33;--gold:#c8a65d;--paper:#f4f6fa;--card:#fff;--ink:#172338;--head:#101d32;--muted:#5f6b7f;--line:#dfe4ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0d1523;--card:#162236;--ink:#e6ebf3;--head:#ead3a0;--muted:#a3afc2;--line:#2a3953}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#0d1523;--card:#162236;--ink:#e6ebf3;--head:#ead3a0;--muted:#a3afc2;--line:#2a3953}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Manrope,Arial,sans-serif}
+h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;color:var(--head);line-height:1.15}
+aside{position:fixed;top:0;bottom:0;left:0;width:240px;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(32px + env(safe-area-inset-top,0px)) 24px 24px;border-right:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+.aside-top{display:flex;flex-direction:column;gap:28px}
+aside b{font:800 22px/1.25 Fraunces,Georgia,serif;color:var(--gold)}nav{display:flex;flex-direction:column;gap:4px}nav a{color:#e9edf4;text-decoration:none;padding:9px 12px;border-radius:6px}nav a:hover{background:#ffffff14;color:var(--gold)}
+.auth-box{border-top:1px solid #ffffff1a;padding-top:16px}
+.auth-btn{width:100%;background:#ffffff12;color:#e9edf4;border:1px solid #ffffff26;border-radius:8px;padding:8px 12px;font:600 13px Manrope,Arial,sans-serif;cursor:pointer;text-align:left}
+.auth-btn:hover{border-color:var(--gold);color:var(--gold)}
+.page{margin-left:240px;min-height:100vh}.in{max-width:1040px;margin:auto;padding:0 32px}
+.top{margin-top:32px;max-width:976px;width:calc(100% - 48px);padding:56px 44px 76px;border-radius:18px;background:linear-gradient(120deg,#0e1c33,#213f69);border-bottom:4px solid var(--gold)}.top h1{font-size:clamp(42px,6vw,72px);margin:0 0 18px;font-weight:800;color:#fff}.top p{max-width:520px;font-size:17px;color:#d5deec;margin:0}
+.stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
+main>section{padding-top:48px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
+.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer}.btn.alt{background:none;color:var(--head)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
+.list{display:grid;gap:16px}.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0e1c330f}.card img{width:240px;object-fit:cover}.body{padding:20px 24px}.body h3{margin:4px 0;font-size:22px}.body p{white-space:pre-line;color:var(--muted);margin:6px 0}.meta{font-size:12px;color:var(--muted)}.body a{color:var(--head);margin-right:14px}
+.link{background:none;border:0;padding:0;margin-right:14px;color:var(--head);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+.empty,.panel{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px}.empty{color:var(--muted);text-align:center;grid-column:1/-1}
+.honour{background:linear-gradient(135deg,#14294a,#0a1426);border-radius:18px;padding:36px}.honour h2{color:var(--gold)}.honour h2:after{background:#c8a65d55}.honour .card,.honour .empty{background:#ffffff0d;border-color:#d3b16a66;color:#d4dce8}.honour h3,.honour .body a,.honour .link{color:var(--gold)}.honour p,.honour .meta{color:#d4dce8}
+.values{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.values li{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.values h3{margin:0 0 8px;font-size:19px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}label{font-size:13px;font-weight:600}.full{grid-column:1/-1}input,select,textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}textarea{min-height:100px}
+footer{margin-top:72px;padding:28px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.off{display:none!important}nav a[aria-current]{background:var(--gold);color:#101d32}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:28px;max-width:380px;width:90%;box-shadow:0 20px 50px #00000040}
+dialog::backdrop{background:#0a142699;backdrop-filter:blur(4px)}
+dialog h3{margin:0 0 16px;font-size:22px}
+dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
+@media(max-width:800px){aside{position:static;width:auto;border-right:0;border-bottom:3px solid var(--gold);gap:12px}.aside-top{gap:12px}nav{flex-direction:row;flex-wrap:wrap}.auth-box{border-top:0;padding-top:0}.page{margin:0}.in{padding:0 18px}.top{padding:36px 22px 60px;width:calc(100% - 24px);margin-top:14px}.stats{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}.card{flex-direction:column}.card img{width:100%;height:180px}.values{grid-template-columns:1fr}.honour{padding:22px}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="aside-top">
+    <b>5th District<br>Student Union</b>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#activities">Activities</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#gallery">Media gallery</a>
+      <a href="#admin" id="adminLink" hidden>Admin</a>
+    </nav>
+  </div>
+  <div class="auth-box">
+    <button type="button" class="auth-btn" id="loginOpenBtn">Owner Login</button>
+    <button type="button" class="auth-btn" id="logoutBtn" hidden>Sign Out (Admin)</button>
+  </div>
+</aside>
+
+<div class="page">
+<div class="in top"><h1>Student<br>Union</h1><p>Fifth District Schools, Secondary Stage. A space to document our initiatives, celebrate student leadership and share the work of our Executive Board.</p></div>
+<div class="stats"><div><span class="num" id="nAll">0</span>Published posts</div><div><span class="num" id="nProj">0</span>Projects</div><div><span class="num" id="nWin">0</span>Achievements</div><div><span class="num">2026–2027</span>Academic year</div></div>
+<main class="in">
+<section id="about"><h2>Our mission</h2><p>Student leadership grows through meaningful action.</p><ul class="values"><li><h3>Participation</h3>Every student has a place to join in and contribute.</li><li><h3>Responsibility</h3>We lead by example and follow through on our work.</li><li><h3>Teamwork</h3>We work together to create positive change.</li></ul></section>
+<section id="activities"><h2>Latest activities</h2><div class="chips" id="chips"></div><div class="list" id="posts"></div></section>
+<section id="achievements"><div class="honour"><h2>Honour board</h2><div class="list" id="wins"></div></div></section>
+<section id="gallery"><h2>Media gallery</h2><div class="gallery" id="photos"></div></section>
+<section id="admin" hidden><h2 id="formTitle">Create a post</h2><form class="panel" id="form"><div class="fields">
+<label>Title<input id="title" required maxlength="120"></label>
+<label>Category<select id="category"><option>Activity</option><option>Project</option><option>Competition</option><option>Achievement</option><option>Announcement</option></select></label>
+<label class="full">Description<textarea id="description" required maxlength="3000"></textarea></label>
+<label>Date<input id="date" type="date"></label><label>Photo<input id="image" type="file" accept="image/*"></label>
+<label class="full">Video link (optional, starts with https://)<input id="video" type="url" maxlength="500"></label>
+</div><p><button type="button" class="btn" id="save">Publish post</button> <button type="reset" class="btn alt">Clear</button></p><div class="meta" id="status" role="status"></div></form></section>
+</main>
+<footer>H5 Student Union, Fifth District Schools. Leadership, creativity, impact.</footer>
+</div>
+
+<dialog id="loginModal">
+  <form id="loginForm" autocomplete="off">
+    <h3>Owner Sign In</h3>
+    <div class="fields">
+      <label>Email<input id="loginEmail" type="email" placeholder="Enter admin email" autocomplete="off" required></label>
+      <label>Password<input id="loginPass" type="password" placeholder="Enter password" autocomplete="new-password" required></label>
+    </div>
+    <p style="margin:0"><button type="submit" class="btn" id="loginSubmit">Sign In</button> <button type="button" class="btn alt" id="loginCancel">Cancel</button></p>
+    <div class="meta" id="loginStatus" style="margin-top:10px;color:#d9534f"></div>
+  </form>
+</dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCV2ej1EYRMz5-DR88kvXiEGgjcecfndcQ",
+  authDomain: "koka-f60a5.firebaseapp.com",
+  projectId: "koka-f60a5",
+  storageBucket: "koka-f60a5.firebasestorage.app",
+  messagingSenderId: "383399182178",
+  appId: "1:383399182178:web:162ca819e9933c283ff63b",
+  measurementId: "G-EPPW6YTQLP"
+};
+
+const OWNER_EMAIL = "hussienkoka7@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+let items = [], editing = null, filter = 'All', admin = false, loadText = 'Loading posts…';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+function card(x) {
+  return `<article class="card">
+    ${/^data:image\//.test(x.image) ? `<img src="${esc(x.image)}" alt="${esc(x.title)}">` : ''}
+    <div class="body">
+      <div class="meta">${esc(x.category)}${x.date ? ', ' + esc(x.date) : ''}</div>
+      <h3>${esc(x.title)}</h3>
+      <p>${esc(x.description)}</p>
+      ${/^https:\/\//.test(x.video) ? `<a href="${esc(x.video)}" target="_blank" rel="noopener">Watch video</a>` : ''}
+      ${admin ? `<button class="link" data-edit="${esc(x.id)}">Edit</button><button class="link" data-del="${esc(x.id)}">Delete</button>` : ''}
+    </div>
+  </article>`;
+}
+
+const empty = t => `<div class="panel empty">${loadText || t}</div>`;
+
+function render() {
+  const all = [...items].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.created - a.created);
+  const isWin = x => x.category === 'Achievement' || x.category === 'Competition';
+  $('nAll').textContent = all.length;
+  $('nProj').textContent = all.filter(x => x.category === 'Project').length;
+  $('nWin').textContent = all.filter(x => x.category === 'Achievement').length;
+  $('chips').innerHTML = ['All', 'Activity', 'Project', 'Competition', 'Achievement', 'Announcement']
+    .map(c => `<button class="btn alt" aria-pressed="${c === filter}" data-f="${c}">${c}</button>`).join('');
+  $('posts').innerHTML = all.filter(x => filter === 'All' || x.category === filter).map(card).join('') || empty('No posts here yet.');
+  $('wins').innerHTML = all.filter(isWin).map(card).join('') || empty('Achievements will appear here.');
+  $('photos').innerHTML = all.filter(x => /^data:image\//.test(x.image)).map(x => `<img src="${esc(x.image)}" alt="${esc(x.title)}">`).join('') || empty('Photos from published posts will appear here.');
+}
+
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = img.width * k; c.height = img.height * k;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', .65));
+    };
+    img.onerror = no;
+    img.src = url;
+  });
+}
+
+onAuthStateChanged(auth, user => {
+  admin = !!(user && user.email === OWNER_EMAIL);
+  $('admin').hidden = !admin;
+  $('adminLink').hidden = !admin;
+  $('loginOpenBtn').hidden = admin;
+  $('logoutBtn').hidden = !admin;
+  if (!admin && location.hash === '#admin') location.hash = 'home';
+  render();
+});
+
+onSnapshot(collection(db, 'posts'), snapshot => {
+  items = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
+  loadText = '';
+  render();
+}, () => {
+  loadText = 'Could not load posts. Check Firestore rules.';
+  render();
+});
+
+$('save').onclick = async () => {
+  if (!admin) return;
+  if (!$('form').reportValidity()) return;
+  $('save').disabled = true;
+  $('status').textContent = 'Publishing…';
+  try {
+    const old = items.find(x => x.id === editing);
+    const file = $('image').files[0];
+    const id = editing || 'p' + Date.now();
+    const post = {
+      title: $('title').value.trim(),
+      category: $('category').value,
+      description: $('description').value.trim(),
+      date: $('date').value,
+      video: $('video').value.trim(),
+      image: file ? await shrink(file) : (old?.image || ''),
+      created: old?.created || Date.now()
+    };
+    await setDoc(doc(db, 'posts', id), post);
+    $('form').reset();
+    $('status').textContent = 'Published successfully.';
+  } catch (e) {
+    $('status').textContent = 'Permission denied or image too large.';
+  }
+  $('save').disabled = false;
+};
+
+$('form').onsubmit = e => e.preventDefault();
+$('form').onreset = () => {
+  editing = null;
+  $('formTitle').textContent = 'Create a post';
+  $('save').textContent = 'Publish post';
+  $('status').textContent = '';
+};
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.f) { filter = d.f; render(); }
+  if (d.edit && admin) {
+    const x = items.find(i => i.id === d.edit);
+    $('form').reset();
+    editing = x.id;
+    ['title', 'category', 'description', 'date', 'video'].forEach(k => $(k).value = x[k] || '');
+    $('formTitle').textContent = 'Edit post';
+    $('save').textContent = 'Save changes';
+    location.hash = 'admin';
+  }
+  if (d.del && admin) {
+    if (b.textContent === 'Delete') { b.textContent = 'Click again to delete'; return; }
+    try { await deleteDoc(doc(db, 'posts', d.del)); } catch (err) { b.textContent = 'Delete failed'; }
+  }
+});
+
+$('loginOpenBtn').onclick = () => { $('loginForm').reset(); $('loginStatus').textContent = ''; $('loginModal').showModal(); };
+$('loginCancel').onclick = () => { $('loginForm').reset(); $('loginModal').close(); };
+$('logoutBtn').onclick = () => signOut(auth);
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  $('loginSubmit').disabled = true;
+  $('loginStatus').textContent = '';
+  try {
+    const cred = await signInWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPass').value);
+    if (cred.user.email !== OWNER_EMAIL) {
+      await signOut(auth);
+      $('loginStatus').textContent = 'Unauthorized account.';
+    } else {
+      $('loginForm').reset();
+      $('loginModal').close();
+      location.hash = 'admin';
+    }
+  } catch (err) {
+    $('loginStatus').textContent = 'Invalid email or password.';
+  }
+  $('loginSubmit').disabled = false;
+};
+
+function route() {
+  let v = location.hash.slice(1);
+  if (v === 'admin' && !admin) v = 'home';
+  const isAdmin = v === 'admin';
+  if (!['about', 'activities', 'achievements', 'gallery', 'admin'].includes(v)) v = 'home';
+  document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', isAdmin));
+  document.querySelectorAll('main>section').forEach(e => e.classList.toggle('off', (e.id === 'admin') !== isAdmin));
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (isAdmin || v === 'home') scrollTo({ top: 0, behavior: 'instant' });
+  else $(v).scrollIntoView();
+}
+addEventListener('hashchange', route);
+render();
+route();
+</script>
+</body>
+</html>
