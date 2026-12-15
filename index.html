@@ -9,37 +9,74 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0d1523;--card:#162236;--ink:#e6ebf3;--head:#ead3a0;--muted:#a3afc2;--line:#2a3953}}
 :root[data-theme=dark]{color-scheme:dark;--paper:#0d1523;--card:#162236;--ink:#e6ebf3;--head:#ead3a0;--muted:#a3afc2;--line:#2a3953}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:auto;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Manrope,Arial,sans-serif}
 h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;color:var(--head);line-height:1.15}
-aside{position:fixed;top:0;bottom:0;left:0;width:240px;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(32px + env(safe-area-inset-top,0px)) 24px 24px;border-right:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+aside{position:fixed;top:0;bottom:0;left:0;width:240px;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(32px + env(safe-area-inset-top,0px)) 24px 24px;border-right:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between;z-index:10}
 .aside-top{display:flex;flex-direction:column;gap:28px}
 aside b{font:800 22px/1.25 Fraunces,Georgia,serif;color:var(--gold)}nav{display:flex;flex-direction:column;gap:4px}nav a{color:#e9edf4;text-decoration:none;padding:9px 12px;border-radius:6px}nav a:hover{background:#ffffff14;color:var(--gold)}
 .auth-box{border-top:1px solid #ffffff1a;padding-top:16px}
 .auth-btn{width:100%;background:#ffffff12;color:#e9edf4;border:1px solid #ffffff26;border-radius:8px;padding:8px 12px;font:600 13px Manrope,Arial,sans-serif;cursor:pointer;text-align:left}
 .auth-btn:hover{border-color:var(--gold);color:var(--gold)}
-.page{margin-left:240px;min-height:100vh}.in{max-width:1040px;margin:auto;padding:0 32px}
+.page{margin-left:240px;min-height:100vh;display:flex;flex-direction:column}.in{max-width:1040px;width:100%;margin:auto;padding:0 32px}
+main.in{flex:1}
 .top{margin-top:32px;max-width:976px;width:calc(100% - 48px);padding:56px 44px 76px;border-radius:18px;background:linear-gradient(120deg,#0e1c33,#213f69);border-bottom:4px solid var(--gold)}.top h1{font-size:clamp(42px,6vw,72px);margin:0 0 18px;font-weight:800;color:#fff}.top p{max-width:520px;font-size:17px;color:#d5deec;margin:0}
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
-main>section{padding-top:48px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
-.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:none;color:var(--head)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
-.list{display:grid;gap:16px}.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0e1c330f}.card img{width:240px;object-fit:cover}.body{padding:20px 24px}.body h3{margin:4px 0;font-size:22px}.body p{white-space:pre-line;color:var(--muted);margin:6px 0}.meta{font-size:12px;color:var(--muted)}.body a{color:var(--head);margin-right:14px}
+main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
+.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
+.list{display:grid;gap:16px}.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0e1c330f;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px #0e1c331c;border-color:var(--gold)}
+.card-media{position:relative;width:240px;flex-shrink:0;display:flex}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.img-badge{position:absolute;bottom:10px;right:10px;background:#0a1426d9;color:var(--gold);border:1px solid #c8a65d80;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800}
+.body{padding:20px 24px;flex:1}.body h3{margin:4px 0;font-size:22px}.body p{white-space:pre-line;color:var(--muted);margin:6px 0}.meta{font-size:12px;color:var(--muted)}.body a{color:var(--head);margin-right:14px}
 .link{background:none;border:0;padding:0;margin-right:14px;color:var(--head);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 .empty,.panel{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px}.empty{color:var(--muted);text-align:center;grid-column:1/-1}
 .honour{background:linear-gradient(135deg,#14294a,#0a1426);border-radius:18px;padding:36px}.honour h2{color:var(--gold)}.honour h2:after{background:#c8a65d55}.honour .card,.honour .empty{background:#ffffff0d;border-color:#d3b16a66;color:#d4dce8}.honour h3,.honour .body a,.honour .link{color:var(--gold)}.honour p,.honour .meta{color:#d4dce8}
+
+/* Spotlight highlight on first honour item without numbers */
+.honour .card.spotlight{background:linear-gradient(135deg,#c8a65d24,#ffffff12);border-color:var(--gold);box-shadow:0 12px 30px #c8a65d22}
+.spotlight-tag{display:inline-block;background:var(--gold);color:#101d32;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:20px;margin-right:8px;vertical-align:middle}
+
 .values{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.values li{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.values h3{margin:0 0 8px;font-size:19px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-.gallery-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap}
-.preview-box{margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.preview-box img{width:140px;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+.gallery img:hover{transform:scale(1.02);border-color:var(--gold)}
+.section-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+
+/* Multi-image preview grid in Admin */
+.preview-grid{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px}
+.preview-item{position:relative;width:110px;height:86px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.preview-item img{width:100%;height:100%;object-fit:cover}
+.preview-del{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:#0a1426cc;color:#fff;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.preview-del:hover{background:#d9534f}
+
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}label{font-size:13px;font-weight:600}.full{grid-column:1/-1}input,select,textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}textarea{min-height:100px}
 footer{margin-top:72px;padding:28px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .off{display:none!important}nav a[aria-current]{background:var(--gold);color:#101d32}
+
+/* Modals */
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:28px;max-width:380px;width:90%;box-shadow:0 20px 50px #00000040}
 dialog::backdrop{background:#0a142699;backdrop-filter:blur(4px)}
 dialog h3{margin:0 0 16px;font-size:22px}
 dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
-@media(max-width:800px){aside{position:static;width:auto;border-right:0;border-bottom:3px solid var(--gold);gap:12px}.aside-top{gap:12px}nav{flex-direction:row;flex-wrap:wrap}.auth-box{border-top:0;padding-top:0}.page{margin:0}.in{padding:0 18px}.top{padding:36px 22px 60px;width:calc(100% - 24px);margin-top:14px}.stats{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}.card{flex-direction:column}.card img{width:100%;height:180px}.values{grid-template-columns:1fr}.honour{padding:22px}}
+
+/* Post / Photo Viewer Modal */
+dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overscroll-behavior:contain}
+.view-img{width:100%;max-height:340px;object-fit:contain;background:#0a1426;display:block}
+.photo-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 24px 0}
+.view-thumbs{display:flex;gap:8px;padding:10px 24px 0;overflow-x:auto}
+.view-thumbs img{width:64px;height:52px;object-fit:cover;border-radius:8px;border:2px solid transparent;opacity:.65;cursor:pointer;flex-shrink:0;transition:opacity .15s,border-color .15s}
+.view-thumbs img.active,.view-thumbs img:hover{opacity:1;border-color:var(--gold)}
+.view-body{padding:18px 28px 26px}
+.view-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.view-body h3{margin:4px 0 12px;font-size:26px}
+.view-body p{white-space:pre-line;color:var(--ink);margin:0 0 18px;font-size:15.5px;overflow-wrap:anywhere}
+.view-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.post-nav{display:flex;gap:8px;flex-wrap:wrap}
+.close-x{background:var(--paper);border:1px solid var(--line);color:var(--head);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.close-x:hover{border-color:var(--gold);color:var(--gold)}
+
+@media(max-width:800px){aside{position:static;width:auto;border-right:0;border-bottom:3px solid var(--gold);gap:12px}.aside-top{gap:12px}nav{flex-direction:row;flex-wrap:wrap}.auth-box{border-top:0;padding-top:0}.page{margin:0}.in{padding:0 18px}.top{padding:36px 22px 60px;width:calc(100% - 24px);margin-top:14px}.stats{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}.card{flex-direction:column}.card-media{width:100%;height:190px}.values{grid-template-columns:1fr}.honour{padding:22px}.view-body{padding:18px 20px}.view-thumbs,.photo-nav{padding:10px 20px 0}}
 </style>
 </head>
 <body>
@@ -48,7 +85,6 @@ dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
     <b>5th District<br>Student Union</b>
     <nav>
       <a href="#home">Home</a>
-      <a href="#about">About</a>
       <a href="#achievements">Achievements</a>
       <a href="#activities">Activities</a>
       <a href="#gallery">Media gallery</a>
@@ -65,34 +101,49 @@ dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
 <div class="in top"><h1>Student<br>Union</h1><p>Fifth District Schools, Secondary Stage. A space to document our initiatives, celebrate student leadership and share the work of our Executive Board.</p></div>
 <div class="stats"><div><span class="num" id="nAll">0</span>Published posts</div><div><span class="num" id="nProj">0</span>Projects</div><div><span class="num" id="nWin">0</span>Achievements</div><div><span class="num">2026–2027</span>Academic year</div></div>
 <main class="in">
-<section id="about"><h2>Our mission</h2><p>Student leadership grows through meaningful action.</p><ul class="values"><li><h3>Participation</h3>Every student has a place to join in and contribute.</li><li><h3>Responsibility</h3>We lead by example and follow through on our work.</li><li><h3>Teamwork</h3>We work together to create positive change.</li></ul></section>
-<section id="achievements"><div class="honour"><h2>Honour board</h2><div class="list" id="wins"></div></div></section>
-<section id="activities"><h2>Latest activities</h2><div class="chips" id="chips"></div><div class="list" id="posts"></div></section>
-<section id="gallery" class="off">
-  <div class="gallery-bar">
-    <h2 style="margin:0;flex:1">Media gallery</h2>
-    <a href="#home" class="btn alt" id="backFromGallery">Back to Home</a>
+<section id="about">
+  <div class="section-bar"><h2 style="margin:0;flex:1">Our mission</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
+  <p>Student leadership grows through meaningful action.</p>
+  <ul class="values">
+    <li><h3>Participation</h3>Every student has a place to join in and contribute.</li>
+    <li><h3>Responsibility</h3>We lead by example and follow through on our work.</li>
+    <li><h3>Teamwork</h3>We work together to create positive change.</li>
+  </ul>
+</section>
+<section id="achievements">
+  <div class="honour">
+    <div class="section-bar"><h2 style="margin:0;flex:1">Honour board</h2><a href="#home" class="btn alt back-home" style="color:var(--gold);border-color:#d3b16a66">Back to Home</a></div>
+    <div class="list" id="wins"></div>
   </div>
+</section>
+<section id="activities">
+  <div class="section-bar"><h2 style="margin:0;flex:1">Latest activities</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="posts"></div>
+</section>
+<section id="gallery" class="off">
+  <div class="section-bar"><h2 style="margin:0;flex:1">Media gallery</h2><a href="#home" class="btn alt back-home" id="backFromGallery">Back to Home</a></div>
   <div class="gallery" id="photos"></div>
 </section>
-<section id="admin" hidden><h2 id="formTitle">Create a post</h2><form class="panel" id="form"><div class="fields">
+<section id="admin" hidden>
+  <div class="section-bar"><h2 id="formTitle" style="margin:0;flex:1">Create a post</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
+  <form class="panel" id="form"><div class="fields">
 <label>Title<input id="title" required maxlength="120"></label>
 <label>Category<select id="category"><option>Activity</option><option>Project</option><option>Competition</option><option>Achievement</option><option>Announcement</option></select></label>
 <label class="full">Description<textarea id="description" required maxlength="3000"></textarea></label>
 <label>Date<input id="date" type="date"></label>
-<div>
-  <label>Photo<input id="image" type="file" accept="image/*"></label>
-  <div class="preview-box" id="previewBox" hidden>
-    <img id="previewImg" alt="Selected photo preview">
-    <button type="button" class="btn alt" id="removeImg">Remove photo</button>
-  </div>
+<div class="full">
+  <label>Photos (you can select multiple)<input id="image" type="file" accept="image/*" multiple></label>
+  <div class="preview-grid" id="previewBox" hidden></div>
 </div>
 <label class="full">Video link (optional, starts with https://)<input id="video" type="url" maxlength="500"></label>
-</div><p><button type="button" class="btn" id="save">Publish post</button> <button type="reset" class="btn alt">Clear</button></p><div class="meta" id="status" role="status"></div></form></section>
+</div><p><button type="button" class="btn" id="save">Publish post</button> <button type="reset" class="btn alt">Clear</button></p><div class="meta" id="status" role="status"></div></form>
+</section>
 </main>
 <footer>5th District Student Union, Fifth District Schools. Leadership, creativity, impact.</footer>
 </div>
 
+<!-- Login Modal -->
 <dialog id="loginModal">
   <form id="loginForm" autocomplete="off">
     <h3>Owner Sign In</h3>
@@ -103,6 +154,34 @@ dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
     <p style="margin:0"><button type="submit" class="btn" id="loginSubmit">Sign In</button> <button type="button" class="btn alt" id="loginCancel">Cancel</button></p>
     <div class="meta" id="loginStatus" style="margin-top:10px;color:#d9534f"></div>
   </form>
+</dialog>
+
+<!-- Details / Photo Viewer Modal -->
+<dialog id="viewModal">
+  <img id="viewImg" class="view-img" alt="" hidden>
+  <div id="photoNav" class="photo-nav" hidden>
+    <button type="button" class="btn alt sm" id="prevPhoto">Prev photo</button>
+    <button type="button" class="btn alt sm" id="nextPhoto">Next photo</button>
+  </div>
+  <div id="viewThumbs" class="view-thumbs" hidden></div>
+  <div class="view-body">
+    <div class="view-top">
+      <div class="meta" id="viewMeta"></div>
+      <button type="button" class="close-x" id="viewClose" aria-label="Close">&times;</button>
+    </div>
+    <h3 id="viewTitle"></h3>
+    <p id="viewDesc"></p>
+    <div class="view-footer">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a id="viewVideo" class="btn" target="_blank" rel="noopener" hidden>Watch video</a>
+        <button type="button" class="btn alt" id="viewCloseBtn">Close</button>
+      </div>
+      <div class="post-nav" id="postNav">
+        <button type="button" class="btn alt sm" id="prevPost">Previous post</button>
+        <button type="button" class="btn alt sm" id="nextPost">Next post</button>
+      </div>
+    </div>
+  </div>
 </dialog>
 
 <script type="module">
@@ -127,25 +206,45 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-let items = [], editing = null, filter = 'All', admin = false, loadText = 'Loading posts…', currentImageData = '';
+let items = [], editing = null, filter = 'All', admin = false, loadText = 'Loading posts…', currentImages = [];
+let modalPostId = null, modalPhotoIdx = 0;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
-function setPreview(src) {
-  currentImageData = src || '';
-  if (currentImageData) {
-    $('previewImg').src = currentImageData;
-    $('previewBox').hidden = false;
-  } else {
-    $('previewImg').removeAttribute('src');
-    $('previewBox').hidden = true;
-  }
+function getPostImages(x) {
+  const arr = Array.isArray(x.images) ? x.images : (x.image ? [x.image] : []);
+  return arr.filter(src => /^data:image\//.test(src));
 }
 
-function card(x) {
-  return `<article class="card">
-    ${/^data:image\//.test(x.image) ? `<img src="${esc(x.image)}" alt="${esc(x.title)}">` : ''}
+function getSortedPosts() {
+  return [...items].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.created - a.created);
+}
+
+function renderPreviews() {
+  const box = $('previewBox');
+  if (!currentImages.length) {
+    box.innerHTML = '';
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = currentImages.map((src, idx) => `
+    <div class="preview-item">
+      <img src="${esc(src)}" alt="Photo ${idx + 1}">
+      <button type="button" class="preview-del" data-rm-img="${idx}" aria-label="Remove photo">&times;</button>
+    </div>
+  `).join('');
+}
+
+function card(x, isSpotlight = false) {
+  const imgs = getPostImages(x);
+  return `<article class="card${isSpotlight ? ' spotlight' : ''}" data-open="${esc(x.id)}">
+    ${imgs.length ? `
+      <div class="card-media">
+        <img src="${esc(imgs[0])}" alt="${esc(x.title)}">
+        ${imgs.length > 1 ? `<span class="img-badge">+${imgs.length - 1}</span>` : ''}
+      </div>` : ''}
     <div class="body">
-      <div class="meta">${esc(x.category)}${x.date ? ', ' + esc(x.date) : ''}</div>
+      <div class="meta">${isSpotlight ? `<span class="spotlight-tag">Spotlight</span>` : ''}${esc(x.category)}${x.date ? ', ' + esc(x.date) : ''}</div>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.description)}</p>
       ${/^https:\/\//.test(x.video) ? `<a href="${esc(x.video)}" target="_blank" rel="noopener">Watch video</a>` : ''}
@@ -157,27 +256,118 @@ function card(x) {
 const empty = t => `<div class="panel empty">${loadText || t}</div>`;
 
 function render() {
-  const all = [...items].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.created - a.created);
+  const all = getSortedPosts();
   const isWin = x => x.category === 'Achievement' || x.category === 'Competition';
+  const winsList = all.filter(isWin);
+
   $('nAll').textContent = all.length;
   $('nProj').textContent = all.filter(x => x.category === 'Project').length;
   $('nWin').textContent = all.filter(x => x.category === 'Achievement').length;
   $('chips').innerHTML = ['All', 'Activity', 'Project', 'Competition', 'Achievement', 'Announcement']
     .map(c => `<button class="btn alt" aria-pressed="${c === filter}" data-f="${c}">${c}</button>`).join('');
-  $('posts').innerHTML = all.filter(x => filter === 'All' || x.category === filter).map(card).join('') || empty('No posts here yet.');
-  $('wins').innerHTML = all.filter(isWin).map(card).join('') || empty('Achievements will appear here.');
-  $('photos').innerHTML = all.filter(x => /^data:image\//.test(x.image)).map(x => `<img src="${esc(x.image)}" alt="${esc(x.title)}">`).join('') || empty('Photos from published posts will appear here.');
+  $('posts').innerHTML = all.filter(x => filter === 'All' || x.category === filter).map(x => card(x, false)).join('') || empty('No posts here yet.');
+  $('wins').innerHTML = winsList.map((x, i) => card(x, i === 0)).join('') || empty('Achievements will appear here.');
+
+  const galleryHtml = all.flatMap(x =>
+    getPostImages(x).map((src, idx) =>
+      `<img src="${esc(src)}" alt="${esc(x.title)}" data-open="${esc(x.id)}" data-idx="${idx}">`
+    )
+  ).join('');
+  $('photos').innerHTML = galleryHtml || empty('Photos from published posts will appear here.');
 }
+
+function setActiveModalImage(imgs, idx, title) {
+  if (!imgs.length) {
+    $('viewImg').removeAttribute('src');
+    $('viewImg').hidden = true;
+    $('photoNav').hidden = true;
+    $('viewThumbs').innerHTML = '';
+    $('viewThumbs').hidden = true;
+    return;
+  }
+  modalPhotoIdx = Math.max(0, Math.min(idx, imgs.length - 1));
+  $('viewImg').src = imgs[modalPhotoIdx];
+  $('viewImg').alt = title || '';
+  $('viewImg').hidden = false;
+
+  const hasMultiple = imgs.length > 1;
+  $('photoNav').hidden = !hasMultiple;
+  $('prevPhoto').disabled = modalPhotoIdx === 0;
+  $('nextPhoto').disabled = modalPhotoIdx === imgs.length - 1;
+
+  if (hasMultiple) {
+    $('viewThumbs').innerHTML = imgs.map((src, i) =>
+      `<img src="${esc(src)}" alt="Photo ${i + 1}" data-thumb="${i}" class="${i === modalPhotoIdx ? 'active' : ''}">`
+    ).join('');
+    $('viewThumbs').hidden = false;
+  } else {
+    $('viewThumbs').innerHTML = '';
+    $('viewThumbs').hidden = true;
+  }
+}
+
+function openItem(id, startIdx = 0) {
+  const list = getSortedPosts();
+  const pos = list.findIndex(i => i.id === id);
+  if (pos === -1) return;
+  const x = list[pos];
+  modalPostId = x.id;
+
+  const imgs = getPostImages(x);
+  setActiveModalImage(imgs, startIdx, x.title);
+
+  $('viewMeta').textContent = x.category + (x.date ? ', ' + x.date : '');
+  $('viewTitle').textContent = x.title || '';
+  $('viewDesc').textContent = x.description || '';
+  if (/^https:\/\//.test(x.video)) {
+    $('viewVideo').href = x.video;
+    $('viewVideo').hidden = false;
+  } else {
+    $('viewVideo').removeAttribute('href');
+    $('viewVideo').hidden = true;
+  }
+
+  $('prevPost').disabled = pos === 0;
+  $('nextPost').disabled = pos === list.length - 1;
+  $('postNav').hidden = list.length <= 1;
+
+  if (!$('viewModal').open) $('viewModal').showModal();
+  $('viewModal').scrollTop = 0;
+}
+
+$('prevPhoto').onclick = () => {
+  const x = items.find(i => i.id === modalPostId);
+  if (!x) return;
+  setActiveModalImage(getPostImages(x), modalPhotoIdx - 1, x.title);
+};
+
+$('nextPhoto').onclick = () => {
+  const x = items.find(i => i.id === modalPostId);
+  if (!x) return;
+  setActiveModalImage(getPostImages(x), modalPhotoIdx + 1, x.title);
+};
+
+$('prevPost').onclick = () => {
+  const list = getSortedPosts();
+  const pos = list.findIndex(i => i.id === modalPostId);
+  if (pos > 0) openItem(list[pos - 1].id, 0);
+};
+
+$('nextPost').onclick = () => {
+  const list = getSortedPosts();
+  const pos = list.findIndex(i => i.id === modalPostId);
+  if (pos !== -1 && pos < list.length - 1) openItem(list[pos + 1].id, 0);
+};
 
 function shrink(file) {
   return new Promise((ok, no) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const k = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      const k = Math.min(1, 720 / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = img.width * k; c.height = img.height * k;
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      ok(c.toDataURL('image/jpeg', .65));
+      ok(c.toDataURL('image/jpeg', .6));
     };
     img.onerror = no;
     img.src = url;
@@ -185,22 +375,20 @@ function shrink(file) {
 }
 
 $('image').onchange = async () => {
-  const file = $('image').files[0];
-  if (!file) {
-    if (!editing) setPreview('');
-    return;
-  }
+  const files = Array.from($('image').files || []);
+  if (!files.length) return;
+  $('status').textContent = 'Processing photos…';
   try {
-    const shrunk = await shrink(file);
-    setPreview(shrunk);
+    for (const file of files) {
+      const shrunk = await shrink(file);
+      currentImages.push(shrunk);
+    }
+    renderPreviews();
+    $('status').textContent = '';
   } catch {
-    $('status').textContent = 'Could not preview this image.';
+    $('status').textContent = 'Could not preview one or more images.';
   }
-};
-
-$('removeImg').onclick = () => {
   $('image').value = '';
-  setPreview('');
 };
 
 onAuthStateChanged(auth, user => {
@@ -230,24 +418,22 @@ $('save').onclick = async () => {
   $('status').textContent = 'Publishing…';
   try {
     const old = items.find(x => x.id === editing);
-    const file = $('image').files[0];
     const id = editing || 'p' + Date.now();
-    const imgData = file ? await shrink(file) : currentImageData;
     const post = {
       title: $('title').value.trim(),
       category: $('category').value,
       description: $('description').value.trim(),
       date: $('date').value,
       video: $('video').value.trim(),
-      image: imgData || '',
+      image: currentImages[0] || '',
+      images: [...currentImages],
       created: old?.created || Date.now()
     };
     await setDoc(doc(db, 'posts', id), post);
     $('form').reset();
-    setPreview('');
     $('status').textContent = 'Published successfully.';
   } catch (e) {
-    $('status').textContent = 'Permission denied or image too large.';
+    $('status').textContent = 'Permission denied or total photos size exceeds 1MB limit.';
   }
   $('save').disabled = false;
 };
@@ -255,32 +441,61 @@ $('save').onclick = async () => {
 $('form').onsubmit = e => e.preventDefault();
 $('form').onreset = () => {
   editing = null;
+  currentImages = [];
+  renderPreviews();
   $('formTitle').textContent = 'Create a post';
   $('save').textContent = 'Publish post';
   $('status').textContent = '';
-  setPreview('');
 };
 
 document.addEventListener('click', async e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  const d = b.dataset;
-  if (d.f) { filter = d.f; render(); }
-  if (d.edit && admin) {
-    const x = items.find(i => i.id === d.edit);
-    $('form').reset();
-    editing = x.id;
-    ['title', 'category', 'description', 'date', 'video'].forEach(k => $(k).value = x[k] || '');
-    setPreview(x.image || '');
-    $('formTitle').textContent = 'Edit post';
-    $('save').textContent = 'Save changes';
-    location.hash = 'admin';
+  const thumb = e.target.closest('[data-thumb]');
+  if (thumb) {
+    const idx = Number(thumb.dataset.thumb);
+    const x = items.find(i => i.id === modalPostId);
+    if (x) setActiveModalImage(getPostImages(x), idx, x.title);
+    return;
   }
-  if (d.del && admin) {
-    if (b.textContent === 'Delete') { b.textContent = 'Click again to delete'; return; }
-    try { await deleteDoc(doc(db, 'posts', d.del)); } catch (err) { b.textContent = 'Delete failed'; }
+
+  const b = e.target.closest('button');
+  if (b) {
+    const d = b.dataset;
+    if (d.rmImg !== undefined) {
+      currentImages.splice(Number(d.rmImg), 1);
+      renderPreviews();
+      return;
+    }
+    if (d.f) { filter = d.f; render(); return; }
+    if (d.edit && admin) {
+      const x = items.find(i => i.id === d.edit);
+      $('form').reset();
+      editing = x.id;
+      ['title', 'category', 'description', 'date', 'video'].forEach(k => $(k).value = x[k] || '');
+      currentImages = [...getPostImages(x)];
+      renderPreviews();
+      $('formTitle').textContent = 'Edit post';
+      $('save').textContent = 'Save changes';
+      location.hash = 'admin';
+      return;
+    }
+    if (d.del && admin) {
+      if (b.textContent === 'Delete') { b.textContent = 'Click again to delete'; return; }
+      try { await deleteDoc(doc(db, 'posts', d.del)); } catch (err) { b.textContent = 'Delete failed'; }
+      return;
+    }
+  }
+
+  if (e.target.closest('a')) return;
+
+  const opener = e.target.closest('[data-open]');
+  if (opener) {
+    openItem(opener.dataset.open, Number(opener.dataset.idx || 0));
   }
 });
+
+$('viewClose').onclick = () => $('viewModal').close();
+$('viewCloseBtn').onclick = () => $('viewModal').close();
+$('viewModal').onclick = e => { if (e.target === $('viewModal')) $('viewModal').close(); };
 
 $('loginOpenBtn').onclick = () => { $('loginForm').reset(); $('loginStatus').textContent = ''; $('loginModal').showModal(); };
 $('loginCancel').onclick = () => { $('loginForm').reset(); $('loginModal').close(); };
@@ -308,19 +523,20 @@ $('loginForm').onsubmit = async e => {
 function route() {
   let v = location.hash.slice(1);
   if (v === 'admin' && !admin) v = 'home';
-  if (!['about', 'activities', 'achievements', 'gallery', 'admin'].includes(v)) v = 'home';
-  const isAdmin = v === 'admin';
-  const isGallery = v === 'gallery';
-  const isolated = isAdmin || isGallery;
-  document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', isolated));
+  if (!['activities', 'achievements', 'gallery', 'admin'].includes(v)) v = 'home';
+
+  const isHome = v === 'home';
+  document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', !isHome));
+  document.querySelectorAll('.back-home').forEach(e => e.classList.toggle('off', isHome));
   document.querySelectorAll('main>section').forEach(sec => {
-    if (isAdmin) sec.classList.toggle('off', sec.id !== 'admin');
-    else if (isGallery) sec.classList.toggle('off', sec.id !== 'gallery');
-    else sec.classList.toggle('off', sec.id === 'admin' || sec.id === 'gallery');
+    if (isHome) {
+      sec.classList.toggle('off', sec.id === 'gallery' || sec.id === 'admin');
+    } else {
+      sec.classList.toggle('off', sec.id !== v);
+    }
   });
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (isolated || v === 'home') scrollTo({ top: 0, behavior: 'instant' });
-  else $(v)?.scrollIntoView();
+  scrollTo({ top: 0, behavior: 'auto' });
 }
 addEventListener('hashchange', route);
 render();
