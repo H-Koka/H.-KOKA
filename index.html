@@ -4,6 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Student Union Board</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+(() => {
+  const t = localStorage.getItem('su-theme');
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+})();
+</script>
 <style>
 :root{color-scheme:light;--navy:#0e1c33;--gold:#c8a65d;--paper:#f4f6fa;--card:#fff;--ink:#172338;--head:#101d32;--muted:#5f6b7f;--line:#dfe4ec}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0d1523;--card:#162236;--ink:#e6ebf3;--head:#ead3a0;--muted:#a3afc2;--line:#2a3953}}
@@ -12,18 +18,43 @@
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:auto;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Manrope,Arial,sans-serif}
 h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;color:var(--head);line-height:1.15}
-aside{position:fixed;top:0;bottom:0;left:0;width:240px;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(32px + env(safe-area-inset-top,0px)) 24px 24px;border-right:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between;z-index:10}
+
+/* Top Toolbar (Always Visible) */
+.topbar{display:flex;position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#14294a,#0a1426);color:#fff;padding:12px 24px;border-bottom:3px solid var(--gold);align-items:center;justify-content:space-between;gap:12px}
+.topbar b{font:800 19px/1.2 Fraunces,Georgia,serif;color:var(--gold)}
+.menu-toggle{background:#ffffff14;border:1px solid #ffffff2e;color:var(--gold);width:42px;height:42px;border-radius:10px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s}
+.menu-toggle:hover{background:#ffffff24;border-color:var(--gold)}
+.menu-toggle svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;fill:none}
+
+/* Drawer Sidebar */
+aside{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:82vw;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;border-right:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between;z-index:30;transform:translateX(-100%);transition:transform .24s ease;box-shadow:12px 0 36px #0000004d}
+aside.open{transform:translateX(0)}
 .aside-top{display:flex;flex-direction:column;gap:28px}
-aside b{font:800 22px/1.25 Fraunces,Georgia,serif;color:var(--gold)}nav{display:flex;flex-direction:column;gap:4px}nav a{color:#e9edf4;text-decoration:none;padding:9px 12px;border-radius:6px}nav a:hover{background:#ffffff14;color:var(--gold)}
-.auth-box{border-top:1px solid #ffffff1a;padding-top:16px}
+.aside-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+aside b{font:800 22px/1.25 Fraunces,Georgia,serif;color:var(--gold)}
+.aside-close{display:grid;background:#ffffff14;border:1px solid #ffffff26;color:#e9edf4;width:34px;height:34px;border-radius:8px;font-size:20px;line-height:1;cursor:pointer;place-items:center}
+.aside-close:hover{border-color:var(--gold);color:var(--gold)}
+.nav-backdrop{display:none;position:fixed;inset:0;background:#0a142699;backdrop-filter:blur(3px);z-index:25}
+.nav-backdrop.open{display:block}
+
+nav{display:flex;flex-direction:column;gap:4px}nav a{color:#e9edf4;text-decoration:none;padding:9px 12px;border-radius:6px}nav a:hover{background:#ffffff14;color:var(--gold)}
+.auth-box{border-top:1px solid #ffffff1a;padding-top:14px;display:flex;flex-direction:column;gap:8px}
 .auth-btn{width:100%;background:#ffffff12;color:#e9edf4;border:1px solid #ffffff26;border-radius:8px;padding:8px 12px;font:600 13px Manrope,Arial,sans-serif;cursor:pointer;text-align:left}
 .auth-btn:hover{border-color:var(--gold);color:var(--gold)}
-.page{margin-left:240px;min-height:100vh;display:flex;flex-direction:column}.in{max-width:1040px;width:100%;margin:auto;padding:0 32px}
+
+.page{margin-left:0;min-height:100vh;display:flex;flex-direction:column}.in{max-width:1040px;width:100%;margin:auto;padding:0 32px}
 main.in{flex:1}
-.top{margin-top:32px;max-width:976px;width:calc(100% - 48px);padding:56px 44px 76px;border-radius:18px;background:linear-gradient(120deg,#0e1c33,#213f69);border-bottom:4px solid var(--gold)}.top h1{font-size:clamp(42px,6vw,72px);margin:0 0 18px;font-weight:800;color:#fff}.top p{max-width:520px;font-size:17px;color:#d5deec;margin:0}
+.top{margin-top:28px;max-width:976px;width:calc(100% - 48px);padding:56px 44px 76px;border-radius:18px;background:linear-gradient(120deg,#0e1c33,#213f69);border-bottom:4px solid var(--gold)}.top h1{font-size:clamp(42px,6vw,72px);margin:0 0 18px;font-weight:800;color:#fff}.top p{max-width:520px;font-size:17px;color:#d5deec;margin:0}
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
-.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
+.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}
+
+/* Filter + Search toolbar */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
+.search-input{max-width:250px;min-width:190px;padding:8px 14px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.search-input:focus{outline:none;border-color:var(--gold)}
+
 .list{display:grid;gap:16px}.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0e1c330f;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .card:hover{transform:translateY(-2px);box-shadow:0 14px 30px #0e1c331c;border-color:var(--gold)}
 .card-media{position:relative;width:240px;flex-shrink:0;display:flex}
@@ -39,6 +70,7 @@ main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-s
 .spotlight-tag{display:inline-block;background:var(--gold);color:#101d32;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:20px;margin-right:8px;vertical-align:middle}
 
 .values{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.values li{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.values h3{margin:0 0 8px;font-size:19px}
+
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:pointer;transition:transform .18s ease,border-color .18s ease}
 .gallery img:hover{transform:scale(1.02);border-color:var(--gold)}
 .section-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
@@ -76,13 +108,32 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
 .close-x{background:var(--paper);border:1px solid var(--line);color:var(--head);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
 .close-x:hover{border-color:var(--gold);color:var(--gold)}
 
-@media(max-width:800px){aside{position:static;width:auto;border-right:0;border-bottom:3px solid var(--gold);gap:12px}.aside-top{gap:12px}nav{flex-direction:row;flex-wrap:wrap}.auth-box{border-top:0;padding-top:0}.page{margin:0}.in{padding:0 18px}.top{padding:36px 22px 60px;width:calc(100% - 24px);margin-top:14px}.stats{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}.card{flex-direction:column}.card-media{width:100%;height:190px}.values{grid-template-columns:1fr}.honour{padding:22px}.view-body{padding:18px 20px}.view-thumbs,.photo-nav{padding:10px 20px 0}}
+@media(max-width:800px){
+  .topbar{padding:12px 18px}
+  .topbar b{font-size:18px}
+  .in{padding:0 18px}.top{padding:36px 22px 60px;width:calc(100% - 24px);margin-top:16px}.stats{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}.card{flex-direction:column}.card-media{width:100%;height:190px}.values{grid-template-columns:1fr}.honour{padding:22px}.view-body{padding:18px 20px}.view-thumbs,.photo-nav{padding:10px 20px 0}.search-input{max-width:none;width:100%}
+}
 </style>
 </head>
 <body>
-<aside>
+
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:14px">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <b>5th District Student Union</b>
+  </div>
+</header>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<aside id="sidebar">
   <div class="aside-top">
-    <b>5th District<br>Student Union</b>
+    <div class="aside-head">
+      <b>5th District<br>Student Union</b>
+      <button type="button" class="aside-close" id="menuClose" aria-label="Close menu">&times;</button>
+    </div>
     <nav>
       <a href="#home">Home</a>
       <a href="#achievements">Achievements</a>
@@ -92,6 +143,7 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     </nav>
   </div>
   <div class="auth-box">
+    <button type="button" class="auth-btn" id="themeBtn">Theme: Auto</button>
     <button type="button" class="auth-btn" id="loginOpenBtn">Owner Login</button>
     <button type="button" class="auth-btn" id="logoutBtn" hidden>Sign Out (Admin)</button>
   </div>
@@ -118,7 +170,10 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
 </section>
 <section id="activities">
   <div class="section-bar"><h2 style="margin:0;flex:1">Latest activities</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
-  <div class="chips" id="chips"></div>
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <input type="search" class="search-input" id="searchBox" placeholder="Search posts…" aria-label="Search posts">
+  </div>
   <div class="list" id="posts"></div>
 </section>
 <section id="gallery" class="off">
@@ -172,9 +227,11 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     <h3 id="viewTitle"></h3>
     <p id="viewDesc"></p>
     <div class="view-footer">
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a id="viewVideo" class="btn" target="_blank" rel="noopener" hidden>Watch video</a>
-        <button type="button" class="btn alt" id="viewCloseBtn">Close</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a id="viewVideo" class="btn sm" target="_blank" rel="noopener" hidden>Watch video</a>
+        <button type="button" class="btn alt sm" id="sharePostBtn">Share post</button>
+        <button type="button" class="btn alt sm" id="viewCloseBtn">Close</button>
+        <span class="meta" id="shareFeedback" style="color:var(--gold);font-weight:600"></span>
       </div>
       <div class="post-nav" id="postNav">
         <button type="button" class="btn alt sm" id="prevPost">Previous post</button>
@@ -206,9 +263,47 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-let items = [], editing = null, filter = 'All', admin = false, loadText = 'Loading posts…', currentImages = [];
-let modalPostId = null, modalPhotoIdx = 0;
+let items = [], editing = null, filter = 'All', query = '', admin = false, loadText = 'Loading posts…', currentImages = [];
+let modalPostId = null, modalPhotoIdx = 0, pendingDeepPost = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+// Hamburger Sidebar Drawer
+function toggleMenu(force) {
+  const open = typeof force === 'boolean' ? force : !$('sidebar').classList.contains('open');
+  $('sidebar').classList.toggle('open', open);
+  $('navBackdrop').classList.toggle('open', open);
+  $('menuToggle').setAttribute('aria-expanded', String(open));
+}
+$('menuToggle').onclick = () => toggleMenu();
+$('menuClose').onclick = () => toggleMenu(false);
+$('navBackdrop').onclick = () => toggleMenu(false);
+$('sidebar').querySelectorAll('nav a, .auth-btn').forEach(el => {
+  el.addEventListener('click', () => {
+    if (el.id !== 'themeBtn') toggleMenu(false);
+  });
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('sidebar').classList.contains('open')) toggleMenu(false);
+});
+
+// Theme switcher
+function updateThemeLabel() {
+  const cur = document.documentElement.dataset.theme;
+  $('themeBtn').textContent = cur === 'dark' ? 'Theme: Dark' : cur === 'light' ? 'Theme: Light' : 'Theme: Auto';
+}
+updateThemeLabel();
+$('themeBtn').onclick = () => {
+  const cur = document.documentElement.dataset.theme;
+  const next = !cur ? 'dark' : cur === 'dark' ? 'light' : '';
+  if (next) {
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('su-theme', next);
+  } else {
+    delete document.documentElement.dataset.theme;
+    localStorage.removeItem('su-theme');
+  }
+  updateThemeLabel();
+};
 
 function getPostImages(x) {
   const arr = Array.isArray(x.images) ? x.images : (x.image ? [x.image] : []);
@@ -259,13 +354,20 @@ function render() {
   const all = getSortedPosts();
   const isWin = x => x.category === 'Achievement' || x.category === 'Competition';
   const winsList = all.filter(isWin);
+  const q = query.trim().toLowerCase();
+
+  const filteredPosts = all.filter(x => {
+    const matchCat = filter === 'All' || x.category === filter;
+    const matchQ = !q || [x.title, x.description, x.category, x.date].some(f => String(f || '').toLowerCase().includes(q));
+    return matchCat && matchQ;
+  });
 
   $('nAll').textContent = all.length;
   $('nProj').textContent = all.filter(x => x.category === 'Project').length;
   $('nWin').textContent = all.filter(x => x.category === 'Achievement').length;
   $('chips').innerHTML = ['All', 'Activity', 'Project', 'Competition', 'Achievement', 'Announcement']
     .map(c => `<button class="btn alt" aria-pressed="${c === filter}" data-f="${c}">${c}</button>`).join('');
-  $('posts').innerHTML = all.filter(x => filter === 'All' || x.category === filter).map(x => card(x, false)).join('') || empty('No posts here yet.');
+  $('posts').innerHTML = filteredPosts.map(x => card(x, false)).join('') || empty(q ? 'No matching posts found.' : 'No posts here yet.');
   $('wins').innerHTML = winsList.map((x, i) => card(x, i === 0)).join('') || empty('Achievements will appear here.');
 
   const galleryHtml = all.flatMap(x =>
@@ -275,6 +377,11 @@ function render() {
   ).join('');
   $('photos').innerHTML = galleryHtml || empty('Photos from published posts will appear here.');
 }
+
+$('searchBox').oninput = e => {
+  query = e.target.value;
+  render();
+};
 
 function setActiveModalImage(imgs, idx, title) {
   if (!imgs.length) {
@@ -312,6 +419,7 @@ function openItem(id, startIdx = 0) {
   if (pos === -1) return;
   const x = list[pos];
   modalPostId = x.id;
+  $('shareFeedback').textContent = '';
 
   const imgs = getPostImages(x);
   setActiveModalImage(imgs, startIdx, x.title);
@@ -334,6 +442,32 @@ function openItem(id, startIdx = 0) {
   if (!$('viewModal').open) $('viewModal').showModal();
   $('viewModal').scrollTop = 0;
 }
+
+function closeViewModal() {
+  $('viewModal').close();
+  if (location.hash.startsWith('#post=')) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+
+$('sharePostBtn').onclick = async () => {
+  if (!modalPostId) return;
+  const shareUrl = location.origin + location.pathname + '#post=' + encodeURIComponent(modalPostId);
+  const title = $('viewTitle').textContent;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title, url: shareUrl });
+      $('shareFeedback').textContent = 'Shared!';
+      return;
+    }
+  } catch {}
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    $('shareFeedback').textContent = 'Link copied!';
+  } catch {
+    prompt('Copy post link:', shareUrl);
+  }
+};
 
 $('prevPhoto').onclick = () => {
   const x = items.find(i => i.id === modalPostId);
@@ -406,6 +540,10 @@ onSnapshot(collection(db, 'posts'), snapshot => {
   items = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
   loadText = '';
   render();
+  if (pendingDeepPost) {
+    openItem(pendingDeepPost, 0);
+    pendingDeepPost = null;
+  }
 }, () => {
   loadText = 'Could not load posts. Check Firestore rules.';
   render();
@@ -493,9 +631,10 @@ document.addEventListener('click', async e => {
   }
 });
 
-$('viewClose').onclick = () => $('viewModal').close();
-$('viewCloseBtn').onclick = () => $('viewModal').close();
-$('viewModal').onclick = e => { if (e.target === $('viewModal')) $('viewModal').close(); };
+$('viewClose').onclick = closeViewModal;
+$('viewCloseBtn').onclick = closeViewModal;
+$('viewModal').onclick = e => { if (e.target === $('viewModal')) closeViewModal(); };
+$('viewModal').oncancel = e => { e.preventDefault(); closeViewModal(); };
 
 $('loginOpenBtn').onclick = () => { $('loginForm').reset(); $('loginStatus').textContent = ''; $('loginModal').showModal(); };
 $('loginCancel').onclick = () => { $('loginForm').reset(); $('loginModal').close(); };
@@ -521,7 +660,16 @@ $('loginForm').onsubmit = async e => {
 };
 
 function route() {
-  let v = location.hash.slice(1);
+  toggleMenu(false);
+  const rawHash = location.hash;
+  if (rawHash.startsWith('#post=')) {
+    const postId = decodeURIComponent(rawHash.slice(6));
+    if (items.length) openItem(postId, 0);
+    else pendingDeepPost = postId;
+    return;
+  }
+
+  let v = rawHash.slice(1);
   if (v === 'admin' && !admin) v = 'home';
   if (!['activities', 'achievements', 'gallery', 'admin'].includes(v)) v = 'home';
 
