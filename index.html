@@ -391,32 +391,48 @@ let items = [], editing = null, filter = 'All', query = '', admin = false, loadT
 let modalPostId = null, modalPhotoIdx = 0, pendingDeepPost = null, currentEmbedUrl = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
-function getLikedIds() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem('su-liked-posts') || '[]'));
-  } catch {
-    return new Set();
-  }
-}
+let currentUser = null;
+let anonymousSignInStarted = false;
 
-function setPostLiked(id, liked) {
-  const s = getLikedIds();
-  if (liked) s.add(id); else s.delete(id);
-  try { localStorage.setItem('su-liked-posts', JSON.stringify([...s])); } catch {}
+let likeDocs = [];
+let visitorLikeCounts = new Map();
+let userLikedPostIds = new Set();
+const pendingLikeIds = new Set();
+
+function rebuildLikeState() {
+  visitorLikeCounts = new Map();
+  userLikedPostIds = new Set();
+
+  likeDocs.forEach(like => {
+    if (!like.postId || !like.userId) return;
+
+    visitorLikeCounts.set(
+      like.postId,
+      (visitorLikeCounts.get(like.postId) || 0) + 1
+    );
+
+    if (currentUser && like.userId === currentUser.uid) {
+      userLikedPostIds.add(like.postId);
+    }
+  });
 }
 
 function getLikesCount(x) {
-  return Math.max(0, Number(x.likes) || 0);
+  const adminLikes = Math.max(0, Number(x.likes) || 0);
+  const visitorLikes = visitorLikeCounts.get(x.id) || 0;
+  return adminLikes + visitorLikes;
 }
 
 function updateLikeButtonsUI(id) {
   const x = items.find(i => i.id === id);
   if (!x) return;
-  const isLiked = getLikedIds().has(id);
+
+  const isLiked = userLikedPostIds.has(id);
   const count = getLikesCount(x);
 
   document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(btn => {
     btn.classList.toggle('liked', isLiked);
+    btn.disabled = pendingLikeIds.has(id);
     btn.setAttribute('aria-pressed', String(isLiked));
     btn.setAttribute('aria-label', isLiked ? 'Unlike post' : 'Like post');
     btn.innerHTML = `<span class="heart-icon">${isLiked ? '♥' : '♡'}</span><span>${isLiked ? 'Liked' : 'Like'}</span><span>${count}</span>`;
@@ -424,6 +440,7 @@ function updateLikeButtonsUI(id) {
 
   if (modalPostId === id) {
     $('modalLikeBtn').classList.toggle('liked', isLiked);
+    $('modalLikeBtn').disabled = pendingLikeIds.has(id);
     $('modalLikeBtn').setAttribute('aria-pressed', String(isLiked));
     $('modalLikeIcon').textContent = isLiked ? '♥' : '♡';
     $('modalLikeLabel').textContent = isLiked ? 'Liked' : 'Like';
@@ -433,21 +450,32 @@ function updateLikeButtonsUI(id) {
 
 async function toggleLike(id) {
   const x = items.find(i => i.id === id);
-  if (!x) return;
-  const likedIds = getLikedIds();
-  const isLiked = likedIds.has(id);
-  const delta = isLiked ? -1 : 1;
+  const user = auth.currentUser;
 
-  setPostLiked(id, !isLiked);
-  x.likes = Math.max(0, getLikesCount(x) + delta);
+  if (!x || !user || pendingLikeIds.has(id)) return;
+
+  const isLiked = userLikedPostIds.has(id);
+  const likeRef = doc(db, 'postLikes', `${id}__${user.uid}`);
+
+  pendingLikeIds.add(id);
   updateLikeButtonsUI(id);
 
   try {
-    await updateDoc(doc(db, 'posts', id), { likes: increment(delta) });
-  } catch {
-    try {
-      await setDoc(doc(db, 'posts', id), { likes: Math.max(0, getLikesCount(x)) }, { merge: true });
-    } catch {}
+    if (isLiked) {
+      await deleteDoc(likeRef);
+    } else {
+      await setDoc(likeRef, {
+        postId: id,
+        userId: user.uid,
+        createdAt: Date.now()
+      });
+    }
+  } catch (error) {
+    console.error('Like error:', error);
+    alert('Could not save your like. Please try again.');
+  } finally {
+    pendingLikeIds.delete(id);
+    updateLikeButtonsUI(id);
   }
 }
 
@@ -548,7 +576,7 @@ function renderPreviews() {
 
 function card(x, isSpotlight = false) {
   const imgs = getPostImages(x);
-  const isLiked = getLikedIds().has(x.id);
+  const isLiked = userLikedPostIds.has(x.id);
   const count = getLikesCount(x);
   return `<article class="card${isSpotlight ? ' spotlight' : ''}" data-open="${esc(x.id)}">
     ${imgs.length ? `
@@ -783,12 +811,32 @@ $('image').onchange = async () => {
 };
 
 onAuthStateChanged(auth, user => {
+  currentUser = user;
+
+  if (!user && !anonymousSignInStarted) {
+    anonymousSignInStarted = true;
+    signInAnonymously(auth).catch(error => {
+      anonymousSignInStarted = false;
+      console.error('Anonymous sign-in failed:', error);
+    });
+  }
+
+  if (user) {
+    anonymousSignInStarted = false;
+  }
+
   admin = !!(user && user.email === OWNER_EMAIL);
+  rebuildLikeState();
+
   $('admin').hidden = !admin;
   $('adminLink').hidden = !admin;
   $('loginOpenBtn').hidden = admin;
   $('logoutBtn').hidden = !admin;
-  if (!admin && location.hash === '#admin') location.hash = 'home';
+
+  if (!admin && location.hash === '#admin') {
+    location.hash = 'home';
+  }
+
   render();
   route();
 });
@@ -819,6 +867,14 @@ onSnapshot(collection(db, 'posts'), snapshot => {
   loadText = 'Could not load posts. Check Firestore rules.';
   render();
 });
+onSnapshot(collection(db, 'postLikes'), snapshot => {
+  likeDocs = snapshot.docs.map(d => d.data());
+  rebuildLikeState();
+  items.forEach(x => updateLikeButtonsUI(x.id));
+}, error => {
+  console.error('Could not load likes:', error);
+});
+
 
 $('save').onclick = async () => {
   if (!admin) return;
