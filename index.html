@@ -336,7 +336,8 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     <h3 id="viewTitle"></h3>
     <p id="viewDesc"></p>
     <div id="viewVideoWrap" class="view-video-wrap" hidden>
-      <iframe id="viewVideoFrame" title="Embedded video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <iframe id="viewVideoFrame" title="Embedded video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
+      <video id="viewVideoEl" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a1426" hidden></video>
     </div>
     <div class="view-footer">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -388,7 +389,7 @@ const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
 let items = [], editing = null, filter = 'All', query = '', admin = false, loadText = 'Loading posts…', currentImages = [];
-let modalPostId = null, modalPhotoIdx = 0, pendingDeepPost = null, currentEmbedUrl = null;
+let modalPostId = null, modalPhotoIdx = 0, pendingDeepPost = null, currentVideoSource = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 let currentUser = null;
@@ -479,7 +480,7 @@ async function toggleLike(id) {
   }
 }
 
-// Convert YouTube & Google Drive URLs to embeddable player URLs
+// Convert YouTube, Google Drive & direct video URLs to playable modal sources
 function getEmbedVideoUrl(rawUrl) {
   if (!rawUrl || !/^https:\/\//.test(rawUrl)) return null;
   try {
@@ -488,7 +489,7 @@ function getEmbedVideoUrl(rawUrl) {
 
     if (host === 'youtu.be') {
       const id = u.pathname.slice(1).split('/')[0];
-      return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1` : null;
+      return id ? { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1` } : null;
     }
     if (host === 'youtube.com' || host === 'm.youtube.com') {
       let id = u.searchParams.get('v');
@@ -496,7 +497,7 @@ function getEmbedVideoUrl(rawUrl) {
         const m = u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?#]+)/);
         if (m) id = m[1];
       }
-      return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1` : null;
+      return id ? { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1` } : null;
     }
 
     if (host === 'drive.google.com') {
@@ -505,7 +506,11 @@ function getEmbedVideoUrl(rawUrl) {
         const m = u.pathname.match(/\/file\/d\/([^/?#]+)/);
         if (m) id = m[1];
       }
-      return id ? `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` : null;
+      return id ? { kind: 'iframe', src: `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` } : null;
+    }
+
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u.pathname)) {
+      return { kind: 'video', src: rawUrl };
     }
   } catch {}
   return null;
@@ -594,7 +599,6 @@ function card(x, isSpotlight = false) {
           <span>${isLiked ? 'Liked' : 'Like'}</span>
           <span>${count}</span>
         </button>
-        ${/^https:\/\//.test(x.video) ? `<a href="${esc(x.video)}" target="_blank" rel="noopener">Watch video</a>` : ''}
         ${admin ? `<button class="link" data-edit="${esc(x.id)}">Edit</button><button class="link" data-del="${esc(x.id)}">Delete</button>` : ''}
       </div>
     </div>
@@ -669,6 +673,11 @@ function setActiveModalImage(imgs, idx, title) {
 
 function resetModalVideo() {
   $('viewVideoFrame').removeAttribute('src');
+  $('viewVideoFrame').hidden = true;
+  $('viewVideoEl').pause();
+  $('viewVideoEl').removeAttribute('src');
+  $('viewVideoEl').load();
+  $('viewVideoEl').hidden = true;
   $('viewVideoWrap').hidden = true;
   $('hideVideoBtn').hidden = true;
 }
@@ -682,7 +691,7 @@ function openItem(id, startIdx = 0) {
   $('shareFeedback').textContent = '';
 
   resetModalVideo();
-  currentEmbedUrl = getEmbedVideoUrl(x.video);
+  currentVideoSource = getEmbedVideoUrl(x.video);
   updateLikeButtonsUI(x.id);
 
   const imgs = getPostImages(x);
@@ -713,12 +722,21 @@ $('modalLikeBtn').onclick = () => {
 };
 
 $('viewVideo').onclick = e => {
-  if (!currentEmbedUrl) return;
+  if (!currentVideoSource) return;
   e.preventDefault();
-  $('viewVideoFrame').src = currentEmbedUrl;
+  resetModalVideo();
   $('viewVideoWrap').hidden = false;
   $('viewVideo').hidden = true;
   $('hideVideoBtn').hidden = false;
+
+  if (currentVideoSource.kind === 'iframe') {
+    $('viewVideoFrame').hidden = false;
+    $('viewVideoFrame').src = currentVideoSource.src;
+  } else if (currentVideoSource.kind === 'video') {
+    $('viewVideoEl').hidden = false;
+    $('viewVideoEl').src = currentVideoSource.src;
+    $('viewVideoEl').play().catch(() => {});
+  }
 };
 
 $('hideVideoBtn').onclick = () => {
@@ -728,7 +746,7 @@ $('hideVideoBtn').onclick = () => {
 
 function closeViewModal() {
   resetModalVideo();
-  currentEmbedUrl = null;
+  currentVideoSource = null;
   $('viewModal').close();
   if (location.hash.startsWith('#post=')) {
     history.replaceState(null, '', location.pathname + location.search);
