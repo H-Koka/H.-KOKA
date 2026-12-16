@@ -35,6 +35,44 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Manrope,Arial,sans-serif}
 h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;color:var(--head);line-height:1.15}
 
+/* Navigation & Modal Animations */
+@keyframes suPageEnter{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes suCardEnter{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes suDialogEnter{
+  from{opacity:0;transform:translateY(12px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes suBackdropEnter{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes suPanelReveal{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes heartPop{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.38)}
+  100%{transform:scale(1)}
+}
+
+.top:not(.off),.stats:not(.off),main>section:not(.off):not([hidden]){
+  animation:suPageEnter .28s cubic-bezier(.22,1,.36,1) both
+}
+.list .card,.gallery img{
+  animation:suCardEnter .24s cubic-bezier(.22,1,.36,1) both
+}
+.list .card:nth-child(2){animation-delay:.03s}
+.list .card:nth-child(3){animation-delay:.06s}
+.list .card:nth-child(4){animation-delay:.09s}
+.list .card:nth-child(n+5){animation-delay:.12s}
+
 /* Top Toolbar (Always Visible) */
 .topbar{display:flex;position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#14294a,#0a1426);color:#fff;padding:12px 24px;border-bottom:3px solid var(--gold);align-items:center;justify-content:space-between;gap:12px}
 .topbar b{font:800 19px/1.2 Fraunces,Georgia,serif;color:var(--gold)}
@@ -43,19 +81,19 @@ h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;color:var(--head);line-height:1
 .menu-toggle svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;fill:none}
 
 /* Drawer Sidebar */
-aside{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:82vw;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;border-right:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between;z-index:30;transform:translateX(-100%);transition:transform .24s ease;box-shadow:12px 0 36px #0000004d}
+aside{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:82vw;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;border-right:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between;z-index:30;transform:translateX(-100%);transition:transform .24s cubic-bezier(.22,1,.36,1);box-shadow:12px 0 36px #0000004d}
 aside.open{transform:translateX(0)}
 .aside-top{display:flex;flex-direction:column;gap:28px}
 .aside-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 aside b{font:800 22px/1.25 Fraunces,Georgia,serif;color:var(--gold)}
-.aside-close{display:grid;background:#ffffff14;border:1px solid #ffffff26;color:#e9edf4;width:34px;height:34px;border-radius:8px;font-size:20px;line-height:1;cursor:pointer;place-items:center}
+.aside-close{display:grid;background:#ffffff14;border:1px solid #ffffff26;color:#e9edf4;width:34px;height:34px;border-radius:8px;font-size:20px;line-height:1;cursor:pointer;place-items:center;transition:border-color .15s,color .15s}
 .aside-close:hover{border-color:var(--gold);color:var(--gold)}
 .nav-backdrop{display:none;position:fixed;inset:0;background:#0a142699;backdrop-filter:blur(3px);z-index:25}
-.nav-backdrop.open{display:block}
+.nav-backdrop.open{display:block;animation:suBackdropEnter .2s ease both}
 
-nav{display:flex;flex-direction:column;gap:4px}nav a{color:#e9edf4;text-decoration:none;padding:9px 12px;border-radius:6px}nav a:hover{background:#ffffff14;color:var(--gold)}
+nav{display:flex;flex-direction:column;gap:4px}nav a{color:#e9edf4;text-decoration:none;padding:9px 12px;border-radius:6px;transition:background .15s,color .15s,transform .15s}nav a:hover{background:#ffffff14;color:var(--gold);transform:translateX(2px)}
 .auth-box{border-top:1px solid #ffffff1a;padding-top:14px;display:flex;flex-direction:column;gap:8px}
-.auth-btn{width:100%;background:#ffffff12;color:#e9edf4;border:1px solid #ffffff26;border-radius:8px;padding:8px 12px;font:600 13px Manrope,Arial,sans-serif;cursor:pointer;text-align:left}
+.auth-btn{width:100%;background:#ffffff12;color:#e9edf4;border:1px solid #ffffff26;border-radius:8px;padding:8px 12px;font:600 13px Manrope,Arial,sans-serif;cursor:pointer;text-align:left;transition:border-color .15s,color .15s,background .15s}
 .auth-btn:hover{border-color:var(--gold);color:var(--gold)}
 
 .page{margin-left:0;min-height:100vh;display:flex;flex-direction:column}.in{max-width:1040px;width:100%;margin:auto;padding:0 32px}
@@ -80,12 +118,12 @@ main.in{flex:1}
 
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
-.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}
+.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,background .15s,border-color .15s,color .15s}.btn:active{transform:scale(.97)}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}
 
 /* Filter + Search toolbar */
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
-.search-input{max-width:250px;min-width:190px;padding:8px 14px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.search-input{max-width:250px;min-width:190px;padding:8px 14px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;transition:border-color .15s}
 .search-input:focus{outline:none;border-color:var(--gold)}
 
 .list{display:grid;gap:16px}.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0e1c330f;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
@@ -94,7 +132,23 @@ main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-s
 .card-media img{width:100%;height:100%;object-fit:cover}
 .img-badge{position:absolute;bottom:10px;right:10px;background:#0a1426d9;color:var(--gold);border:1px solid #c8a65d80;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800}
 .body{padding:20px 24px;flex:1}.body h3{margin:4px 0;font-size:22px}.body p{white-space:pre-line;color:var(--muted);margin:6px 0}.meta{font-size:12px;color:var(--muted)}.body a{color:var(--head);margin-right:14px}
-.link{background:none;border:0;padding:0;margin-right:14px;color:var(--head);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+.card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+
+/* Enhanced Like Button States */
+.like-btn{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1.5px solid var(--line);color:var(--muted);border-radius:24px;padding:6px 14px;font:700 12.5px Manrope,Arial,sans-serif;cursor:pointer;transition:all .18s ease}
+.like-btn:hover{border-color:var(--gold);color:var(--head)}
+.like-btn:active{transform:scale(.94)}
+.like-btn .heart-icon{font-size:15px;line-height:1;display:inline-block}
+.like-btn.liked{background:var(--gold);border-color:var(--gold);color:#101d32;font-weight:800;box-shadow:0 4px 12px #c8a65d45}
+.like-btn.liked:hover{background:#d4b36a;border-color:#d4b36a;color:#101d32}
+.like-btn.liked .heart-icon{color:#b91c1c;animation:heartPop .32s cubic-bezier(.22,1,.36,1)}
+
+.honour .like-btn{background:#ffffff12;border-color:#d3b16a66;color:#d4dce8}
+.honour .like-btn:hover{border-color:var(--gold);color:var(--gold)}
+.honour .like-btn.liked{background:var(--gold);border-color:var(--gold);color:#101d32;box-shadow:0 4px 14px #c8a65d55}
+.honour .like-btn.liked .heart-icon{color:#b91c1c}
+
+.link{background:none;border:0;padding:0;margin-right:4px;color:var(--head);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 .empty,.panel{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px}.empty{color:var(--muted);text-align:center;grid-column:1/-1}
 .honour{background:linear-gradient(135deg,#14294a,#0a1426);border-radius:18px;padding:36px}.honour h2{color:var(--gold)}.honour h2:after{background:#c8a65d55}.honour .card,.honour .empty{background:#ffffff0d;border-color:#d3b16a66;color:#d4dce8}.honour h3,.honour .body a,.honour .link{color:var(--gold)}.honour p,.honour .meta{color:#d4dce8}
 
@@ -121,14 +175,16 @@ footer{margin-top:72px;padding:28px;text-align:center;border-top:1px solid var(-
 
 /* Modals */
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:28px;max-width:380px;width:90%;box-shadow:0 20px 50px #00000040}
-dialog::backdrop{background:#0a142699;backdrop-filter:blur(4px)}
+dialog[open]{animation:suDialogEnter .22s cubic-bezier(.22,1,.36,1) both}
+dialog::backdrop{background:#0a142699;backdrop-filter:blur(4px);animation:suBackdropEnter .2s ease both}
 dialog h3{margin:0 0 16px;font-size:22px}
 dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
 
 /* Post / Photo Viewer Modal */
 dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overscroll-behavior:contain}
-.view-img{width:100%;max-height:340px;object-fit:contain;background:#0a1426;display:block}
+.view-img{width:100%;max-height:340px;object-fit:contain;background:#0a1426;display:block;transition:opacity .18s ease}
 .view-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#0a1426;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:0 0 18px}
+.view-video-wrap:not([hidden]){animation:suPanelReveal .22s cubic-bezier(.22,1,.36,1) both}
 .view-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .photo-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 24px 0}
 .view-thumbs{display:flex;gap:8px;padding:10px 24px 0;overflow-x:auto}
@@ -140,8 +196,12 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
 .view-body p{white-space:pre-line;color:var(--ink);margin:0 0 18px;font-size:15.5px;overflow-wrap:anywhere}
 .view-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .post-nav{display:flex;gap:8px;flex-wrap:wrap}
-.close-x{background:var(--paper);border:1px solid var(--line);color:var(--head);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.close-x{background:var(--paper);border:1px solid var(--line);color:var(--head);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:border-color .15s,color .15s}
 .close-x:hover{border-color:var(--gold);color:var(--gold)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 
 @media(max-width:800px){
   .topbar{padding:12px 18px}
@@ -207,11 +267,15 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     <article class="journey-item"><span class="step">03 · Recognition</span><h3>Celebrating impact</h3><p>Preserving achievements and the moments that reflect the team’s collective effort.</p></article>
   </div>
 </section>
-<section id="achievements">
+<section id="honour">
   <div class="honour">
     <div class="section-bar"><h2 style="margin:0;flex:1">Honour board</h2><a href="#home" class="btn alt back-home" style="color:var(--gold);border-color:#d3b16a66">Back to Home</a></div>
     <div class="list" id="wins"></div>
   </div>
+</section>
+<section id="achievements">
+  <div class="section-bar"><h2 style="margin:0;flex:1">Achievements</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
+  <div class="list" id="achList"></div>
 </section>
 <section id="activities">
   <div class="section-bar"><h2 style="margin:0;flex:1">Latest activities</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
@@ -229,7 +293,7 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
   <div class="section-bar"><h2 id="formTitle" style="margin:0;flex:1">Create a post</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
   <form class="panel" id="form"><div class="fields">
 <label>Title<input id="title" required maxlength="120"></label>
-<label>Category<select id="category"><option>Activity</option><option>Project</option><option>Competition</option><option>Achievement</option><option>Announcement</option></select></label>
+<label>Category<select id="category"><option>Activity</option><option>Project</option><option>Competition</option><option>Achievement</option><option>Honour</option><option>Announcement</option></select></label>
 <label class="full">Description<textarea id="description" required maxlength="3000"></textarea></label>
 <label>Date<input id="date" type="date"></label>
 <div class="full">
@@ -276,6 +340,11 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     </div>
     <div class="view-footer">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="like-btn" id="modalLikeBtn" aria-pressed="false">
+          <span class="heart-icon" id="modalLikeIcon">♡</span>
+          <span id="modalLikeLabel">Like</span>
+          <span id="modalLikeCount">0</span>
+        </button>
         <a id="viewVideo" class="btn sm" target="_blank" rel="noopener" hidden>Watch video</a>
         <button type="button" class="btn alt sm" id="hideVideoBtn" hidden>Hide video</button>
         <button type="button" class="btn alt sm" id="sharePostBtn">Share post</button>
@@ -293,7 +362,7 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCV2ej1EYRMz5-DR88kvXiEGgjcecfndcQ",
@@ -315,6 +384,66 @@ const $ = id => document.getElementById(id);
 let items = [], editing = null, filter = 'All', query = '', admin = false, loadText = 'Loading posts…', currentImages = [];
 let modalPostId = null, modalPhotoIdx = 0, pendingDeepPost = null, currentEmbedUrl = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+function getLikedIds() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem('su-liked-posts') || '[]'));
+  } catch {
+    return new Set();
+  }
+}
+
+function setPostLiked(id, liked) {
+  const s = getLikedIds();
+  if (liked) s.add(id); else s.delete(id);
+  try { localStorage.setItem('su-liked-posts', JSON.stringify([...s])); } catch {}
+}
+
+function getLikesCount(x) {
+  return Math.max(0, Number(x.likes) || 0);
+}
+
+function updateLikeButtonsUI(id) {
+  const x = items.find(i => i.id === id);
+  if (!x) return;
+  const isLiked = getLikedIds().has(id);
+  const count = getLikesCount(x);
+
+  document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(btn => {
+    btn.classList.toggle('liked', isLiked);
+    btn.setAttribute('aria-pressed', String(isLiked));
+    btn.setAttribute('aria-label', isLiked ? 'Unlike post' : 'Like post');
+    btn.innerHTML = `<span class="heart-icon">${isLiked ? '♥' : '♡'}</span><span>${isLiked ? 'Liked' : 'Like'}</span><span>${count}</span>`;
+  });
+
+  if (modalPostId === id) {
+    $('modalLikeBtn').classList.toggle('liked', isLiked);
+    $('modalLikeBtn').setAttribute('aria-pressed', String(isLiked));
+    $('modalLikeIcon').textContent = isLiked ? '♥' : '♡';
+    $('modalLikeLabel').textContent = isLiked ? 'Liked' : 'Like';
+    $('modalLikeCount').textContent = count;
+  }
+}
+
+async function toggleLike(id) {
+  const x = items.find(i => i.id === id);
+  if (!x) return;
+  const likedIds = getLikedIds();
+  const isLiked = likedIds.has(id);
+  const delta = isLiked ? -1 : 1;
+
+  setPostLiked(id, !isLiked);
+  x.likes = Math.max(0, getLikesCount(x) + delta);
+  updateLikeButtonsUI(id);
+
+  try {
+    await updateDoc(doc(db, 'posts', id), { likes: increment(delta) });
+  } catch {
+    try {
+      await setDoc(doc(db, 'posts', id), { likes: Math.max(0, getLikesCount(x)) }, { merge: true });
+    } catch {}
+  }
+}
 
 // Convert YouTube & Google Drive URLs to embeddable player URLs
 function getEmbedVideoUrl(rawUrl) {
@@ -413,6 +542,8 @@ function renderPreviews() {
 
 function card(x, isSpotlight = false) {
   const imgs = getPostImages(x);
+  const isLiked = getLikedIds().has(x.id);
+  const count = getLikesCount(x);
   return `<article class="card${isSpotlight ? ' spotlight' : ''}" data-open="${esc(x.id)}">
     ${imgs.length ? `
       <div class="card-media">
@@ -423,8 +554,15 @@ function card(x, isSpotlight = false) {
       <div class="meta">${isSpotlight ? `<span class="spotlight-tag">Spotlight</span>` : ''}${esc(x.category)}${x.date ? ', ' + esc(x.date) : ''}</div>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.description)}</p>
-      ${/^https:\/\//.test(x.video) ? `<a href="${esc(x.video)}" target="_blank" rel="noopener">Watch video</a>` : ''}
-      ${admin ? `<button class="link" data-edit="${esc(x.id)}">Edit</button><button class="link" data-del="${esc(x.id)}">Delete</button>` : ''}
+      <div class="card-actions">
+        <button type="button" class="like-btn${isLiked ? ' liked' : ''}" data-like="${esc(x.id)}" aria-pressed="${isLiked}" aria-label="${isLiked ? 'Unlike post' : 'Like post'}">
+          <span class="heart-icon">${isLiked ? '♥' : '♡'}</span>
+          <span>${isLiked ? 'Liked' : 'Like'}</span>
+          <span>${count}</span>
+        </button>
+        ${/^https:\/\//.test(x.video) ? `<a href="${esc(x.video)}" target="_blank" rel="noopener">Watch video</a>` : ''}
+        ${admin ? `<button class="link" data-edit="${esc(x.id)}">Edit</button><button class="link" data-del="${esc(x.id)}">Delete</button>` : ''}
+      </div>
     </div>
   </article>`;
 }
@@ -433,8 +571,8 @@ const empty = t => `<div class="panel empty">${loadText || t}</div>`;
 
 function render() {
   const all = getSortedPosts();
-  const isWin = x => x.category === 'Achievement' || x.category === 'Competition';
-  const winsList = all.filter(isWin);
+  const achList = all.filter(x => x.category === 'Achievement');
+  const honourList = all.filter(x => x.category === 'Honour');
   const q = query.trim().toLowerCase();
 
   const filteredPosts = all.filter(x => {
@@ -445,11 +583,12 @@ function render() {
 
   $('nAll').textContent = all.length;
   $('nProj').textContent = all.filter(x => x.category === 'Project').length;
-  $('nWin').textContent = all.filter(x => x.category === 'Achievement').length;
-  $('chips').innerHTML = ['All', 'Activity', 'Project', 'Competition', 'Achievement', 'Announcement']
+  $('nWin').textContent = achList.length;
+  $('chips').innerHTML = ['All', 'Activity', 'Project', 'Competition', 'Achievement', 'Honour', 'Announcement']
     .map(c => `<button class="btn alt" aria-pressed="${c === filter}" data-f="${c}">${c}</button>`).join('');
   $('posts').innerHTML = filteredPosts.map(x => card(x, false)).join('') || empty(q ? 'No matching posts found.' : 'No posts here yet.');
-  $('wins').innerHTML = winsList.map((x, i) => card(x, i === 0)).join('') || empty('Achievements will appear here.');
+  $('achList').innerHTML = achList.map(x => card(x, false)).join('') || empty('Achievements will appear here.');
+  $('wins').innerHTML = honourList.map((x, i) => card(x, i === 0)).join('') || empty('Honour board items will appear here.');
 
   const galleryHtml = all.flatMap(x =>
     getPostImages(x).map((src, idx) =>
@@ -508,9 +647,9 @@ function openItem(id, startIdx = 0) {
   modalPostId = x.id;
   $('shareFeedback').textContent = '';
 
-  // Keep video hidden until user clicks Watch video
   resetModalVideo();
   currentEmbedUrl = getEmbedVideoUrl(x.video);
+  updateLikeButtonsUI(x.id);
 
   const imgs = getPostImages(x);
   setActiveModalImage(imgs, startIdx, x.title);
@@ -534,6 +673,10 @@ function openItem(id, startIdx = 0) {
   if (!$('viewModal').open) $('viewModal').showModal();
   $('viewModal').scrollTop = 0;
 }
+
+$('modalLikeBtn').onclick = () => {
+  if (modalPostId) toggleLike(modalPostId);
+};
 
 $('viewVideo').onclick = e => {
   if (!currentEmbedUrl) return;
@@ -645,9 +788,23 @@ onAuthStateChanged(auth, user => {
 });
 
 onSnapshot(collection(db, 'posts'), snapshot => {
-  items = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
+  const newItems = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
+
+  const isOnlyLikesUpdate = items.length > 0 && items.length === newItems.length && newItems.every(n => {
+    const o = items.find(i => i.id === n.id);
+    return o && o.title === n.title && o.description === n.description && o.category === n.category && o.date === n.date && o.video === n.video && (o.images?.length || 0) === (n.images?.length || 0);
+  });
+
+  items = newItems;
   loadText = '';
-  render();
+
+  if (isOnlyLikesUpdate) {
+    items.forEach(x => updateLikeButtonsUI(x.id));
+  } else {
+    render();
+    if (modalPostId) updateLikeButtonsUI(modalPostId);
+  }
+
   if (pendingDeepPost) {
     openItem(pendingDeepPost, 0);
     pendingDeepPost = null;
@@ -673,6 +830,7 @@ $('save').onclick = async () => {
       video: $('video').value.trim(),
       image: currentImages[0] || '',
       images: [...currentImages],
+      likes: old?.likes || 0,
       created: old?.created || Date.now()
     };
     await setDoc(doc(db, 'posts', id), post);
@@ -695,6 +853,13 @@ $('form').onreset = () => {
 };
 
 document.addEventListener('click', async e => {
+  const likeBtn = e.target.closest('[data-like]');
+  if (likeBtn) {
+    e.stopPropagation();
+    await toggleLike(likeBtn.dataset.like);
+    return;
+  }
+
   const thumb = e.target.closest('[data-thumb]');
   if (thumb) {
     const idx = Number(thumb.dataset.thumb);
@@ -779,7 +944,7 @@ function route() {
 
   let v = rawHash.slice(1);
   if (v === 'admin' && !admin) v = 'home';
-  if (!['activities', 'achievements', 'gallery', 'admin', 'journey'].includes(v)) v = 'home';
+  if (!['activities', 'achievements', 'honour', 'gallery', 'admin', 'journey'].includes(v)) v = 'home';
 
   const isHome = v === 'home';
   document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', !isHome));
@@ -787,6 +952,8 @@ function route() {
   document.querySelectorAll('main>section').forEach(sec => {
     if (isHome) {
       sec.classList.toggle('off', sec.id === 'gallery' || sec.id === 'admin');
+    } else if (v === 'achievements') {
+      sec.classList.toggle('off', sec.id !== 'honour' && sec.id !== 'achievements');
     } else {
       sec.classList.toggle('off', sec.id !== v);
     }
