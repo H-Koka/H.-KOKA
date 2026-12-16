@@ -10,7 +10,15 @@
   gtag('config', 'G-HSFV1NN1T4');
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Student Union Board</title>
+<title>5th District Student Union — Executive Board Archive</title>
+<meta name="description" content="Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="5th District Student Union">
+<meta property="og:title" content="5th District Student Union — Executive Board Archive">
+<meta property="og:description" content="Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5th District Student Union — Executive Board Archive">
+<meta name="twitter:description" content="Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <script>
 (() => {
@@ -120,6 +128,8 @@ dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
 /* Post / Photo Viewer Modal */
 dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overscroll-behavior:contain}
 .view-img{width:100%;max-height:340px;object-fit:contain;background:#0a1426;display:block}
+.view-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#0a1426;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:0 0 18px}
+.view-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .photo-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 24px 0}
 .view-thumbs{display:flex;gap:8px;padding:10px 24px 0;overflow-x:auto}
 .view-thumbs img{width:64px;height:52px;object-fit:cover;border-radius:8px;border:2px solid transparent;opacity:.65;cursor:pointer;flex-shrink:0;transition:opacity .15s,border-color .15s}
@@ -164,7 +174,6 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
       <a href="#achievements">Achievements</a>
       <a href="#activities">Activities</a>
       <a href="#gallery">Media gallery</a>
-      <a href="#journey">Our journey</a>
       <a href="#admin" id="adminLink" hidden>Admin</a>
     </nav>
   </div>
@@ -227,7 +236,7 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
   <label>Photos (you can select multiple)<input id="image" type="file" accept="image/*" multiple></label>
   <div class="preview-grid" id="previewBox" hidden></div>
 </div>
-<label class="full">Video link (optional, starts with https://)<input id="video" type="url" maxlength="500"></label>
+<label class="full">Video link (optional — YouTube or Google Drive supported)<input id="video" type="url" maxlength="500"></label>
 </div><p><button type="button" class="btn" id="save">Publish post</button> <button type="reset" class="btn alt">Clear</button></p><div class="meta" id="status" role="status"></div></form>
 </section>
 </main>
@@ -262,9 +271,13 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     </div>
     <h3 id="viewTitle"></h3>
     <p id="viewDesc"></p>
+    <div id="viewVideoWrap" class="view-video-wrap" hidden>
+      <iframe id="viewVideoFrame" title="Embedded video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
     <div class="view-footer">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <a id="viewVideo" class="btn sm" target="_blank" rel="noopener" hidden>Watch video</a>
+        <button type="button" class="btn alt sm" id="hideVideoBtn" hidden>Hide video</button>
         <button type="button" class="btn alt sm" id="sharePostBtn">Share post</button>
         <button type="button" class="btn alt sm" id="viewCloseBtn">Close</button>
         <span class="meta" id="shareFeedback" style="color:var(--gold);font-weight:600"></span>
@@ -300,8 +313,40 @@ const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
 let items = [], editing = null, filter = 'All', query = '', admin = false, loadText = 'Loading posts…', currentImages = [];
-let modalPostId = null, modalPhotoIdx = 0, pendingDeepPost = null;
+let modalPostId = null, modalPhotoIdx = 0, pendingDeepPost = null, currentEmbedUrl = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+// Convert YouTube & Google Drive URLs to embeddable player URLs
+function getEmbedVideoUrl(rawUrl) {
+  if (!rawUrl || !/^https:\/\//.test(rawUrl)) return null;
+  try {
+    const u = new URL(rawUrl);
+    const host = u.hostname.replace(/^www\./, '');
+
+    if (host === 'youtu.be') {
+      const id = u.pathname.slice(1).split('/')[0];
+      return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1` : null;
+    }
+    if (host === 'youtube.com' || host === 'm.youtube.com') {
+      let id = u.searchParams.get('v');
+      if (!id) {
+        const m = u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?#]+)/);
+        if (m) id = m[1];
+      }
+      return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1` : null;
+    }
+
+    if (host === 'drive.google.com') {
+      let id = u.searchParams.get('id');
+      if (!id) {
+        const m = u.pathname.match(/\/file\/d\/([^/?#]+)/);
+        if (m) id = m[1];
+      }
+      return id ? `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` : null;
+    }
+  } catch {}
+  return null;
+}
 
 // Hamburger Sidebar Drawer
 function toggleMenu(force) {
@@ -449,6 +494,12 @@ function setActiveModalImage(imgs, idx, title) {
   }
 }
 
+function resetModalVideo() {
+  $('viewVideoFrame').removeAttribute('src');
+  $('viewVideoWrap').hidden = true;
+  $('hideVideoBtn').hidden = true;
+}
+
 function openItem(id, startIdx = 0) {
   const list = getSortedPosts();
   const pos = list.findIndex(i => i.id === id);
@@ -456,6 +507,10 @@ function openItem(id, startIdx = 0) {
   const x = list[pos];
   modalPostId = x.id;
   $('shareFeedback').textContent = '';
+
+  // Keep video hidden until user clicks Watch video
+  resetModalVideo();
+  currentEmbedUrl = getEmbedVideoUrl(x.video);
 
   const imgs = getPostImages(x);
   setActiveModalImage(imgs, startIdx, x.title);
@@ -465,6 +520,7 @@ function openItem(id, startIdx = 0) {
   $('viewDesc').textContent = x.description || '';
   if (/^https:\/\//.test(x.video)) {
     $('viewVideo').href = x.video;
+    $('viewVideo').textContent = 'Watch video';
     $('viewVideo').hidden = false;
   } else {
     $('viewVideo').removeAttribute('href');
@@ -479,7 +535,23 @@ function openItem(id, startIdx = 0) {
   $('viewModal').scrollTop = 0;
 }
 
+$('viewVideo').onclick = e => {
+  if (!currentEmbedUrl) return;
+  e.preventDefault();
+  $('viewVideoFrame').src = currentEmbedUrl;
+  $('viewVideoWrap').hidden = false;
+  $('viewVideo').hidden = true;
+  $('hideVideoBtn').hidden = false;
+};
+
+$('hideVideoBtn').onclick = () => {
+  resetModalVideo();
+  if ($('viewVideo').getAttribute('href')) $('viewVideo').hidden = false;
+};
+
 function closeViewModal() {
+  resetModalVideo();
+  currentEmbedUrl = null;
   $('viewModal').close();
   if (location.hash.startsWith('#post=')) {
     history.replaceState(null, '', location.pathname + location.search);
