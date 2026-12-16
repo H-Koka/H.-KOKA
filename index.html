@@ -53,6 +53,23 @@ nav{display:flex;flex-direction:column;gap:4px}nav a{color:#e9edf4;text-decorati
 .page{margin-left:0;min-height:100vh;display:flex;flex-direction:column}.in{max-width:1040px;width:100%;margin:auto;padding:0 32px}
 main.in{flex:1}
 .top{margin-top:28px;max-width:976px;width:calc(100% - 48px);padding:56px 44px 76px;border-radius:18px;background:linear-gradient(120deg,#0e1c33,#213f69);border-bottom:4px solid var(--gold)}.top h1{font-size:clamp(42px,6vw,72px);margin:0 0 18px;font-weight:800;color:#fff}.top p{max-width:520px;font-size:17px;color:#d5deec;margin:0}
+.top{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 10%,#c8a65d35,transparent 38%),linear-gradient(120deg,#0b172b,#1b3558 68%,#14294a)}
+.top:after{content:"";position:absolute;right:-55px;bottom:-115px;width:330px;height:330px;border:1px solid #c8a65d55;border-radius:50%;box-shadow:0 0 0 28px #c8a65d0b,0 0 0 58px #c8a65d08;pointer-events:none}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+.hero-kicker:before{content:"";width:28px;height:1px;background:var(--gold)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero-actions .btn.alt{color:#f4f0e7;border-color:#ffffff45}
+.editorial-note{display:flex;align-items:center;gap:12px;margin:28px auto 0;max-width:920px;padding:15px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;background:var(--card);color:var(--muted);font-size:13px}
+.editorial-note strong{color:var(--head);letter-spacing:.08em;text-transform:uppercase;font-size:11px;white-space:nowrap}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.journey-item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;overflow:hidden}
+.journey-item:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.journey-item .step{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.journey-item h3{margin:12px 0 8px;font-size:20px}
+.journey-item p{margin:0;color:var(--muted);font-size:13px}
+.section-intro{max-width:650px;color:var(--muted);margin:-8px 0 20px}
+@media(max-width:800px){.journey-grid{grid-template-columns:1fr}.editorial-note{align-items:flex-start;flex-direction:column}}
+
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
 .btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}
@@ -147,6 +164,7 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
       <a href="#achievements">Achievements</a>
       <a href="#activities">Activities</a>
       <a href="#gallery">Media gallery</a>
+      <a href="#journey">Our journey</a>
       <a href="#admin" id="adminLink" hidden>Admin</a>
     </nav>
   </div>
@@ -158,7 +176,8 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
 </aside>
 
 <div class="page">
-<div class="in top"><h1>Student<br>Union</h1><p>Fifth District Schools, Secondary Stage. A space to document our initiatives, celebrate student leadership and share the work of our Executive Board.</p></div>
+<div class="in top"><div class="hero-kicker">Student leadership · 2026—2027</div><h1>Ideas into<br><span style="color:#c8a65d">Impact.</span></h1><p>Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.</p><div class="hero-actions"><a class="btn" href="#achievements">Explore achievements</a><a class="btn alt" href="#gallery">View the media archive</a></div></div>
+<div class="editorial-note"><strong>Our purpose</strong><span>A record of participation, responsibility and teamwork — told through the people, projects and moments that shape our school community.</span></div>
 <div class="stats"><div><span class="num" id="nAll">0</span>Published posts</div><div><span class="num" id="nProj">0</span>Projects</div><div><span class="num" id="nWin">0</span>Achievements</div><div><span class="num">2026–2027</span>Academic year</div></div>
 <main class="in">
 <section id="about">
@@ -169,6 +188,15 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     <li><h3>Responsibility</h3>We lead by example and follow through on our work.</li>
     <li><h3>Teamwork</h3>We work together to create positive change.</li>
   </ul>
+</section>
+<section id="journey">
+  <div class="section-bar"><h2 style="margin:0;flex:1">Our journey</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
+  <p class="section-intro">Every milestone begins with an idea. This timeline will grow as the Executive Board documents its work throughout the academic year.</p>
+  <div class="journey-grid">
+    <article class="journey-item"><span class="step">01 · Foundation</span><h3>Building the team</h3><p>Setting shared values, responsibilities and a clear direction for student leadership.</p></article>
+    <article class="journey-item"><span class="step">02 · Action</span><h3>Turning plans into work</h3><p>Recording initiatives, school activities, collaborations and student-led projects.</p></article>
+    <article class="journey-item"><span class="step">03 · Recognition</span><h3>Celebrating impact</h3><p>Preserving achievements and the moments that reflect the team’s collective effort.</p></article>
+  </div>
 </section>
 <section id="achievements">
   <div class="honour">
@@ -679,7 +707,7 @@ function route() {
 
   let v = rawHash.slice(1);
   if (v === 'admin' && !admin) v = 'home';
-  if (!['activities', 'achievements', 'gallery', 'admin'].includes(v)) v = 'home';
+  if (!['activities', 'achievements', 'gallery', 'admin', 'journey'].includes(v)) v = 'home';
 
   const isHome = v === 'home';
   document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', !isHome));
