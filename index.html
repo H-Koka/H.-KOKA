@@ -19,11 +19,14 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="5th District Student Union — Executive Board Archive">
 <meta name="twitter:description" content="Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fraunces:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <script>
 (() => {
   const t = localStorage.getItem('su-theme');
   if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  const lang = localStorage.getItem('su-lang') || 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 })();
 </script>
 <style>
@@ -33,7 +36,9 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:auto;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Manrope,Arial,sans-serif}
+html[lang="ar"] body{font-family:Cairo,Manrope,Arial,sans-serif}
 h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;color:var(--head);line-height:1.15}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .num,html[lang="ar"] .topbar b,html[lang="ar"] aside b{font-family:Cairo,Fraunces,Georgia,serif}
 
 /* Navigation & Modal Animations */
 @keyframes suPageEnter{
@@ -80,9 +85,18 @@ h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;color:var(--head);line-height:1
 .menu-toggle:hover{background:#ffffff24;border-color:var(--gold)}
 .menu-toggle svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;fill:none}
 
+/* Top Theme Switcher */
+.theme-switch{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:999px;padding:4px 8px;cursor:pointer;color:#e9edf4;font:700 12px inherit;transition:border-color .18s,background .18s}
+.theme-switch:hover{border-color:var(--gold);background:#ffffff22}
+.theme-switch-track{position:relative;width:44px;height:24px;border-radius:999px;background:#09111e;border:1px solid #ffffff30;display:flex;align-items:center;justify-content:space-between;padding:0 5px;transition:background .22s,border-color .22s}
+.theme-switch-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 2px 6px #00000055;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.theme-switch[aria-checked="true"] .theme-switch-thumb{transform:translateX(20px)}
+.theme-icon{font-size:11px;line-height:1;user-select:none;z-index:1}
+
 /* Drawer Sidebar */
-aside{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:82vw;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;border-right:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between;z-index:30;transform:translateX(-100%);transition:transform .24s cubic-bezier(.22,1,.36,1);box-shadow:12px 0 36px #0000004d}
-aside.open{transform:translateX(0)}
+aside{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px;max-width:82vw;background:linear-gradient(180deg,#14294a,#0a1426);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;border-inline-end:3px solid var(--gold);display:flex;flex-direction:column;gap:28px;justify-content:space-between;z-index:30;transform:translateX(-100%);transition:transform .24s cubic-bezier(.22,1,.36,1);box-shadow:12px 0 36px #0000004d}
+html[dir="rtl"] aside{transform:translateX(100%);box-shadow:-12px 0 36px #0000004d}
+aside.open,html[dir="rtl"] aside.open{transform:translateX(0)}
 .aside-top{display:flex;flex-direction:column;gap:28px}
 .aside-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 aside b{font:800 22px/1.25 Fraunces,Georgia,serif;color:var(--gold)}
@@ -92,50 +106,55 @@ aside b{font:800 22px/1.25 Fraunces,Georgia,serif;color:var(--gold)}
 .nav-backdrop.open{display:block;animation:suBackdropEnter .2s ease both}
 
 nav{display:flex;flex-direction:column;gap:4px}nav a{color:#e9edf4;text-decoration:none;padding:9px 12px;border-radius:6px;transition:background .15s,color .15s,transform .15s}nav a:hover{background:#ffffff14;color:var(--gold);transform:translateX(2px)}
+html[dir="rtl"] nav a:hover{transform:translateX(-2px)}
 .auth-box{border-top:1px solid #ffffff1a;padding-top:14px;display:flex;flex-direction:column;gap:8px}
-.auth-btn{width:100%;background:#ffffff12;color:#e9edf4;border:1px solid #ffffff26;border-radius:8px;padding:8px 12px;font:600 13px Manrope,Arial,sans-serif;cursor:pointer;text-align:left;transition:border-color .15s,color .15s,background .15s}
+.auth-btn{width:100%;background:#ffffff12;color:#e9edf4;border:1px solid #ffffff26;border-radius:8px;padding:8px 12px;font:600 13px inherit;cursor:pointer;text-align:start;transition:border-color .15s,color .15s,background .15s}
 .auth-btn:hover{border-color:var(--gold);color:var(--gold)}
 
-.page{margin-left:0;min-height:100vh;display:flex;flex-direction:column}.in{max-width:1040px;width:100%;margin:auto;padding:0 32px}
+.page{margin:0;min-height:100vh;display:flex;flex-direction:column}.in{max-width:1040px;width:100%;margin:auto;padding:0 32px}
 main.in{flex:1}
 .top{margin-top:28px;max-width:976px;width:calc(100% - 48px);padding:56px 44px 76px;border-radius:18px;background:linear-gradient(120deg,#0e1c33,#213f69);border-bottom:4px solid var(--gold)}.top h1{font-size:clamp(42px,6vw,72px);margin:0 0 18px;font-weight:800;color:#fff}.top p{max-width:520px;font-size:17px;color:#d5deec;margin:0}
 .top{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 10%,#c8a65d35,transparent 38%),linear-gradient(120deg,#0b172b,#1b3558 68%,#14294a)}
-.top:after{content:"";position:absolute;right:-55px;bottom:-115px;width:330px;height:330px;border:1px solid #c8a65d55;border-radius:50%;box-shadow:0 0 0 28px #c8a65d0b,0 0 0 58px #c8a65d08;pointer-events:none}
+.top:after{content:"";position:absolute;inset-inline-end:-55px;bottom:-115px;width:330px;height:330px;border:1px solid #c8a65d55;border-radius:50%;box-shadow:0 0 0 28px #c8a65d0b,0 0 0 58px #c8a65d08;pointer-events:none}
 .hero-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
 .hero-kicker:before{content:"";width:28px;height:1px;background:var(--gold)}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .hero-actions .btn.alt{color:#f4f0e7;border-color:#ffffff45}
-.editorial-note{display:flex;align-items:center;gap:12px;margin:28px auto 0;max-width:920px;padding:15px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;background:var(--card);color:var(--muted);font-size:13px}
-.editorial-note strong{color:var(--head);letter-spacing:.08em;text-transform:uppercase;font-size:11px;white-space:nowrap}
 .journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .journey-item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;overflow:hidden}
-.journey-item:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.journey-item:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--gold)}
 .journey-item .step{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:800}
 .journey-item h3{margin:12px 0 8px;font-size:20px}
 .journey-item p{margin:0;color:var(--muted);font-size:13px}
 .section-intro{max-width:650px;color:var(--muted);margin:-8px 0 20px}
-@media(max-width:800px){.journey-grid{grid-template-columns:1fr}.editorial-note{align-items:flex-start;flex-direction:column}}
+@media(max-width:800px){.journey-grid{grid-template-columns:1fr}}
 
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
-.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,background .15s,border-color .15s,color .15s}.btn:active{transform:scale(.97)}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}.btn[aria-pressed=true]{background:var(--gold);color:#101d32;border-color:var(--gold)}
+.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px inherit;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,background .15s,border-color .15s,color .15s}.btn:active{transform:scale(.97)}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}.btn[aria-pressed=true]{background:var(--gold);color:#101d32;border-color:var(--gold)}
 
-/* Filter + Search toolbar */
+/* Filter + Search + Sort toolbar */
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips [aria-pressed=true]{background:var(--gold);color:#101d32}
-.search-input{max-width:250px;min-width:190px;padding:8px 14px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;transition:border-color .15s}
-.search-input:focus{outline:none;border-color:var(--gold)}
+.search-input,.sort-select{padding:8px 14px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;transition:border-color .15s;width:auto}
+.search-input{min-width:180px;max-width:240px}
+.sort-select{cursor:pointer}
+.search-input:focus,.sort-select:focus{outline:none;border-color:var(--gold)}
 
 .list{display:grid;gap:16px}.card{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0e1c330f;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .card:hover{transform:translateY(-2px);box-shadow:0 14px 30px #0e1c331c;border-color:var(--gold)}
+.card.pinned{border-color:var(--gold);box-shadow:0 10px 26px #c8a65d24}
 .card-media{position:relative;width:240px;flex-shrink:0;display:flex}
 .card-media img{width:100%;height:100%;object-fit:cover}
-.img-badge{position:absolute;bottom:10px;right:10px;background:#0a1426d9;color:var(--gold);border:1px solid #c8a65d80;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800}
-.body{padding:20px 24px;flex:1}.body h3{margin:4px 0;font-size:22px}.body p{white-space:pre-line;color:var(--muted);margin:6px 0}.meta{font-size:12px;color:var(--muted)}.body a{color:var(--head);margin-right:14px}
+.img-badge{position:absolute;bottom:10px;inset-inline-end:10px;background:#0a1426d9;color:var(--gold);border:1px solid #c8a65d80;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800}
+.body{padding:20px 24px;flex:1}.body h3{margin:4px 0;font-size:22px}.body p{white-space:pre-line;color:var(--muted);margin:6px 0}.meta{font-size:12px;color:var(--muted)}.body a{color:var(--head);margin-inline-end:14px}
+.tag-pill{display:inline-block;background:var(--paper);border:1px solid var(--line);color:var(--head);font-size:11px;font-weight:700;padding:1px 8px;border-radius:14px;margin-inline-start:6px}
+.pin-tag{display:inline-block;background:#14294a;color:var(--gold);border:1px solid var(--gold);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:1px 8px;border-radius:20px;margin-inline-end:6px;vertical-align:middle}
 .card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 
 /* Enhanced Like Button States */
-.like-btn{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1.5px solid var(--line);color:var(--muted);border-radius:24px;padding:6px 14px;font:700 12.5px Manrope,Arial,sans-serif;cursor:pointer;transition:all .18s ease}
+.like-btn{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1.5px solid var(--line);color:var(--muted);border-radius:24px;padding:6px 14px;font:700 12.5px inherit;cursor:pointer;transition:all .18s ease}
 .like-btn:hover{border-color:var(--gold);color:var(--head)}
 .like-btn:active{transform:scale(.94)}
 .like-btn .heart-icon{font-size:15px;line-height:1;display:inline-block}
@@ -148,13 +167,13 @@ main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-s
 .honour .like-btn.liked{background:var(--gold);border-color:var(--gold);color:#101d32;box-shadow:0 4px 14px #c8a65d55}
 .honour .like-btn.liked .heart-icon{color:#b91c1c}
 
-.link{background:none;border:0;padding:0;margin-right:4px;color:var(--head);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+.link{background:none;border:0;padding:0;margin-inline-end:4px;color:var(--head);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 .empty,.panel{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px}.empty{color:var(--muted);text-align:center;grid-column:1/-1}
 .honour{background:linear-gradient(135deg,#14294a,#0a1426);border-radius:18px;padding:36px}.honour h2{color:var(--gold)}.honour h2:after{background:#c8a65d55}.honour .card,.honour .empty{background:#ffffff0d;border-color:#d3b16a66;color:#d4dce8}.honour h3,.honour .body a,.honour .link{color:var(--gold)}.honour p,.honour .meta{color:#d4dce8}
 
-/* Spotlight highlight on first honour item without numbers */
+/* Spotlight highlight */
 .honour .card.spotlight{background:linear-gradient(135deg,#c8a65d24,#ffffff12);border-color:var(--gold);box-shadow:0 12px 30px #c8a65d22}
-.spotlight-tag{display:inline-block;background:var(--gold);color:#101d32;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:20px;margin-right:8px;vertical-align:middle}
+.spotlight-tag{display:inline-block;background:var(--gold);color:#101d32;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:20px;margin-inline-end:8px;vertical-align:middle}
 
 .values{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.values li{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.values h3{margin:0 0 8px;font-size:19px}
 
@@ -166,13 +185,17 @@ main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-s
 .preview-grid{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px}
 .preview-item{position:relative;width:110px;height:86px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .preview-item img{width:100%;height:100%;object-fit:cover}
-.preview-del{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:#0a1426cc;color:#fff;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.preview-del{position:absolute;top:4px;inset-inline-end:4px;width:24px;height:24px;border-radius:50%;border:0;background:#0a1426cc;color:#fff;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .preview-del:hover{background:#d9534f}
+.size-meter{margin-top:8px;font-size:12px;color:var(--muted)}
+.size-meter.warn{color:#d9534f;font-weight:700}
 .video-list-box{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .video-list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12.5px}
 .video-list-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}label{font-size:13px;font-weight:600}.full{grid-column:1/-1}input,select,textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}textarea{min-height:100px}
+.check-label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;margin-top:6px}
+.check-label input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--gold)}
 footer{margin-top:72px;padding:28px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .off{display:none!important}nav a[aria-current]{background:var(--gold);color:#101d32}
 
@@ -184,8 +207,8 @@ dialog h3{margin:0 0 16px;font-size:22px}
 dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
 
 /* Post / Photo / Multi-Video Viewer Modal */
-dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overscroll-behavior:contain}
-.view-img{width:100%;max-height:340px;object-fit:contain;background:#0a1426;display:block;transition:opacity .18s ease}
+dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overscroll-behavior:contain}
+.view-img{width:100%;max-height:360px;object-fit:contain;background:#0a1426;display:block;transition:opacity .18s ease}
 .view-video-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .view-video-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .view-video-nav{display:flex;gap:6px;align-items:center}
@@ -211,8 +234,9 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
 
 @media(max-width:800px){
   .topbar{padding:12px 18px}
-  .topbar b{font-size:18px}
-  .in{padding:0 18px}.top{padding:36px 22px 60px;width:calc(100% - 24px);margin-top:16px}.stats{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}.card{flex-direction:column}.card-media{width:100%;height:190px}.values{grid-template-columns:1fr}.honour{padding:22px}.view-body{padding:18px 20px}.view-thumbs,.photo-nav{padding:10px 20px 0}.search-input{max-width:none;width:100%}
+  .topbar b{font-size:17px}
+  .theme-label{display:none}
+  .in{padding:0 18px}.top{padding:36px 22px 60px;width:calc(100% - 24px);margin-top:16px}.stats{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}.card{flex-direction:column}.card-media{width:100%;height:190px}.values{grid-template-columns:1fr}.honour{padding:22px}.view-body{padding:18px 20px}.view-thumbs,.photo-nav{padding:10px 20px 0}.search-input,.sort-select{max-width:none;width:100%}.toolbar-right{width:100%}
 }
 </style>
 </head>
@@ -223,8 +247,16 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <b>5th District Student Union</b>
+    <b data-i18n="brand">5th District Student Union</b>
   </div>
+  <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+    <span class="theme-label" id="themeLabel">Light</span>
+    <span class="theme-switch-track">
+      <span class="theme-icon">☀</span>
+      <span class="theme-icon">🌙</span>
+      <span class="theme-switch-thumb"></span>
+    </span>
+  </button>
 </header>
 
 <div class="nav-backdrop" id="navBackdrop"></div>
@@ -232,103 +264,143 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
 <aside id="sidebar">
   <div class="aside-top">
     <div class="aside-head">
-      <b>5th District<br>Student Union</b>
+      <b id="asideBrand">5th District<br>Student Union</b>
       <button type="button" class="aside-close" id="menuClose" aria-label="Close menu">&times;</button>
     </div>
     <nav>
-      <a href="#home">Home</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#activities">Activities</a>
-      <a href="#gallery">Media gallery</a>
-      <a href="#admin" id="adminLink" hidden>Admin</a>
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#achievements" data-i18n="navAch">Achievements</a>
+      <a href="#activities" data-i18n="navAct">Activities</a>
+      <a href="#gallery" data-i18n="navGal">Media gallery</a>
+      <a href="#admin" id="adminLink" hidden data-i18n="navAdmin">Admin</a>
     </nav>
   </div>
   <div class="auth-box">
-    <button type="button" class="auth-btn" id="themeBtn">Theme: Auto</button>
-    <button type="button" class="auth-btn" id="loginOpenBtn">Owner Login</button>
-    <button type="button" class="auth-btn" id="logoutBtn" hidden>Sign Out (Admin)</button>
+    <button type="button" class="auth-btn" id="langBtn">Language: EN</button>
+    <button type="button" class="auth-btn" id="loginOpenBtn" data-i18n="ownerLogin">Owner Login</button>
+    <button type="button" class="auth-btn" id="logoutBtn" hidden data-i18n="signOut">Sign Out (Admin)</button>
   </div>
 </aside>
 
 <div class="page">
-<div class="in top"><div class="hero-kicker">Student leadership · 2026—2027</div><h1>5th District<br><span style="color:#c8a65d">Students union</span></h1><p>Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.</p><div class="hero-actions"><a class="btn" href="#achievements">Explore achievements</a><a class="btn alt" href="#gallery">View the media archive</a></div></div>
+<div class="in top">
+  <div class="hero-kicker" data-i18n="heroKicker">Student leadership · 2026—2027</div>
+  <h1 id="heroTitle">5th District<br><span style="color:#c8a65d">Students union</span></h1>
+  <p data-i18n="heroDesc">Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.</p>
+  <div class="hero-actions">
+    <a class="btn" href="#achievements" data-i18n="heroCta1">Explore achievements</a>
+    <a class="btn alt" href="#gallery" data-i18n="heroCta2">View the media archive</a>
+  </div>
+</div>
 
-<div class="stats"><div><span class="num" id="nAll">0</span>Published posts</div><div><span class="num" id="nProj">0</span>Projects</div><div><span class="num" id="nWin">0</span>Achievements</div><div><span class="num">2026–2027</span>Academic year</div></div>
+<div class="stats">
+  <div><span class="num" id="nAll">0</span><span data-i18n="statAll">Published posts</span></div>
+  <div><span class="num" id="nProj">0</span><span data-i18n="statProj">Projects</span></div>
+  <div><span class="num" id="nWin">0</span><span data-i18n="statWin">Achievements</span></div>
+  <div><span class="num">2026–2027</span><span data-i18n="statYear">Academic year</span></div>
+</div>
+
 <main class="in">
 <section id="about">
-  <div class="section-bar"><h2 style="margin:0;flex:1">Our mission</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
-  <p>Student leadership grows through meaningful action.</p>
+  <div class="section-bar"><h2 style="margin:0;flex:1" data-i18n="missionTitle">Our mission</h2><a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a></div>
+  <p data-i18n="missionIntro">Student leadership grows through meaningful action.</p>
   <ul class="values">
-    <li><h3>Participation</h3>Every student has a place to join in and contribute.</li>
-    <li><h3>Responsibility</h3>We lead by example and follow through on our work.</li>
-    <li><h3>Teamwork</h3>We work together to create positive change.</li>
+    <li><h3 data-i18n="val1T">Participation</h3><span data-i18n="val1D">Every student has a place to join in and contribute.</span></li>
+    <li><h3 data-i18n="val2T">Responsibility</h3><span data-i18n="val2D">We lead by example and follow through on our work.</span></li>
+    <li><h3 data-i18n="val3T">Teamwork</h3><span data-i18n="val3D">We work together to create positive change.</span></li>
   </ul>
 </section>
+
 <section id="journey">
-  <div class="section-bar"><h2 style="margin:0;flex:1">Our journey</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
-  <p class="section-intro">Every milestone begins with an idea. This timeline will grow as the Executive Board documents its work throughout the academic year.</p>
+  <div class="section-bar"><h2 style="margin:0;flex:1" data-i18n="journeyTitle">Our journey</h2><a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a></div>
+  <p class="section-intro" data-i18n="journeyIntro">Every milestone begins with an idea. This timeline will grow as the Executive Board documents its work throughout the academic year.</p>
   <div class="journey-grid">
-    <article class="journey-item"><span class="step">01 · Foundation</span><h3>Building the team</h3><p>Setting shared values, responsibilities and a clear direction for student leadership.</p></article>
-    <article class="journey-item"><span class="step">02 · Action</span><h3>Turning plans into work</h3><p>Recording initiatives, school activities, collaborations and student-led projects.</p></article>
-    <article class="journey-item"><span class="step">03 · Recognition</span><h3>Celebrating impact</h3><p>Preserving achievements and the moments that reflect the team’s collective effort.</p></article>
+    <article class="journey-item"><span class="step" data-i18n="step1">01 · Foundation</span><h3 data-i18n="step1T">Building the team</h3><p data-i18n="step1D">Setting shared values, responsibilities and a clear direction for student leadership.</p></article>
+    <article class="journey-item"><span class="step" data-i18n="step2">02 · Action</span><h3 data-i18n="step2T">Turning plans into work</h3><p data-i18n="step2D">Recording initiatives, school activities, collaborations and student-led projects.</p></article>
+    <article class="journey-item"><span class="step" data-i18n="step3">03 · Recognition</span><h3 data-i18n="step3T">Celebrating impact</h3><p data-i18n="step3D">Preserving achievements and the moments that reflect the team’s collective effort.</p></article>
   </div>
 </section>
+
 <section id="honour">
   <div class="honour">
-    <div class="section-bar"><h2 style="margin:0;flex:1">Honour board</h2><a href="#home" class="btn alt back-home" style="color:var(--gold);border-color:#d3b16a66">Back to Home</a></div>
+    <div class="section-bar"><h2 style="margin:0;flex:1" data-i18n="honourTitle">Honour board</h2><a href="#home" class="btn alt back-home" style="color:var(--gold);border-color:#d3b16a66" data-i18n="backHome">Back to Home</a></div>
     <div class="list" id="wins"></div>
   </div>
 </section>
+
 <section id="achievements">
-  <div class="section-bar"><h2 style="margin:0;flex:1">Achievements</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
+  <div class="section-bar"><h2 style="margin:0;flex:1" data-i18n="achTitle">Achievements</h2><a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a></div>
   <div class="list" id="achList"></div>
 </section>
+
 <section id="activities">
-  <div class="section-bar"><h2 style="margin:0;flex:1">Latest activities</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
+  <div class="section-bar"><h2 style="margin:0;flex:1" data-i18n="actTitle">Latest activities</h2><a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a></div>
   <div class="toolbar">
     <div class="chips" id="chips"></div>
-    <input type="search" class="search-input" id="searchBox" placeholder="Search posts…" aria-label="Search posts">
+    <div class="toolbar-right">
+      <select class="sort-select" id="sortSelect" aria-label="Sort posts">
+        <option value="newest" data-i18n="sortNewest">Newest first</option>
+        <option value="oldest" data-i18n="sortOldest">Oldest first</option>
+        <option value="liked" data-i18n="sortLiked">Most liked</option>
+      </select>
+      <input type="search" class="search-input" id="searchBox" placeholder="Search posts…" aria-label="Search posts">
+      <button type="button" class="btn alt sm" id="resetFiltersBtn" hidden data-i18n="resetFilters">Reset filters</button>
+    </div>
   </div>
   <div class="list" id="posts"></div>
 </section>
+
 <section id="gallery" class="off">
-  <div class="section-bar"><h2 style="margin:0;flex:1">Media gallery</h2><a href="#home" class="btn alt back-home" id="backFromGallery">Back to Home</a></div>
+  <div class="section-bar"><h2 style="margin:0;flex:1" data-i18n="galTitle">Media gallery</h2><a href="#home" class="btn alt back-home" id="backFromGallery" data-i18n="backHome">Back to Home</a></div>
   <div class="gallery" id="photos"></div>
 </section>
+
 <section id="admin" hidden>
-  <div class="section-bar"><h2 id="formTitle" style="margin:0;flex:1">Create a post</h2><a href="#home" class="btn alt back-home">Back to Home</a></div>
+  <div class="section-bar"><h2 id="formTitle" style="margin:0;flex:1">Create a post</h2><a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a></div>
   <form class="panel" id="form"><div class="fields">
-<label>Title<input id="title" required maxlength="120"></label>
-<label>Category<select id="category"><option>Activity</option><option>Project</option><option>Competition</option><option>Achievement</option><option>Honour</option><option>Announcement</option></select></label>
-<label class="full">Description<textarea id="description" required maxlength="3000"></textarea></label>
-<label>Date<input id="date" type="date"></label>
-<div class="full">
-  <label>Photos (you can select multiple)<input id="image" type="file" accept="image/*" multiple></label>
-  <div class="preview-grid" id="previewBox" hidden></div>
-</div>
-<div class="full">
-  <label>Video links (optional — add one or more YouTube, Google Drive, or direct video URLs)</label>
-  <div style="display:flex;gap:8px;margin-top:6px">
-    <input id="videoInput" type="url" maxlength="500" placeholder="https://...">
-    <button type="button" class="btn alt sm" id="addVideoBtn">Add video</button>
+    <label>Title<input id="title" required maxlength="120"></label>
+    <label>Category<select id="category"><option>Activity</option><option>Project</option><option>Competition</option><option>Achievement</option><option>Honour</option><option>Announcement</option></select></label>
+    <label class="full">Description<textarea id="description" required maxlength="3000"></textarea></label>
+    <label>Date<input id="date" type="date"></label>
+    <label>School / Tag (optional)<input id="tag" maxlength="60" placeholder="e.g. Executive Board, School Name"></label>
+    <div class="full">
+      <label class="check-label"><input type="checkbox" id="pinned"> Pin this post to the top of Latest activities</label>
+    </div>
+    <div class="full">
+      <label>Photos (you can select multiple)<input id="image" type="file" accept="image/*" multiple></label>
+      <div class="preview-grid" id="previewBox" hidden></div>
+      <div class="size-meter" id="sizeMeter">Estimated post size: 0 KB / 950 KB limit</div>
+    </div>
+    <div class="full">
+      <label>Video links (optional — add one or more YouTube, Google Drive, or direct video URLs)</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input id="videoInput" type="url" maxlength="500" placeholder="https://...">
+        <button type="button" class="btn alt sm" id="addVideoBtn">Add video</button>
+      </div>
+      <div class="video-list-box" id="videoListBox" hidden></div>
+    </div>
   </div>
-  <div class="video-list-box" id="videoListBox" hidden></div>
-</div>
-</div><p><button type="button" class="btn" id="save">Publish post</button> <button type="reset" class="btn alt">Clear</button></p><div class="meta" id="status" role="status"></div></form>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button type="button" class="btn" id="save">Publish post</button>
+    <button type="button" class="btn alt" id="previewBtn">Preview</button>
+    <button type="reset" class="btn alt">Clear</button>
+  </p>
+  <div class="meta" id="status" role="status"></div>
+  </form>
 </section>
 </main>
-<footer>5th District Student Union, Fifth District Schools. Leadership, creativity, impact.</footer>
+<footer data-i18n="footerText">5th District Student Union, Fifth District Schools. Leadership, creativity, impact.</footer>
 </div>
 
 <!-- Login Modal -->
 <dialog id="loginModal">
   <form id="loginForm" autocomplete="off">
-    <h3>Owner Sign In</h3>
+    <h3 data-i18n="loginHeading">Owner Sign In</h3>
     <div class="fields">
-      <label>Email<input id="loginEmail" type="email" placeholder="Enter admin email" autocomplete="off" required></label>
-      <label>Password<input id="loginPass" type="password" placeholder="Enter password" autocomplete="new-password" required></label>
+      <label><span data-i18n="emailLabel">Email</span><input id="loginEmail" type="email" placeholder="Enter admin email" autocomplete="off" required></label>
+      <label><span data-i18n="passLabel">Password</span><input id="loginPass" type="password" placeholder="Enter password" autocomplete="new-password" required></label>
     </div>
-    <p style="margin:0"><button type="submit" class="btn" id="loginSubmit">Sign In</button> <button type="button" class="btn alt" id="loginCancel">Cancel</button></p>
+    <p style="margin:0"><button type="submit" class="btn" id="loginSubmit" data-i18n="signInBtn">Sign In</button> <button type="button" class="btn alt" id="loginCancel" data-i18n="cancelBtn">Cancel</button></p>
     <div class="meta" id="loginStatus" style="margin-top:10px;color:#d9534f"></div>
   </form>
 </dialog>
@@ -337,8 +409,9 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
 <dialog id="viewModal">
   <img id="viewImg" class="view-img" alt="" hidden>
   <div id="photoNav" class="photo-nav" hidden>
-    <button type="button" class="btn alt sm" id="prevPhoto">Prev photo</button>
-    <button type="button" class="btn alt sm" id="nextPhoto">Next photo</button>
+    <button type="button" class="btn alt sm" id="prevPhoto" data-i18n="prevPhoto">Prev photo</button>
+    <span class="meta" id="photoCounter"></span>
+    <button type="button" class="btn alt sm" id="nextPhoto" data-i18n="nextPhoto">Next photo</button>
   </div>
   <div id="viewThumbs" class="view-thumbs" hidden></div>
   <div class="view-body">
@@ -371,13 +444,16 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
         </button>
         <a id="viewVideo" class="btn sm" target="_blank" rel="noopener" hidden>Open video</a>
         <button type="button" class="btn alt sm" id="hideVideoBtn" hidden>Hide video</button>
-        <button type="button" class="btn alt sm" id="sharePostBtn">Share post</button>
-        <button type="button" class="btn alt sm" id="viewCloseBtn">Close</button>
+        <button type="button" class="btn alt sm" id="sharePostBtn" data-i18n="sharePost">Share post</button>
+        <button type="button" class="btn alt sm" id="copyCaptionBtn" data-i18n="copyCaption">Copy caption</button>
+        <button type="button" class="btn alt sm" id="modalEditBtn" hidden>Edit</button>
+        <button type="button" class="btn alt sm" id="modalDeleteBtn" style="color:#d9534f;border-color:#d9534f66" hidden>Delete</button>
+        <button type="button" class="btn alt sm" id="viewCloseBtn" data-i18n="closeBtn">Close</button>
         <span class="meta" id="shareFeedback" style="color:var(--gold);font-weight:600"></span>
       </div>
       <div class="post-nav" id="postNav">
-        <button type="button" class="btn alt sm" id="prevPost">Previous post</button>
-        <button type="button" class="btn alt sm" id="nextPost">Next post</button>
+        <button type="button" class="btn alt sm" id="prevPost" data-i18n="prevPost">Previous post</button>
+        <button type="button" class="btn alt sm" id="nextPost" data-i18n="nextPost">Next post</button>
       </div>
     </div>
   </div>
@@ -411,11 +487,122 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-let items = [], editing = null, filter = 'All', query = '', admin = false, loadText = 'Loading posts…';
+let items = [], editing = null, filter = 'All', query = '', sortMode = 'newest', admin = false, loadText = 'Loading posts…';
 let currentImages = [], currentVideos = [];
 let modalPostId = null, modalPhotoIdx = 0, modalVideos = [], modalVideoIdx = 0, videoExpanded = false;
+let isPreviewMode = false, previewData = null;
 let pendingDeepPost = null, currentVideoSource = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+let currentLang = localStorage.getItem('su-lang') || 'en';
+const I18N = {
+  en: {
+    brand: '5th District Student Union',
+    asideBrand: '5th District<br>Student Union',
+    navHome: 'Home', navAch: 'Achievements', navAct: 'Activities', navGal: 'Media gallery', navAdmin: 'Admin',
+    ownerLogin: 'Owner Login', signOut: 'Sign Out (Admin)',
+    heroKicker: 'Student leadership · 2026—2027',
+    heroTitle: '5th District<br><span style="color:#c8a65d">Students union</span>',
+    heroDesc: 'Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.',
+    heroCta1: 'Explore achievements', heroCta2: 'View the media archive',
+    statAll: 'Published posts', statProj: 'Projects', statWin: 'Achievements', statYear: 'Academic year',
+    missionTitle: 'Our mission', backHome: 'Back to Home',
+    missionIntro: 'Student leadership grows through meaningful action.',
+    val1T: 'Participation', val1D: 'Every student has a place to join in and contribute.',
+    val2T: 'Responsibility', val2D: 'We lead by example and follow through on our work.',
+    val3T: 'Teamwork', val3D: 'We work together to create positive change.',
+    journeyTitle: 'Our journey',
+    journeyIntro: 'Every milestone begins with an idea. This timeline will grow as the Executive Board documents its work throughout the academic year.',
+    step1: '01 · Foundation', step1T: 'Building the team', step1D: 'Setting shared values, responsibilities and a clear direction for student leadership.',
+    step2: '02 · Action', step2T: 'Turning plans into work', step2D: 'Recording initiatives, school activities, collaborations and student-led projects.',
+    step3: '03 · Recognition', step3T: 'Celebrating impact', step3D: 'Preserving achievements and the moments that reflect the team’s collective effort.',
+    honourTitle: 'Honour board', achTitle: 'Achievements', actTitle: 'Latest activities', galTitle: 'Media gallery',
+    sortNewest: 'Newest first', sortOldest: 'Oldest first', sortLiked: 'Most liked',
+    searchPh: 'Search posts…', resetFilters: 'Reset filters',
+    footerText: '5th District Student Union, Fifth District Schools. Leadership, creativity, impact.',
+    loginHeading: 'Owner Sign In', emailLabel: 'Email', passLabel: 'Password', signInBtn: 'Sign In', cancelBtn: 'Cancel',
+    prevPhoto: 'Prev photo', nextPhoto: 'Next photo', sharePost: 'Share post', copyCaption: 'Copy caption', closeBtn: 'Close',
+    prevPost: 'Previous post', nextPost: 'Next post',
+    like: 'Like', liked: 'Liked', langBtn: 'Language: EN',
+    themeLight: 'Light', themeDark: 'Dark'
+  },
+  ar: {
+    brand: 'اتحاد طلاب الحي الخامس',
+    asideBrand: 'اتحاد طلاب<br>الحي الخامس',
+    navHome: 'الرئيسية', navAch: 'الإنجازات', navAct: 'الأنشطة', navGal: 'معرض الوسائط', navAdmin: 'لوحة الإدارة',
+    ownerLogin: 'دخول المشرف', signOut: 'تسجيل الخروج',
+    heroKicker: 'القيادة الطلابية · 2026—2027',
+    heroTitle: 'اتحاد طلاب<br><span style="color:#c8a65d">الحي الخامس</span>',
+    heroDesc: 'مدارس الحي الخامس — المرحلة الثانوية. أرشيف إعلامي مستقل يوثق مبادراتنا، ويحتفي بالقيادة الطلابية، ويحفظ أعمال المكتب التنفيذي.',
+    heroCta1: 'استكشف الإنجازات', heroCta2: 'عرض معرض الوسائط',
+    statAll: 'منشورات منشورة', statProj: 'مشروعات', statWin: 'إنجازات', statYear: 'العام الدراسي',
+    missionTitle: 'رسالتنا', backHome: 'العودة للرئيسية',
+    missionIntro: 'تنمو القيادة الطلابية من خلال العمل الهادف.',
+    val1T: 'المشاركة', val1D: 'لكل طالب مكان للمشاركة والمساهمة الفعّالة.',
+    val2T: 'المسؤولية', val2D: 'نقود بالقدوة ونلتزم بإنجاز أعمالنا.',
+    val3T: 'العمل الجماعي', val3D: 'نعمل معاً لإحداث تغيير إيجابي.',
+    journeyTitle: 'رحلتنا',
+    journeyIntro: 'كل إنجاز يبدأ بفكرة. ينمو هذا الخط الزمني مع توثيق أعمال المكتب التنفيذي طوال العام الدراسي.',
+    step1: '01 · التأسيس', step1T: 'بناء الفريق', step1D: 'ترسيخ القيم المشتركة والمسؤوليات وتحديد اتجاه واضح للقيادة الطلابية.',
+    step2: '02 · العمل', step2T: 'تحويل الخطط لواقع', step2D: 'توثيق المبادرات والأنشطة المدرسية والتعاونات والمشاريع الطلابية.',
+    step3: '03 · التقدير', step3T: 'الاحتفاء بالأثر', step3D: 'حفظ الإنجازات واللحظات التي تعكس الجهد الجماعي للفريق.',
+    honourTitle: 'لوحة الشرف', achTitle: 'الإنجازات', actTitle: 'أحدث الأنشطة', galTitle: 'معرض الوسائط',
+    sortNewest: 'الأحدث أولاً', sortOldest: 'الأقدم أولاً', sortLiked: 'الأكثر إعجاباً',
+    searchPh: 'ابحث في المنشورات…', resetFilters: 'إعادة الضبط',
+    footerText: 'اتحاد طلاب الحي الخامس — مدارس الحي الخامس. قيادة، إبداع، أثر.',
+    loginHeading: 'تسجيل دخول المشرف', emailLabel: 'البريد الإلكتروني', passLabel: 'كلمة المرور', signInBtn: 'دخول', cancelBtn: 'إلغاء',
+    prevPhoto: 'الصورة السابقة', nextPhoto: 'الصورة التالية', sharePost: 'مشاركة الرابط', copyCaption: 'نسخ الوصف', closeBtn: 'إغلاق',
+    prevPost: 'المنشور السابق', nextPost: 'المنشور التالي',
+    like: 'إعجاب', liked: 'أعجبني', langBtn: 'اللغة: عربي',
+    themeLight: 'فاتح', themeDark: 'داكن'
+  }
+};
+
+function isDarkActive() {
+  const cur = document.documentElement.dataset.theme;
+  if (cur === 'dark') return true;
+  if (cur === 'light') return false;
+  return matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function syncThemeSwitch() {
+  const dark = isDarkActive();
+  const t = I18N[currentLang];
+  $('themeSwitch').setAttribute('aria-checked', String(dark));
+  $('themeLabel').textContent = dark ? t.themeDark : t.themeLight;
+}
+
+$('themeSwitch').onclick = () => {
+  const nextDark = !isDarkActive();
+  const next = nextDark ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('su-theme', next);
+  syncThemeSwitch();
+};
+
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (!document.documentElement.dataset.theme) syncThemeSwitch();
+});
+
+function applyLang(lang) {
+  currentLang = lang === 'ar' ? 'ar' : 'en';
+  localStorage.setItem('su-lang', currentLang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  const t = I18N[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key]) el.textContent = t[key];
+  });
+  $('asideBrand').innerHTML = t.asideBrand;
+  $('heroTitle').innerHTML = t.heroTitle;
+  $('searchBox').placeholder = t.searchPh;
+  $('langBtn').textContent = t.langBtn;
+  syncThemeSwitch();
+  render();
+  if (modalPostId && !isPreviewMode) updateLikeButtonsUI(modalPostId);
+}
+$('langBtn').onclick = () => applyLang(currentLang === 'en' ? 'ar' : 'en');
 
 let currentUser = null;
 let anonymousSignInStarted = false;
@@ -431,12 +618,7 @@ function rebuildLikeState() {
 
   likeDocs.forEach(like => {
     if (!like.postId || !like.userId) return;
-
-    visitorLikeCounts.set(
-      like.postId,
-      (visitorLikeCounts.get(like.postId) || 0) + 1
-    );
-
+    visitorLikeCounts.set(like.postId, (visitorLikeCounts.get(like.postId) || 0) + 1);
     if (currentUser && like.userId === currentUser.uid) {
       userLikedPostIds.add(like.postId);
     }
@@ -452,7 +634,7 @@ function getLikesCount(x) {
 function updateLikeButtonsUI(id) {
   const x = items.find(i => i.id === id);
   if (!x) return;
-
+  const t = I18N[currentLang];
   const isLiked = userLikedPostIds.has(id);
   const count = getLikesCount(x);
 
@@ -461,23 +643,23 @@ function updateLikeButtonsUI(id) {
     btn.disabled = pendingLikeIds.has(id);
     btn.setAttribute('aria-pressed', String(isLiked));
     btn.setAttribute('aria-label', isLiked ? 'Unlike post' : 'Like post');
-    btn.innerHTML = `<span class="heart-icon">${isLiked ? '♥' : '♡'}</span><span>${isLiked ? 'Liked' : 'Like'}</span><span>${count}</span>`;
+    btn.innerHTML = `<span class="heart-icon">${isLiked ? '♥' : '♡'}</span><span>${isLiked ? t.liked : t.like}</span><span>${count}</span>`;
   });
 
-  if (modalPostId === id) {
+  if (modalPostId === id && !isPreviewMode) {
     $('modalLikeBtn').classList.toggle('liked', isLiked);
     $('modalLikeBtn').disabled = pendingLikeIds.has(id);
     $('modalLikeBtn').setAttribute('aria-pressed', String(isLiked));
     $('modalLikeIcon').textContent = isLiked ? '♥' : '♡';
-    $('modalLikeLabel').textContent = isLiked ? 'Liked' : 'Like';
+    $('modalLikeLabel').textContent = isLiked ? t.liked : t.like;
     $('modalLikeCount').textContent = count;
   }
 }
 
 async function toggleLike(id) {
+  if (isPreviewMode) return;
   const x = items.find(i => i.id === id);
   const user = auth.currentUser;
-
   if (!x || !user || pendingLikeIds.has(id)) return;
 
   const isLiked = userLikedPostIds.has(id);
@@ -487,15 +669,8 @@ async function toggleLike(id) {
   updateLikeButtonsUI(id);
 
   try {
-    if (isLiked) {
-      await deleteDoc(likeRef);
-    } else {
-      await setDoc(likeRef, {
-        postId: id,
-        userId: user.uid,
-        createdAt: Date.now()
-      });
-    }
+    if (isLiked) await deleteDoc(likeRef);
+    else await setDoc(likeRef, { postId: id, userId: user.uid, createdAt: Date.now() });
   } catch (error) {
     console.error('Like error:', error);
     alert('Could not save your like. Please try again.');
@@ -512,11 +687,37 @@ function getPostVideos(x) {
   return /^https:\/\//.test(x.video) ? [String(x.video).trim()] : [];
 }
 
+function updateSizeMeter() {
+  const draft = {
+    title: $('title').value.trim(),
+    category: $('category').value,
+    description: $('description').value.trim(),
+    date: $('date').value,
+    tag: $('tag').value.trim(),
+    pinned: $('pinned').checked,
+    video: currentVideos[0] || '',
+    videos: currentVideos,
+    image: currentImages[0] || '',
+    images: currentImages
+  };
+  const bytes = new Blob([JSON.stringify(draft)]).size;
+  const kb = Math.round(bytes / 1024);
+  const meter = $('sizeMeter');
+  if (kb > 850) {
+    meter.className = 'size-meter warn';
+    meter.textContent = `Warning: Estimated post size is ${kb} KB / 950 KB limit. Remove a photo to avoid Firestore errors.`;
+  } else {
+    meter.className = 'size-meter';
+    meter.textContent = `Estimated post size: ${kb} KB / 950 KB limit`;
+  }
+}
+
 function renderVideoInputs() {
   const box = $('videoListBox');
   if (!currentVideos.length) {
     box.innerHTML = '';
     box.hidden = true;
+    updateSizeMeter();
     return;
   }
   box.hidden = false;
@@ -526,6 +727,7 @@ function renderVideoInputs() {
       <button type="button" class="link" data-rm-vid="${idx}">Remove</button>
     </div>
   `).join('');
+  updateSizeMeter();
 }
 
 $('addVideoBtn').onclick = () => {
@@ -552,13 +754,11 @@ $('videoInput').onkeydown = e => {
   }
 };
 
-// Convert YouTube, Google Drive & direct video URLs to playable modal sources
 function getEmbedVideoUrl(rawUrl) {
   if (!rawUrl || !/^https:\/\//.test(rawUrl)) return null;
   try {
     const u = new URL(rawUrl);
     const host = u.hostname.replace(/^www\./, '');
-
     if (host === 'youtu.be') {
       const id = u.pathname.slice(1).split('/')[0];
       return id ? { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1` } : null;
@@ -571,7 +771,6 @@ function getEmbedVideoUrl(rawUrl) {
       }
       return id ? { kind: 'iframe', src: `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1` } : null;
     }
-
     if (host === 'drive.google.com') {
       let id = u.searchParams.get('id');
       if (!id) {
@@ -580,7 +779,6 @@ function getEmbedVideoUrl(rawUrl) {
       }
       return id ? { kind: 'iframe', src: `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` } : null;
     }
-
     if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u.pathname)) {
       return { kind: 'video', src: rawUrl };
     }
@@ -600,39 +798,47 @@ $('menuClose').onclick = () => toggleMenu(false);
 $('navBackdrop').onclick = () => toggleMenu(false);
 $('sidebar').querySelectorAll('nav a, .auth-btn').forEach(el => {
   el.addEventListener('click', () => {
-    if (el.id !== 'themeBtn') toggleMenu(false);
+    if (el.id !== 'langBtn') toggleMenu(false);
   });
 });
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && $('sidebar').classList.contains('open')) toggleMenu(false);
-});
 
-// Theme switcher
-function updateThemeLabel() {
-  const cur = document.documentElement.dataset.theme;
-  $('themeBtn').textContent = cur === 'dark' ? 'Theme: Dark' : cur === 'light' ? 'Theme: Light' : 'Theme: Auto';
-}
-updateThemeLabel();
-$('themeBtn').onclick = () => {
-  const cur = document.documentElement.dataset.theme;
-  const next = !cur ? 'dark' : cur === 'dark' ? 'light' : '';
-  if (next) {
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('su-theme', next);
-  } else {
-    delete document.documentElement.dataset.theme;
-    localStorage.removeItem('su-theme');
+// Keyboard shortcuts (Esc for menu, Arrows for modal photos/posts)
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('sidebar').classList.contains('open')) {
+    toggleMenu(false);
+    return;
   }
-  updateThemeLabel();
-};
+  if ($('viewModal').open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+    if (e.key === 'ArrowLeft') {
+      if (!$('photoNav').hidden && !$('prevPhoto').disabled) $('prevPhoto').click();
+      else if (!isPreviewMode && !$('prevPost').disabled) $('prevPost').click();
+    } else if (e.key === 'ArrowRight') {
+      if (!$('photoNav').hidden && !$('nextPhoto').disabled) $('nextPhoto').click();
+      else if (!isPreviewMode && !$('nextPost').disabled) $('nextPost').click();
+    }
+  }
+});
 
 function getPostImages(x) {
   const arr = Array.isArray(x.images) ? x.images : (x.image ? [x.image] : []);
   return arr.filter(src => /^data:image\//.test(src));
 }
 
-function getSortedPosts() {
-  return [...items].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.created - a.created);
+function getSortedPosts(mode = 'newest') {
+  const list = [...items];
+  list.sort((a, b) => {
+    const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+    if (pinDiff !== 0) return pinDiff;
+    if (mode === 'liked') {
+      const diff = getLikesCount(b) - getLikesCount(a);
+      if (diff !== 0) return diff;
+    }
+    if (mode === 'oldest') {
+      return (a.date || '').localeCompare(b.date || '') || (a.created || 0) - (b.created || 0);
+    }
+    return (b.date || '').localeCompare(a.date || '') || (b.created || 0) - (a.created || 0);
+  });
+  return list;
 }
 
 function renderPreviews() {
@@ -640,6 +846,7 @@ function renderPreviews() {
   if (!currentImages.length) {
     box.innerHTML = '';
     box.hidden = true;
+    updateSizeMeter();
     return;
   }
   box.hidden = false;
@@ -649,30 +856,35 @@ function renderPreviews() {
       <button type="button" class="preview-del" data-rm-img="${idx}" aria-label="Remove photo">&times;</button>
     </div>
   `).join('');
+  updateSizeMeter();
 }
 
 function card(x, isSpotlight = false) {
+  const t = I18N[currentLang];
   const imgs = getPostImages(x);
   const vids = getPostVideos(x);
   const isLiked = userLikedPostIds.has(x.id);
   const count = getLikesCount(x);
-  return `<article class="card${isSpotlight ? ' spotlight' : ''}" data-open="${esc(x.id)}">
+  return `<article class="card${isSpotlight ? ' spotlight' : ''}${x.pinned ? ' pinned' : ''}" data-open="${esc(x.id)}">
     ${imgs.length ? `
       <div class="card-media">
         <img src="${esc(imgs[0])}" alt="${esc(x.title)}">
         ${imgs.length > 1 ? `<span class="img-badge">+${imgs.length - 1}</span>` : ''}
       </div>` : ''}
     <div class="body">
-      <div class="meta">${isSpotlight ? `<span class="spotlight-tag">Spotlight</span>` : ''}${esc(x.category)}${x.date ? ', ' + esc(x.date) : ''}${vids.length ? ` · ${vids.length} ${vids.length === 1 ? 'Video' : 'Videos'}` : ''}</div>
+      <div class="meta">
+        ${x.pinned ? `<span class="pin-tag">Pinned</span>` : ''}
+        ${isSpotlight ? `<span class="spotlight-tag">Spotlight</span>` : ''}
+        ${esc(x.category)}${x.date ? ', ' + esc(x.date) : ''}${x.tag ? `<span class="tag-pill">${esc(x.tag)}</span>` : ''}${vids.length ? ` · ${vids.length} ${vids.length === 1 ? 'Video' : 'Videos'}` : ''}
+      </div>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.description)}</p>
       <div class="card-actions">
         <button type="button" class="like-btn${isLiked ? ' liked' : ''}" data-like="${esc(x.id)}" aria-pressed="${isLiked}" aria-label="${isLiked ? 'Unlike post' : 'Like post'}">
           <span class="heart-icon">${isLiked ? '♥' : '♡'}</span>
-          <span>${isLiked ? 'Liked' : 'Like'}</span>
+          <span>${isLiked ? t.liked : t.like}</span>
           <span>${count}</span>
         </button>
-        ${admin ? `<button class="link" data-edit="${esc(x.id)}">Edit</button><button class="link" data-del="${esc(x.id)}">Delete</button>` : ''}
       </div>
     </div>
   </article>`;
@@ -681,17 +893,18 @@ function card(x, isSpotlight = false) {
 const empty = t => `<div class="panel empty">${loadText || t}</div>`;
 
 function render() {
-  const all = getSortedPosts();
-  const achList = all.filter(x => x.category === 'Achievement');
-  const honourList = all.filter(x => x.category === 'Honour');
+  const all = getSortedPosts(sortMode);
+  const achList = getSortedPosts('newest').filter(x => x.category === 'Achievement');
+  const honourList = getSortedPosts('newest').filter(x => x.category === 'Honour');
   const q = query.trim().toLowerCase();
 
   const filteredPosts = all.filter(x => {
     const matchCat = filter === 'All' || x.category === filter;
-    const matchQ = !q || [x.title, x.description, x.category, x.date].some(f => String(f || '').toLowerCase().includes(q));
+    const matchQ = !q || [x.title, x.description, x.category, x.date, x.tag].some(f => String(f || '').toLowerCase().includes(q));
     return matchCat && matchQ;
   });
 
+  $('resetFiltersBtn').hidden = (filter === 'All' && !q && sortMode === 'newest');
   $('nAll').textContent = all.length;
   $('nProj').textContent = all.filter(x => x.category === 'Project').length;
   $('nWin').textContent = achList.length;
@@ -701,7 +914,7 @@ function render() {
   $('achList').innerHTML = achList.map(x => card(x, false)).join('') || empty('Achievements will appear here.');
   $('wins').innerHTML = honourList.map((x, i) => card(x, i === 0)).join('') || empty('Honour board items will appear here.');
 
-  const galleryHtml = all.flatMap(x =>
+  const galleryHtml = getSortedPosts('newest').flatMap(x =>
     getPostImages(x).map((src, idx) =>
       `<img src="${esc(src)}" alt="${esc(x.title)}" data-open="${esc(x.id)}" data-idx="${idx}">`
     )
@@ -711,6 +924,20 @@ function render() {
 
 $('searchBox').oninput = e => {
   query = e.target.value;
+  render();
+};
+
+$('sortSelect').onchange = e => {
+  sortMode = e.target.value;
+  render();
+};
+
+$('resetFiltersBtn').onclick = () => {
+  filter = 'All';
+  query = '';
+  sortMode = 'newest';
+  $('searchBox').value = '';
+  $('sortSelect').value = 'newest';
   render();
 };
 
@@ -732,6 +959,7 @@ function setActiveModalImage(imgs, idx, title) {
   $('photoNav').hidden = !hasMultiple;
   $('prevPhoto').disabled = modalPhotoIdx === 0;
   $('nextPhoto').disabled = modalPhotoIdx === imgs.length - 1;
+  $('photoCounter').textContent = `${modalPhotoIdx + 1} / ${imgs.length}`;
 
   if (hasMultiple) {
     $('viewThumbs').innerHTML = imgs.map((src, i) =>
@@ -807,12 +1035,10 @@ function playVideoAtIndex(idx, forceExpand = false) {
   }
 }
 
-function openItem(id, startIdx = 0) {
-  const list = getSortedPosts();
-  const pos = list.findIndex(i => i.id === id);
-  if (pos === -1) return;
-  const x = list[pos];
-  modalPostId = x.id;
+function openPostObject(x, startIdx = 0, preview = false) {
+  isPreviewMode = preview;
+  previewData = preview ? x : null;
+  modalPostId = preview ? null : x.id;
   $('shareFeedback').textContent = '';
 
   videoExpanded = false;
@@ -820,25 +1046,96 @@ function openItem(id, startIdx = 0) {
   modalVideoIdx = 0;
   playVideoAtIndex(0, false);
 
-  updateLikeButtonsUI(x.id);
-
   const imgs = getPostImages(x);
   setActiveModalImage(imgs, startIdx, x.title);
 
-  $('viewMeta').textContent = x.category + (x.date ? ', ' + x.date : '');
-  $('viewTitle').textContent = x.title || '';
+  $('viewMeta').textContent = (preview ? '[PREVIEW] ' : '') + x.category + (x.date ? ', ' + x.date : '') + (x.tag ? ' · ' + x.tag : '');
+  $('viewTitle').textContent = x.title || '(Untitled post)';
   $('viewDesc').textContent = x.description || '';
 
-  $('prevPost').disabled = pos === 0;
-  $('nextPost').disabled = pos === list.length - 1;
-  $('postNav').hidden = list.length <= 1;
+  $('modalLikeBtn').hidden = preview;
+  $('sharePostBtn').hidden = preview;
+  $('copyCaptionBtn').hidden = preview;
+  $('modalEditBtn').hidden = preview || !admin;
+  $('modalDeleteBtn').hidden = preview || !admin;
+  $('modalDeleteBtn').textContent = 'Delete';
+  $('modalDeleteBtn').disabled = false;
+
+  if (!preview) {
+    updateLikeButtonsUI(x.id);
+    const list = getSortedPosts(sortMode);
+    const pos = list.findIndex(i => i.id === x.id);
+    $('prevPost').disabled = pos <= 0;
+    $('nextPost').disabled = pos === -1 || pos >= list.length - 1;
+    $('postNav').hidden = list.length <= 1;
+  } else {
+    $('postNav').hidden = true;
+  }
 
   if (!$('viewModal').open) $('viewModal').showModal();
   $('viewModal').scrollTop = 0;
 }
 
+function openItem(id, startIdx = 0) {
+  const x = items.find(i => i.id === id);
+  if (!x) return;
+  openPostObject(x, startIdx, false);
+}
+
+$('previewBtn').onclick = () => {
+  const pendingUrl = $('videoInput').value.trim();
+  const vids = [...currentVideos];
+  if (pendingUrl && /^https:\/\//.test(pendingUrl) && !vids.includes(pendingUrl)) vids.push(pendingUrl);
+  openPostObject({
+    title: $('title').value.trim(),
+    category: $('category').value,
+    description: $('description').value.trim(),
+    date: $('date').value,
+    tag: $('tag').value.trim(),
+    pinned: $('pinned').checked,
+    images: [...currentImages],
+    videos: vids
+  }, 0, true);
+};
+
 $('modalLikeBtn').onclick = () => {
   if (modalPostId) toggleLike(modalPostId);
+};
+
+$('modalEditBtn').onclick = () => {
+  if (!admin || !modalPostId) return;
+  const x = items.find(i => i.id === modalPostId);
+  if (!x) return;
+  closeViewModal();
+  $('form').reset();
+  editing = x.id;
+  ['title', 'category', 'description', 'date', 'tag'].forEach(k => $(k).value = x[k] || '');
+  $('pinned').checked = !!x.pinned;
+  currentImages = [...getPostImages(x)];
+  currentVideos = [...getPostVideos(x)];
+  renderPreviews();
+  renderVideoInputs();
+  $('formTitle').textContent = 'Edit post';
+  $('save').textContent = 'Save changes';
+  location.hash = 'admin';
+};
+
+$('modalDeleteBtn').onclick = async () => {
+  if (!admin || !modalPostId) return;
+  const btn = $('modalDeleteBtn');
+  if (btn.textContent === 'Delete') {
+    btn.textContent = 'Click again to delete';
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Deleting…';
+  try {
+    await deleteDoc(doc(db, 'posts', modalPostId));
+    closeViewModal();
+  } catch (err) {
+    btn.textContent = 'Delete failed';
+    btn.disabled = false;
+  }
 };
 
 $('viewVideo').onclick = e => {
@@ -864,6 +1161,8 @@ $('hideVideoBtn').onclick = () => {
 
 function closeViewModal() {
   videoExpanded = false;
+  isPreviewMode = false;
+  previewData = null;
   stopModalPlayback();
   $('viewModal').close();
   if (location.hash.startsWith('#post=')) {
@@ -890,26 +1189,41 @@ $('sharePostBtn').onclick = async () => {
   }
 };
 
+$('copyCaptionBtn').onclick = async () => {
+  if (!modalPostId) return;
+  const shareUrl = location.origin + location.pathname + '#post=' + encodeURIComponent(modalPostId);
+  const title = $('viewTitle').textContent.trim();
+  const desc = $('viewDesc').textContent.trim();
+  const snippet = desc.length > 180 ? desc.slice(0, 177) + '…' : desc;
+  const text = `${title}\n${snippet}\n${shareUrl}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    $('shareFeedback').textContent = 'Caption copied!';
+  } catch {
+    prompt('Copy caption:', text);
+  }
+};
+
 $('prevPhoto').onclick = () => {
-  const x = items.find(i => i.id === modalPostId);
+  const x = isPreviewMode ? previewData : items.find(i => i.id === modalPostId);
   if (!x) return;
   setActiveModalImage(getPostImages(x), modalPhotoIdx - 1, x.title);
 };
 
 $('nextPhoto').onclick = () => {
-  const x = items.find(i => i.id === modalPostId);
+  const x = isPreviewMode ? previewData : items.find(i => i.id === modalPostId);
   if (!x) return;
   setActiveModalImage(getPostImages(x), modalPhotoIdx + 1, x.title);
 };
 
 $('prevPost').onclick = () => {
-  const list = getSortedPosts();
+  const list = getSortedPosts(sortMode);
   const pos = list.findIndex(i => i.id === modalPostId);
   if (pos > 0) openItem(list[pos - 1].id, 0);
 };
 
 $('nextPost').onclick = () => {
-  const list = getSortedPosts();
+  const list = getSortedPosts(sortMode);
   const pos = list.findIndex(i => i.id === modalPostId);
   if (pos !== -1 && pos < list.length - 1) openItem(list[pos + 1].id, 0);
 };
@@ -946,6 +1260,8 @@ $('image').onchange = async () => {
   $('image').value = '';
 };
 
+['title', 'description', 'tag'].forEach(id => $(id).addEventListener('input', updateSizeMeter));
+
 onAuthStateChanged(auth, user => {
   currentUser = user;
 
@@ -957,9 +1273,7 @@ onAuthStateChanged(auth, user => {
     });
   }
 
-  if (user) {
-    anonymousSignInStarted = false;
-  }
+  if (user) anonymousSignInStarted = false;
 
   admin = !!(user && user.email === OWNER_EMAIL);
   rebuildLikeState();
@@ -969,9 +1283,12 @@ onAuthStateChanged(auth, user => {
   $('loginOpenBtn').hidden = admin;
   $('logoutBtn').hidden = !admin;
 
-  if (!admin && location.hash === '#admin') {
-    location.hash = 'home';
+  if ($('viewModal').open && modalPostId && !isPreviewMode) {
+    $('modalEditBtn').hidden = !admin;
+    $('modalDeleteBtn').hidden = !admin;
   }
+
+  if (!admin && location.hash === '#admin') location.hash = 'home';
 
   render();
   route();
@@ -979,31 +1296,10 @@ onAuthStateChanged(auth, user => {
 
 onSnapshot(collection(db, 'posts'), snapshot => {
   const newItems = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
-
-  const isOnlyLikesUpdate = items.length > 0 && items.length === newItems.length && newItems.every(n => {
-    const o = items.find(i => i.id === n.id);
-    const oVids = o ? getPostVideos(o) : [];
-    const nVids = getPostVideos(n);
-    return o
-      && o.title === n.title
-      && o.description === n.description
-      && o.category === n.category
-      && o.date === n.date
-      && o.video === n.video
-      && oVids.length === nVids.length
-      && oVids.every((v, idx) => v === nVids[idx])
-      && (o.images?.length || 0) === (n.images?.length || 0);
-  });
-
   items = newItems;
   loadText = '';
-
-  if (isOnlyLikesUpdate) {
-    items.forEach(x => updateLikeButtonsUI(x.id));
-  } else {
-    render();
-    if (modalPostId) updateLikeButtonsUI(modalPostId);
-  }
+  render();
+  if (modalPostId && !isPreviewMode) updateLikeButtonsUI(modalPostId);
 
   if (pendingDeepPost) {
     openItem(pendingDeepPost, 0);
@@ -1046,6 +1342,8 @@ $('save').onclick = async () => {
       category: $('category').value,
       description: $('description').value.trim(),
       date: $('date').value,
+      tag: $('tag').value.trim(),
+      pinned: $('pinned').checked,
       video: finalVideos[0] || '',
       videos: finalVideos,
       image: currentImages[0] || '',
@@ -1086,7 +1384,7 @@ document.addEventListener('click', async e => {
   const thumb = e.target.closest('[data-thumb]');
   if (thumb) {
     const idx = Number(thumb.dataset.thumb);
-    const x = items.find(i => i.id === modalPostId);
+    const x = isPreviewMode ? previewData : items.find(i => i.id === modalPostId);
     if (x) setActiveModalImage(getPostImages(x), idx, x.title);
     return;
   }
@@ -1112,25 +1410,6 @@ document.addEventListener('click', async e => {
       return;
     }
     if (d.f) { filter = d.f; render(); return; }
-    if (d.edit && admin) {
-      const x = items.find(i => i.id === d.edit);
-      $('form').reset();
-      editing = x.id;
-      ['title', 'category', 'description', 'date'].forEach(k => $(k).value = x[k] || '');
-      currentImages = [...getPostImages(x)];
-      currentVideos = [...getPostVideos(x)];
-      renderPreviews();
-      renderVideoInputs();
-      $('formTitle').textContent = 'Edit post';
-      $('save').textContent = 'Save changes';
-      location.hash = 'admin';
-      return;
-    }
-    if (d.del && admin) {
-      if (b.textContent === 'Delete') { b.textContent = 'Click again to delete'; return; }
-      try { await deleteDoc(doc(db, 'posts', d.del)); } catch (err) { b.textContent = 'Delete failed'; }
-      return;
-    }
   }
 
   if (e.target.closest('a')) return;
@@ -1199,7 +1478,8 @@ function route() {
   scrollTo({ top: 0, behavior: 'auto' });
 }
 addEventListener('hashchange', route);
-render();
+applyLang(currentLang);
+updateSizeMeter();
 route();
 </script>
 </body>
