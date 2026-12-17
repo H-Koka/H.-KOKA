@@ -118,7 +118,7 @@ main.in{flex:1}
 
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
-.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,background .15s,border-color .15s,color .15s}.btn:active{transform:scale(.97)}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}
+.btn{background:var(--gold);color:#101d32;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,background .15s,border-color .15s,color .15s}.btn:active{transform:scale(.97)}.btn.alt{background:none;color:var(--head)}.btn.sm{padding:6px 13px;font-size:12px}.btn[aria-pressed=true]{background:var(--gold);color:#101d32;border-color:var(--gold)}
 
 /* Filter + Search toolbar */
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
@@ -162,12 +162,15 @@ main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-s
 .gallery img:hover{transform:scale(1.02);border-color:var(--gold)}
 .section-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
 
-/* Multi-image preview grid in Admin */
+/* Multi-image preview & video list in Admin */
 .preview-grid{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px}
 .preview-item{position:relative;width:110px;height:86px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .preview-item img{width:100%;height:100%;object-fit:cover}
 .preview-del{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:#0a1426cc;color:#fff;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .preview-del:hover{background:#d9534f}
+.video-list-box{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.video-list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12.5px}
+.video-list-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}label{font-size:13px;font-weight:600}.full{grid-column:1/-1}input,select,textarea{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}textarea{min-height:100px}
 footer{margin-top:72px;padding:28px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
@@ -180,9 +183,12 @@ dialog::backdrop{background:#0a142699;backdrop-filter:blur(4px);animation:suBack
 dialog h3{margin:0 0 16px;font-size:22px}
 dialog .fields{grid-template-columns:1fr;margin-bottom:16px}
 
-/* Post / Photo Viewer Modal */
+/* Post / Photo / Multi-Video Viewer Modal */
 dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overscroll-behavior:contain}
 .view-img{width:100%;max-height:340px;object-fit:contain;background:#0a1426;display:block;transition:opacity .18s ease}
+.view-video-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.view-video-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.view-video-nav{display:flex;gap:6px;align-items:center}
 .view-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#0a1426;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:0 0 18px}
 .view-video-wrap:not([hidden]){animation:suPanelReveal .22s cubic-bezier(.22,1,.36,1) both}
 .view-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
@@ -300,7 +306,14 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
   <label>Photos (you can select multiple)<input id="image" type="file" accept="image/*" multiple></label>
   <div class="preview-grid" id="previewBox" hidden></div>
 </div>
-<label class="full">Video link (optional — YouTube or Google Drive supported)<input id="video" type="url" maxlength="500"></label>
+<div class="full">
+  <label>Video links (optional — add one or more YouTube, Google Drive, or direct video URLs)</label>
+  <div style="display:flex;gap:8px;margin-top:6px">
+    <input id="videoInput" type="url" maxlength="500" placeholder="https://...">
+    <button type="button" class="btn alt sm" id="addVideoBtn">Add video</button>
+  </div>
+  <div class="video-list-box" id="videoListBox" hidden></div>
+</div>
 </div><p><button type="button" class="btn" id="save">Publish post</button> <button type="reset" class="btn alt">Clear</button></p><div class="meta" id="status" role="status"></div></form>
 </section>
 </main>
@@ -320,7 +333,7 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
   </form>
 </dialog>
 
-<!-- Details / Photo Viewer Modal -->
+<!-- Details / Photo / Multi-Video Viewer Modal -->
 <dialog id="viewModal">
   <img id="viewImg" class="view-img" alt="" hidden>
   <div id="photoNav" class="photo-nav" hidden>
@@ -335,10 +348,20 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
     </div>
     <h3 id="viewTitle"></h3>
     <p id="viewDesc"></p>
+
+    <div id="viewVideoBar" class="view-video-bar" hidden>
+      <div id="viewVideoTabs" class="view-video-tabs"></div>
+      <div id="viewVideoNav" class="view-video-nav" hidden>
+        <button type="button" class="btn alt sm" id="prevVideo">Prev video</button>
+        <button type="button" class="btn alt sm" id="nextVideo">Next video</button>
+      </div>
+    </div>
+
     <div id="viewVideoWrap" class="view-video-wrap" hidden>
       <iframe id="viewVideoFrame" title="Embedded video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
       <video id="viewVideoEl" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a1426" hidden></video>
     </div>
+
     <div class="view-footer">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button type="button" class="like-btn" id="modalLikeBtn" aria-pressed="false">
@@ -346,7 +369,7 @@ dialog#viewModal{max-width:700px;max-height:88vh;overflow-y:auto;padding:0;overs
           <span id="modalLikeLabel">Like</span>
           <span id="modalLikeCount">0</span>
         </button>
-        <a id="viewVideo" class="btn sm" target="_blank" rel="noopener" hidden>Watch video</a>
+        <a id="viewVideo" class="btn sm" target="_blank" rel="noopener" hidden>Open video</a>
         <button type="button" class="btn alt sm" id="hideVideoBtn" hidden>Hide video</button>
         <button type="button" class="btn alt sm" id="sharePostBtn">Share post</button>
         <button type="button" class="btn alt sm" id="viewCloseBtn">Close</button>
@@ -369,7 +392,7 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCV2ej1EYRMz5-DR88kvXiEGgjcecfndcQ",
@@ -388,8 +411,10 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-let items = [], editing = null, filter = 'All', query = '', admin = false, loadText = 'Loading posts…', currentImages = [];
-let modalPostId = null, modalPhotoIdx = 0, pendingDeepPost = null, currentVideoSource = null;
+let items = [], editing = null, filter = 'All', query = '', admin = false, loadText = 'Loading posts…';
+let currentImages = [], currentVideos = [];
+let modalPostId = null, modalPhotoIdx = 0, modalVideos = [], modalVideoIdx = 0, videoExpanded = false;
+let pendingDeepPost = null, currentVideoSource = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 let currentUser = null;
@@ -479,6 +504,53 @@ async function toggleLike(id) {
     updateLikeButtonsUI(id);
   }
 }
+
+function getPostVideos(x) {
+  if (Array.isArray(x.videos)) {
+    return x.videos.map(v => String(v || '').trim()).filter(v => /^https:\/\//.test(v));
+  }
+  return /^https:\/\//.test(x.video) ? [String(x.video).trim()] : [];
+}
+
+function renderVideoInputs() {
+  const box = $('videoListBox');
+  if (!currentVideos.length) {
+    box.innerHTML = '';
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = currentVideos.map((url, idx) => `
+    <div class="video-list-item">
+      <span class="video-list-url"><strong>Video ${idx + 1}:</strong> ${esc(url)}</span>
+      <button type="button" class="link" data-rm-vid="${idx}">Remove</button>
+    </div>
+  `).join('');
+}
+
+$('addVideoBtn').onclick = () => {
+  const val = $('videoInput').value.trim();
+  if (!val) return;
+  if (!/^https:\/\//.test(val)) {
+    $('status').textContent = 'Please enter a valid https:// video URL.';
+    return;
+  }
+  if (currentVideos.includes(val)) {
+    $('status').textContent = 'This video link is already in the list.';
+    return;
+  }
+  currentVideos.push(val);
+  $('videoInput').value = '';
+  $('status').textContent = '';
+  renderVideoInputs();
+};
+
+$('videoInput').onkeydown = e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    $('addVideoBtn').click();
+  }
+};
 
 // Convert YouTube, Google Drive & direct video URLs to playable modal sources
 function getEmbedVideoUrl(rawUrl) {
@@ -581,6 +653,7 @@ function renderPreviews() {
 
 function card(x, isSpotlight = false) {
   const imgs = getPostImages(x);
+  const vids = getPostVideos(x);
   const isLiked = userLikedPostIds.has(x.id);
   const count = getLikesCount(x);
   return `<article class="card${isSpotlight ? ' spotlight' : ''}" data-open="${esc(x.id)}">
@@ -590,7 +663,7 @@ function card(x, isSpotlight = false) {
         ${imgs.length > 1 ? `<span class="img-badge">+${imgs.length - 1}</span>` : ''}
       </div>` : ''}
     <div class="body">
-      <div class="meta">${isSpotlight ? `<span class="spotlight-tag">Spotlight</span>` : ''}${esc(x.category)}${x.date ? ', ' + esc(x.date) : ''}</div>
+      <div class="meta">${isSpotlight ? `<span class="spotlight-tag">Spotlight</span>` : ''}${esc(x.category)}${x.date ? ', ' + esc(x.date) : ''}${vids.length ? ` · ${vids.length} ${vids.length === 1 ? 'Video' : 'Videos'}` : ''}</div>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.description)}</p>
       <div class="card-actions">
@@ -671,7 +744,7 @@ function setActiveModalImage(imgs, idx, title) {
   }
 }
 
-function resetModalVideo() {
+function stopModalPlayback() {
   $('viewVideoFrame').removeAttribute('src');
   $('viewVideoFrame').hidden = true;
   $('viewVideoEl').pause();
@@ -680,6 +753,58 @@ function resetModalVideo() {
   $('viewVideoEl').hidden = true;
   $('viewVideoWrap').hidden = true;
   $('hideVideoBtn').hidden = true;
+  currentVideoSource = null;
+}
+
+function playVideoAtIndex(idx, forceExpand = false) {
+  if (!modalVideos.length) {
+    stopModalPlayback();
+    $('viewVideoBar').hidden = true;
+    $('viewVideoNav').hidden = true;
+    $('viewVideoTabs').innerHTML = '';
+    $('viewVideo').removeAttribute('href');
+    $('viewVideo').hidden = true;
+    return;
+  }
+
+  modalVideoIdx = Math.max(0, Math.min(idx, modalVideos.length - 1));
+  const url = modalVideos[modalVideoIdx];
+
+  $('viewVideoBar').hidden = false;
+  $('viewVideoNav').hidden = modalVideos.length <= 1;
+  $('prevVideo').disabled = modalVideoIdx === 0;
+  $('nextVideo').disabled = modalVideoIdx === modalVideos.length - 1;
+
+  $('viewVideoTabs').innerHTML = modalVideos.map((_, i) =>
+    `<button type="button" class="btn alt sm" data-vid-idx="${i}" aria-pressed="${i === modalVideoIdx}">Video ${i + 1}</button>`
+  ).join('');
+
+  $('viewVideo').href = url;
+  $('viewVideo').textContent = modalVideos.length > 1 ? `Watch video ${modalVideoIdx + 1}` : 'Watch video';
+
+  stopModalPlayback();
+  currentVideoSource = getEmbedVideoUrl(url);
+
+  if (forceExpand || videoExpanded) {
+    videoExpanded = true;
+    $('viewVideo').hidden = true;
+    if (currentVideoSource) {
+      $('viewVideoWrap').hidden = false;
+      $('hideVideoBtn').hidden = false;
+      if (currentVideoSource.kind === 'iframe') {
+        $('viewVideoFrame').hidden = false;
+        $('viewVideoFrame').src = currentVideoSource.src;
+      } else if (currentVideoSource.kind === 'video') {
+        $('viewVideoEl').hidden = false;
+        $('viewVideoEl').src = currentVideoSource.src;
+        $('viewVideoEl').play().catch(() => {});
+      }
+    } else {
+      $('viewVideo').hidden = false;
+    }
+  } else {
+    $('viewVideo').hidden = false;
+  }
 }
 
 function openItem(id, startIdx = 0) {
@@ -690,8 +815,11 @@ function openItem(id, startIdx = 0) {
   modalPostId = x.id;
   $('shareFeedback').textContent = '';
 
-  resetModalVideo();
-  currentVideoSource = getEmbedVideoUrl(x.video);
+  videoExpanded = false;
+  modalVideos = getPostVideos(x);
+  modalVideoIdx = 0;
+  playVideoAtIndex(0, false);
+
   updateLikeButtonsUI(x.id);
 
   const imgs = getPostImages(x);
@@ -700,14 +828,6 @@ function openItem(id, startIdx = 0) {
   $('viewMeta').textContent = x.category + (x.date ? ', ' + x.date : '');
   $('viewTitle').textContent = x.title || '';
   $('viewDesc').textContent = x.description || '';
-  if (/^https:\/\//.test(x.video)) {
-    $('viewVideo').href = x.video;
-    $('viewVideo').textContent = 'Watch video';
-    $('viewVideo').hidden = false;
-  } else {
-    $('viewVideo').removeAttribute('href');
-    $('viewVideo').hidden = true;
-  }
 
   $('prevPost').disabled = pos === 0;
   $('nextPost').disabled = pos === list.length - 1;
@@ -722,31 +842,29 @@ $('modalLikeBtn').onclick = () => {
 };
 
 $('viewVideo').onclick = e => {
-  if (!currentVideoSource) return;
+  const src = getEmbedVideoUrl(modalVideos[modalVideoIdx]);
+  if (!src) return;
   e.preventDefault();
-  resetModalVideo();
-  $('viewVideoWrap').hidden = false;
-  $('viewVideo').hidden = true;
-  $('hideVideoBtn').hidden = false;
+  playVideoAtIndex(modalVideoIdx, true);
+};
 
-  if (currentVideoSource.kind === 'iframe') {
-    $('viewVideoFrame').hidden = false;
-    $('viewVideoFrame').src = currentVideoSource.src;
-  } else if (currentVideoSource.kind === 'video') {
-    $('viewVideoEl').hidden = false;
-    $('viewVideoEl').src = currentVideoSource.src;
-    $('viewVideoEl').play().catch(() => {});
-  }
+$('prevVideo').onclick = () => {
+  if (modalVideoIdx > 0) playVideoAtIndex(modalVideoIdx - 1, videoExpanded);
+};
+
+$('nextVideo').onclick = () => {
+  if (modalVideoIdx < modalVideos.length - 1) playVideoAtIndex(modalVideoIdx + 1, videoExpanded);
 };
 
 $('hideVideoBtn').onclick = () => {
-  resetModalVideo();
+  videoExpanded = false;
+  stopModalPlayback();
   if ($('viewVideo').getAttribute('href')) $('viewVideo').hidden = false;
 };
 
 function closeViewModal() {
-  resetModalVideo();
-  currentVideoSource = null;
+  videoExpanded = false;
+  stopModalPlayback();
   $('viewModal').close();
   if (location.hash.startsWith('#post=')) {
     history.replaceState(null, '', location.pathname + location.search);
@@ -864,7 +982,17 @@ onSnapshot(collection(db, 'posts'), snapshot => {
 
   const isOnlyLikesUpdate = items.length > 0 && items.length === newItems.length && newItems.every(n => {
     const o = items.find(i => i.id === n.id);
-    return o && o.title === n.title && o.description === n.description && o.category === n.category && o.date === n.date && o.video === n.video && (o.images?.length || 0) === (n.images?.length || 0);
+    const oVids = o ? getPostVideos(o) : [];
+    const nVids = getPostVideos(n);
+    return o
+      && o.title === n.title
+      && o.description === n.description
+      && o.category === n.category
+      && o.date === n.date
+      && o.video === n.video
+      && oVids.length === nVids.length
+      && oVids.every((v, idx) => v === nVids[idx])
+      && (o.images?.length || 0) === (n.images?.length || 0);
   });
 
   items = newItems;
@@ -885,6 +1013,7 @@ onSnapshot(collection(db, 'posts'), snapshot => {
   loadText = 'Could not load posts. Check Firestore rules.';
   render();
 });
+
 onSnapshot(collection(db, 'postLikes'), snapshot => {
   likeDocs = snapshot.docs.map(d => d.data());
   rebuildLikeState();
@@ -893,10 +1022,20 @@ onSnapshot(collection(db, 'postLikes'), snapshot => {
   console.error('Could not load likes:', error);
 });
 
-
 $('save').onclick = async () => {
   if (!admin) return;
   if (!$('form').reportValidity()) return;
+
+  const pendingUrl = $('videoInput').value.trim();
+  const finalVideos = [...currentVideos];
+  if (pendingUrl) {
+    if (!/^https:\/\//.test(pendingUrl)) {
+      $('status').textContent = 'Please enter a valid https:// video URL.';
+      return;
+    }
+    if (!finalVideos.includes(pendingUrl)) finalVideos.push(pendingUrl);
+  }
+
   $('save').disabled = true;
   $('status').textContent = 'Publishing…';
   try {
@@ -907,7 +1046,8 @@ $('save').onclick = async () => {
       category: $('category').value,
       description: $('description').value.trim(),
       date: $('date').value,
-      video: $('video').value.trim(),
+      video: finalVideos[0] || '',
+      videos: finalVideos,
       image: currentImages[0] || '',
       images: [...currentImages],
       likes: old?.likes || 0,
@@ -917,7 +1057,7 @@ $('save').onclick = async () => {
     $('form').reset();
     $('status').textContent = 'Published successfully.';
   } catch (e) {
-    $('status').textContent = 'Permission denied or total photos size exceeds 1MB limit.';
+    $('status').textContent = 'Permission denied or document size exceeds 1MB limit.';
   }
   $('save').disabled = false;
 };
@@ -926,7 +1066,10 @@ $('form').onsubmit = e => e.preventDefault();
 $('form').onreset = () => {
   editing = null;
   currentImages = [];
+  currentVideos = [];
+  $('videoInput').value = '';
   renderPreviews();
+  renderVideoInputs();
   $('formTitle').textContent = 'Create a post';
   $('save').textContent = 'Publish post';
   $('status').textContent = '';
@@ -948,6 +1091,13 @@ document.addEventListener('click', async e => {
     return;
   }
 
+  const vidTab = e.target.closest('[data-vid-idx]');
+  if (vidTab) {
+    const idx = Number(vidTab.dataset.vidIdx);
+    playVideoAtIndex(idx, videoExpanded);
+    return;
+  }
+
   const b = e.target.closest('button');
   if (b) {
     const d = b.dataset;
@@ -956,14 +1106,21 @@ document.addEventListener('click', async e => {
       renderPreviews();
       return;
     }
+    if (d.rmVid !== undefined) {
+      currentVideos.splice(Number(d.rmVid), 1);
+      renderVideoInputs();
+      return;
+    }
     if (d.f) { filter = d.f; render(); return; }
     if (d.edit && admin) {
       const x = items.find(i => i.id === d.edit);
       $('form').reset();
       editing = x.id;
-      ['title', 'category', 'description', 'date', 'video'].forEach(k => $(k).value = x[k] || '');
+      ['title', 'category', 'description', 'date'].forEach(k => $(k).value = x[k] || '');
       currentImages = [...getPostImages(x)];
+      currentVideos = [...getPostVideos(x)];
       renderPreviews();
+      renderVideoInputs();
       $('formTitle').textContent = 'Edit post';
       $('save').textContent = 'Save changes';
       location.hash = 'admin';
