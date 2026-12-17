@@ -66,6 +66,10 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .num,ht
   45%{transform:scale(1.38)}
   100%{transform:scale(1)}
 }
+@keyframes toastIn{
+  from{opacity:0;transform:translateY(12px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
 
 .top:not(.off),.stats:not(.off),main>section:not(.off):not([hidden]){
   animation:suPageEnter .28s cubic-bezier(.22,1,.36,1) both
@@ -77,6 +81,12 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .num,ht
 .list .card:nth-child(3){animation-delay:.06s}
 .list .card:nth-child(4){animation-delay:.09s}
 .list .card:nth-child(n+5){animation-delay:.12s}
+
+/* Toast Notifications */
+.toast-wrap{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-end:20px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 40px));pointer-events:none}
+.toast{pointer-events:auto;background:linear-gradient(120deg,#14294a,#0a1426);color:#fff;border:1px solid var(--gold);border-inline-start:4px solid var(--gold);border-radius:12px;padding:11px 16px;font:700 13px/1.4 inherit;box-shadow:0 12px 28px #0000004d;animation:toastIn .22s cubic-bezier(.22,1,.36,1) both;transition:opacity .2s ease,transform .2s ease}
+.toast.error{border-color:#d9534f;border-inline-start-color:#d9534f}
+.toast.hide{opacity:0;transform:translateY(6px)}
 
 /* Top Toolbar (Always Visible) */
 .topbar{display:flex;position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#14294a,#0a1426);color:#fff;padding:12px 24px;border-bottom:3px solid var(--gold);align-items:center;justify-content:space-between;gap:12px}
@@ -130,7 +140,7 @@ main.in{flex:1}
 @media(max-width:800px){.journey-grid{grid-template-columns:1fr}}
 
 /* Executive Board Section */
-.board-grid{display:grid;gap:16px}.board-grid.leadership-row{grid-template-columns:repeat(2,minmax(220px,1fr));max-width:620px;margin:0 auto 18px}.board-grid.rapporteurs-row{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.board-grid.rapporteurs-row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.board-grid.leadership-row{grid-template-columns:1fr;max-width:360px}.board-grid.rapporteurs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.board-grid{display:grid;gap:16px}.board-grid.top-leader-row{grid-template-columns:minmax(220px,310px);max-width:310px;margin:0 auto 18px}.board-grid.leadership-row{grid-template-columns:repeat(2,minmax(220px,1fr));max-width:620px;margin:0 auto 18px}.board-grid.rapporteurs-row{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.board-grid.rapporteurs-row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.board-grid.top-leader-row,.board-grid.leadership-row{grid-template-columns:1fr;max-width:360px}.board-grid.rapporteurs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .member-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px 18px;text-align:center;box-shadow:0 8px 20px #0e1c330d;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .member-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 28px #0e1c331a}
 .member-avatar{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,#14294a,#213f69);border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:800 26px/1 Fraunces,Georgia,serif;overflow:hidden}
@@ -142,8 +152,9 @@ main.in{flex:1}
 .board-admin-member h3{margin:0;font-size:17px}
 .board-admin-member .fields{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .board-admin-member textarea{min-height:72px}
+.member-photo-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.member-photo-thumb{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--card);flex-shrink:0}
 .post-views{font-size:12px;color:var(--muted);font-weight:700}
-
 
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
@@ -258,6 +269,8 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
 </head>
 <body>
 
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:14px">
     <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
@@ -344,6 +357,7 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
     <a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a>
   </div>
   <p class="section-intro" data-i18n="boardIntro">Meet the student leaders representing the 5th District Schools for the 2026–2027 academic year.</p>
+  <div class="board-grid top-leader-row" id="boardTopGrid"></div>
   <div class="board-grid leadership-row" id="boardLeadershipGrid"></div>
   <div class="board-grid rapporteurs-row" id="boardRapporteursGrid"></div>
 </section>
@@ -384,7 +398,7 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
 
 <section id="admin" hidden>
   <div class="section-bar"><h2 style="margin:0;flex:1">Executive board management</h2></div>
-  <p class="section-intro">Edit the seven office members. Changes will appear publicly in the Executive Board section.</p>
+  <p class="section-intro">Edit the eight office members and upload their photos. Changes will appear publicly in the Executive Board section.</p>
   <form class="panel" id="boardAdminForm">
     <div class="fields" id="boardAdminFields"></div>
     <p><button type="submit" class="btn" id="saveBoardBtn">Save executive board</button></p>
@@ -521,14 +535,15 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-let items = [], editing = null, filter = 'All', query = '', sortMode = 'newest', admin = false, loadText = 'Loading posts…';
+let items = [], editing = null, filter = 'All', query = '', sortMode = 'newest', admin = false, wasAdmin = false, loadText = 'Loading posts…';
 let currentImages = [], currentVideos = [];
 const BOARD_DEFAULTS = [
-  { roleEn: 'Secretary', roleAr: 'الأمين', name: '', descriptionEn: 'Leads the Executive Board and coordinates its work.', descriptionAr: 'يقود المكتب التنفيذي وينسق أعماله.' },
-  { roleEn: 'Assistant Secretary', roleAr: 'الأمين المساعد', name: '', descriptionEn: 'Supports the Secretary and follows up on the Board’s work.', descriptionAr: 'يساند الأمين ويتابع أعمال المكتب التنفيذي.' },
+  { roleEn: 'Board Advisor / Lead', roleAr: 'المشرف / مسؤول المكتب', name: '', photo: '', descriptionEn: 'Oversees the Executive Board and guides its strategic direction.', descriptionAr: 'يشرف على المكتب التنفيذي ويوجه مساره العام.' },
+  { roleEn: 'Secretary', roleAr: 'الأمين', name: '', photo: '', descriptionEn: 'Leads the Executive Board and coordinates its work.', descriptionAr: 'يقود المكتب التنفيذي وينسق أعماله.' },
+  { roleEn: 'Assistant Secretary', roleAr: 'الأمين المساعد', name: '', photo: '', descriptionEn: 'Supports the Secretary and follows up on the Board’s work.', descriptionAr: 'يساند الأمين ويتابع أعمال المكتب التنفيذي.' },
   ...Array.from({length:5}, (_,i) => ({
     roleEn: `Rapporteur ${i+1}`, roleAr: `مقرر ${i+1}`,
-    name: '', descriptionEn: 'Coordinates the committee’s activities and initiatives.', descriptionAr: 'ينسق أنشطة اللجنة ومبادراتها.'
+    name: '', photo: '', descriptionEn: 'Coordinates the committee’s activities and initiatives.', descriptionAr: 'ينسق أنشطة اللجنة ومبادراتها.'
   }))
 ];
 let boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
@@ -538,6 +553,20 @@ let modalPostId = null, modalPhotoIdx = 0, modalVideos = [], modalVideoIdx = 0, 
 let isPreviewMode = false, previewData = null;
 let pendingDeepPost = null, currentVideoSource = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+function showToast(msg, type = 'info') {
+  const wrap = $('toastWrap');
+  if (!wrap || !msg) return;
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'error' ? ' error' : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('hide');
+    el.addEventListener('transitionend', () => el.remove(), { once: true });
+    setTimeout(() => el.remove(), 300);
+  }, 2800);
+}
 
 let currentLang = localStorage.getItem('su-lang') || 'en';
 const I18N = {
@@ -663,8 +692,13 @@ $('langBtn').onclick = () => applyLang(currentLang === 'en' ? 'ar' : 'en');
 
 let unsubscribeBoard = onSnapshot(doc(db, 'siteContent', 'executiveBoard'), snap => {
   const members = snap.exists() ? snap.data().members : null;
-  if (Array.isArray(members) && members.length === 7) {
+  if (Array.isArray(members) && members.length === 8) {
     boardMembers = members.map((m, i) => ({...BOARD_DEFAULTS[i], ...m}));
+  } else if (Array.isArray(members) && members.length === 7) {
+    boardMembers = [
+      {...BOARD_DEFAULTS[0]},
+      ...members.map((m, i) => ({...BOARD_DEFAULTS[i + 1], ...m}))
+    ];
   } else {
     boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
   }
@@ -737,11 +771,16 @@ async function toggleLike(id) {
   updateLikeButtonsUI(id);
 
   try {
-    if (isLiked) await deleteDoc(likeRef);
-    else await setDoc(likeRef, { postId: id, userId: user.uid, createdAt: Date.now() });
+    if (isLiked) {
+      await deleteDoc(likeRef);
+      showToast(currentLang === 'ar' ? 'تم إزالة الإعجاب' : 'Like removed');
+    } else {
+      await setDoc(likeRef, { postId: id, userId: user.uid, createdAt: Date.now() });
+      showToast(currentLang === 'ar' ? 'تم تسجيل إعجابك' : 'Liked');
+    }
   } catch (error) {
     console.error('Like error:', error);
-    alert('Could not save your like. Please try again.');
+    showToast(currentLang === 'ar' ? 'تعذر حفظ الإعجاب' : 'Could not save your like', 'error');
   } finally {
     pendingLikeIds.delete(id);
     updateLikeButtonsUI(id);
@@ -803,16 +842,19 @@ $('addVideoBtn').onclick = () => {
   if (!val) return;
   if (!/^https:\/\//.test(val)) {
     $('status').textContent = 'Please enter a valid https:// video URL.';
+    showToast('Please enter a valid https:// video URL.', 'error');
     return;
   }
   if (currentVideos.includes(val)) {
     $('status').textContent = 'This video link is already in the list.';
+    showToast('This video link is already in the list.', 'error');
     return;
   }
   currentVideos.push(val);
   $('videoInput').value = '';
   $('status').textContent = '';
   renderVideoInputs();
+  showToast('Video link added');
 };
 
 $('videoInput').onkeydown = e => {
@@ -962,40 +1004,84 @@ function card(x, isSpotlight = false) {
 const empty = t => `<div class="panel empty">${loadText || t}</div>`;
 
 function renderBoard() {
+  const topGrid = $('boardTopGrid');
   const leadershipGrid = $('boardLeadershipGrid');
   const rapporteursGrid = $('boardRapporteursGrid');
-  if (!leadershipGrid || !rapporteursGrid) return;
+  if (!topGrid || !leadershipGrid || !rapporteursGrid) return;
   const renderMember = (m, i) => {
     const role = currentLang === 'ar' ? (m.roleAr || m.roleEn) : (m.roleEn || m.roleAr);
     const description = currentLang === 'ar' ? (m.descriptionAr || m.descriptionEn) : (m.descriptionEn || m.descriptionAr);
     const name = m.name || (currentLang === 'ar' ? 'يُضاف الاسم قريبًا' : 'Name to be announced');
+    const hasPhoto = /^data:image\//.test(m.photo || '');
     const initials = esc((name.trim().split(/\s+/).slice(0,2).map(w => w[0]).join('') || String(i+1)).toUpperCase());
+    const avatarContent = hasPhoto
+      ? `<img src="${esc(m.photo)}" alt="${esc(name)}">`
+      : initials;
     return `<article class="member-card">
-      <div class="member-avatar">${initials}</div>
+      <div class="member-avatar">${avatarContent}</div>
       <span class="member-role">${esc(role)}</span>
       <h3>${esc(name)}</h3>
       <p>${esc(description || '')}</p>
     </article>`;
   };
-  leadershipGrid.innerHTML = boardMembers.slice(0, 2).map(renderMember).join('');
-  rapporteursGrid.innerHTML = boardMembers.slice(2, 7).map((m, i) => renderMember(m, i + 2)).join('');
+  topGrid.innerHTML = boardMembers.slice(0, 1).map((m, i) => renderMember(m, i)).join('');
+  leadershipGrid.innerHTML = boardMembers.slice(1, 3).map((m, i) => renderMember(m, i + 1)).join('');
+  rapporteursGrid.innerHTML = boardMembers.slice(3, 8).map((m, i) => renderMember(m, i + 3)).join('');
+}
+
+function getBoardMemberLabel(i) {
+  if (i === 0) return 'Top Lead (Above Secretary & Assistant)';
+  if (i === 1) return 'Secretary';
+  if (i === 2) return 'Assistant Secretary';
+  return `Rapporteur ${i - 2}`;
 }
 
 function renderBoardAdminForm() {
   const host = $('boardAdminFields');
   if (!host) return;
-  host.innerHTML = boardMembers.map((m, i) => `
+  host.innerHTML = boardMembers.map((m, i) => {
+    const hasPhoto = /^data:image\//.test(m.photo || '');
+    return `
     <section class="board-admin-member full">
-      <h3>Member ${i+1} · ${esc(i === 0 ? 'Secretary' : i === 1 ? 'Assistant Secretary' : `Rapporteur ${i-1}`)}</h3>
+      <h3>Member ${i+1} · ${esc(getBoardMemberLabel(i))}</h3>
       <div class="fields">
         <label>Position (English)<input data-board="${i}" data-field="roleEn" maxlength="80" value="${esc(m.roleEn || '')}"></label>
         <label>المنصب (عربي)<input data-board="${i}" data-field="roleAr" maxlength="80" value="${esc(m.roleAr || '')}"></label>
         <label class="full">Full name / الاسم بالكامل<input data-board="${i}" data-field="name" maxlength="100" value="${esc(m.name || '')}" placeholder="Enter member name"></label>
+        <div class="full member-photo-row">
+          <img class="member-photo-thumb" id="boardPhotoThumb${i}" src="${hasPhoto ? esc(m.photo) : ''}" alt="${esc(m.name || 'Member photo')}" ${hasPhoto ? '' : 'hidden'}>
+          <label style="flex:1;min-width:200px">Member photo / صورة العضو<input type="file" accept="image/*" data-board-photo="${i}"></label>
+          <button type="button" class="btn alt sm" data-clear-board-photo="${i}" ${hasPhoto ? '' : 'hidden'}>Remove photo</button>
+        </div>
         <label>Description (English)<textarea data-board="${i}" data-field="descriptionEn" maxlength="500">${esc(m.descriptionEn || '')}</textarea></label>
         <label>الوصف (عربي)<textarea data-board="${i}" data-field="descriptionAr" maxlength="500">${esc(m.descriptionAr || '')}</textarea></label>
       </div>
-    </section>`).join('');
+    </section>`;
+  }).join('');
 }
+
+$('boardAdminFields').addEventListener('change', async e => {
+  const fileInput = e.target.closest('input[type="file"][data-board-photo]');
+  if (!fileInput || !admin) return;
+  const idx = Number(fileInput.dataset.boardPhoto);
+  const file = fileInput.files?.[0];
+  if (!file || !Number.isInteger(idx) || !boardMembers[idx]) return;
+  try {
+    const shrunk = await shrink(file);
+    boardMembers[idx].photo = shrunk;
+    const thumb = $('boardPhotoThumb' + idx);
+    if (thumb) {
+      thumb.src = shrunk;
+      thumb.hidden = false;
+    }
+    const clearBtn = $('boardAdminFields').querySelector(`[data-clear-board-photo="${idx}"]`);
+    if (clearBtn) clearBtn.hidden = false;
+    showToast(currentLang === 'ar' ? 'تم تجهيز صورة العضو، اضغط حفظ لتطبيقها' : 'Member photo ready — click Save to publish');
+  } catch {
+    showToast(currentLang === 'ar' ? 'تعذر معالجة صورة العضو' : 'Could not process member photo', 'error');
+  }
+  fileInput.value = '';
+});
 
 $('boardAdminForm').onsubmit = async e => {
   e.preventDefault();
@@ -1015,9 +1101,11 @@ $('boardAdminForm').onsubmit = async e => {
     boardMembers = updated;
     renderBoard();
     $('boardAdminStatus').textContent = 'Executive Board saved successfully.';
+    showToast(currentLang === 'ar' ? 'تم حفظ بيانات المكتب التنفيذي' : 'Executive Board saved');
   } catch (err) {
     console.error('Board save failed:', err);
     $('boardAdminStatus').textContent = 'Could not save. Check the Firestore rules for siteContent.';
+    showToast(currentLang === 'ar' ? 'تعذر حفظ المكتب التنفيذي' : 'Could not save Executive Board', 'error');
   }
   btn.disabled = false;
 };
@@ -1070,6 +1158,7 @@ $('resetFiltersBtn').onclick = () => {
   $('searchBox').value = '';
   $('sortSelect').value = 'newest';
   render();
+  showToast(currentLang === 'ar' ? 'تمت إعادة ضبط الفلاتر' : 'Filters reset');
 };
 
 function setActiveModalImage(imgs, idx, title) {
@@ -1275,9 +1364,11 @@ $('modalDeleteBtn').onclick = async () => {
   try {
     await deleteDoc(doc(db, 'posts', modalPostId));
     closeViewModal();
+    showToast(currentLang === 'ar' ? 'تم حذف المنشور' : 'Post deleted');
   } catch (err) {
     btn.textContent = 'Delete failed';
     btn.disabled = false;
+    showToast(currentLang === 'ar' ? 'تعذر حذف المنشور' : 'Could not delete post', 'error');
   }
 };
 
@@ -1321,12 +1412,14 @@ $('sharePostBtn').onclick = async () => {
     if (navigator.share) {
       await navigator.share({ title, url: shareUrl });
       $('shareFeedback').textContent = 'Shared!';
+      showToast(currentLang === 'ar' ? 'تمت مشاركة الرابط' : 'Link shared');
       return;
     }
   } catch {}
   try {
     await navigator.clipboard.writeText(shareUrl);
     $('shareFeedback').textContent = 'Link copied!';
+    showToast(currentLang === 'ar' ? 'تم نسخ رابط المنشور' : 'Post link copied');
   } catch {
     prompt('Copy post link:', shareUrl);
   }
@@ -1342,6 +1435,7 @@ $('copyCaptionBtn').onclick = async () => {
   try {
     await navigator.clipboard.writeText(text);
     $('shareFeedback').textContent = 'Caption copied!';
+    showToast(currentLang === 'ar' ? 'تم نسخ الوصف' : 'Caption copied');
   } catch {
     prompt('Copy caption:', text);
   }
@@ -1397,8 +1491,10 @@ $('image').onchange = async () => {
     }
     renderPreviews();
     $('status').textContent = '';
+    showToast(currentLang === 'ar' ? 'تمت إضافة الصور' : 'Photos added');
   } catch {
     $('status').textContent = 'Could not preview one or more images.';
+    showToast(currentLang === 'ar' ? 'تعذر معالجة الصور' : 'Could not preview images', 'error');
   }
   $('image').value = '';
 };
@@ -1418,7 +1514,11 @@ onAuthStateChanged(auth, user => {
 
   if (user) anonymousSignInStarted = false;
 
-  admin = !!(user && user.email === OWNER_EMAIL);
+  const isNowAdmin = !!(user && user.email === OWNER_EMAIL);
+  const adminChanged = isNowAdmin !== wasAdmin;
+  admin = isNowAdmin;
+  wasAdmin = isNowAdmin;
+
   rebuildLikeState();
 
   if (unsubscribeViews) {
@@ -1432,7 +1532,7 @@ onAuthStateChanged(auth, user => {
         const data = d.data();
         if (data.postId) postViewCounts.set(data.postId, (postViewCounts.get(data.postId) || 0) + 1);
       });
-      render();
+      if (admin) render();
     }, err => console.error('Could not load post views:', err));
   } else {
     postViewCounts = new Map();
@@ -1449,10 +1549,13 @@ onAuthStateChanged(auth, user => {
     $('modalDeleteBtn').hidden = !admin;
   }
 
-  if (!admin && location.hash === '#admin') location.hash = 'home';
+  if (!admin && location.hash === '#admin') {
+    location.hash = 'home';
+  } else if (adminChanged && location.hash === '#admin') {
+    route();
+  }
 
   render();
-  route();
 });
 
 onSnapshot(collection(db, 'posts'), snapshot => {
@@ -1488,6 +1591,7 @@ $('save').onclick = async () => {
   if (pendingUrl) {
     if (!/^https:\/\//.test(pendingUrl)) {
       $('status').textContent = 'Please enter a valid https:// video URL.';
+      showToast('Please enter a valid https:// video URL.', 'error');
       return;
     }
     if (!finalVideos.includes(pendingUrl)) finalVideos.push(pendingUrl);
@@ -1496,6 +1600,7 @@ $('save').onclick = async () => {
   $('save').disabled = true;
   $('status').textContent = 'Publishing…';
   try {
+    const wasEditing = !!editing;
     const old = items.find(x => x.id === editing);
     const id = editing || 'p' + Date.now();
     const post = {
@@ -1515,8 +1620,14 @@ $('save').onclick = async () => {
     await setDoc(doc(db, 'posts', id), post);
     $('form').reset();
     $('status').textContent = 'Published successfully.';
+    showToast(
+      wasEditing
+        ? (currentLang === 'ar' ? 'تم حفظ التعديلات' : 'Changes saved')
+        : (currentLang === 'ar' ? 'تم نشر المنشور بنجاح' : 'Published successfully')
+    );
   } catch (e) {
     $('status').textContent = 'Permission denied or document size exceeds 1MB limit.';
+    showToast(currentLang === 'ar' ? 'تعذر النشر، راجع الصلاحيات أو حجم الملف' : 'Publish failed or size exceeds 1MB limit', 'error');
   }
   $('save').disabled = false;
 };
@@ -1535,6 +1646,22 @@ $('form').onreset = () => {
 };
 
 document.addEventListener('click', async e => {
+  const clearMemberPhoto = e.target.closest('[data-clear-board-photo]');
+  if (clearMemberPhoto && admin) {
+    const idx = Number(clearMemberPhoto.dataset.clearBoardPhoto);
+    if (Number.isInteger(idx) && boardMembers[idx]) {
+      boardMembers[idx].photo = '';
+      const thumb = $('boardPhotoThumb' + idx);
+      if (thumb) {
+        thumb.removeAttribute('src');
+        thumb.hidden = true;
+      }
+      clearMemberPhoto.hidden = true;
+      showToast(currentLang === 'ar' ? 'تمت إزالة صورة العضو' : 'Member photo removed');
+    }
+    return;
+  }
+
   const likeBtn = e.target.closest('[data-like]');
   if (likeBtn) {
     e.stopPropagation();
@@ -1563,11 +1690,13 @@ document.addEventListener('click', async e => {
     if (d.rmImg !== undefined) {
       currentImages.splice(Number(d.rmImg), 1);
       renderPreviews();
+      showToast(currentLang === 'ar' ? 'تمت إزالة الصورة' : 'Photo removed');
       return;
     }
     if (d.rmVid !== undefined) {
       currentVideos.splice(Number(d.rmVid), 1);
       renderVideoInputs();
+      showToast(currentLang === 'ar' ? 'تمت إزالة رابط الفيديو' : 'Video removed');
       return;
     }
     if (d.f) { filter = d.f; render(); return; }
@@ -1577,6 +1706,7 @@ document.addEventListener('click', async e => {
 
   const opener = e.target.closest('[data-open]');
   if (opener) {
+    e.preventDefault();
     openItem(opener.dataset.open, Number(opener.dataset.idx || 0));
   }
 });
@@ -1588,7 +1718,10 @@ $('viewModal').oncancel = e => { e.preventDefault(); closeViewModal(); };
 
 $('loginOpenBtn').onclick = () => { $('loginForm').reset(); $('loginStatus').textContent = ''; $('loginModal').showModal(); };
 $('loginCancel').onclick = () => { $('loginForm').reset(); $('loginModal').close(); };
-$('logoutBtn').onclick = () => signOut(auth);
+$('logoutBtn').onclick = async () => {
+  await signOut(auth);
+  showToast(currentLang === 'ar' ? 'تم تسجيل الخروج' : 'Signed out');
+};
 $('loginForm').onsubmit = async e => {
   e.preventDefault();
   $('loginSubmit').disabled = true;
@@ -1602,6 +1735,7 @@ $('loginForm').onsubmit = async e => {
       $('loginForm').reset();
       $('loginModal').close();
       location.hash = 'admin';
+      showToast(currentLang === 'ar' ? 'تم تسجيل دخول المشرف' : 'Signed in as Admin');
     }
   } catch (err) {
     $('loginStatus').textContent = 'Invalid email or password.';
