@@ -70,7 +70,7 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .num,ht
 .top:not(.off),.stats:not(.off),main>section:not(.off):not([hidden]){
   animation:suPageEnter .28s cubic-bezier(.22,1,.36,1) both
 }
-.list .card,.gallery img{
+.list .card,.gallery img,.member-card{
   animation:suCardEnter .24s cubic-bezier(.22,1,.36,1) both
 }
 .list .card:nth-child(2){animation-delay:.03s}
@@ -128,6 +128,22 @@ main.in{flex:1}
 .journey-item p{margin:0;color:var(--muted);font-size:13px}
 .section-intro{max-width:650px;color:var(--muted);margin:-8px 0 20px}
 @media(max-width:800px){.journey-grid{grid-template-columns:1fr}}
+
+/* Executive Board Section */
+.board-grid{display:grid;gap:16px}.board-grid.leadership-row{grid-template-columns:repeat(2,minmax(220px,1fr));max-width:620px;margin:0 auto 18px}.board-grid.rapporteurs-row{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.board-grid.rapporteurs-row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.board-grid.leadership-row{grid-template-columns:1fr;max-width:360px}.board-grid.rapporteurs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.member-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px 18px;text-align:center;box-shadow:0 8px 20px #0e1c330d;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.member-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 28px #0e1c331a}
+.member-avatar{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,#14294a,#213f69);border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:800 26px/1 Fraunces,Georgia,serif;overflow:hidden}
+.member-avatar img{width:100%;height:100%;object-fit:cover}
+.member-role{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.member-card h3{margin:0 0 6px;font-size:19px}
+.member-card p{margin:0;font-size:13px;color:var(--muted)}
+.board-admin-member{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper);display:grid;gap:10px}
+.board-admin-member h3{margin:0;font-size:17px}
+.board-admin-member .fields{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.board-admin-member textarea{min-height:72px}
+.post-views{font-size:12px;color:var(--muted);font-weight:700}
+
 
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
@@ -269,6 +285,7 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
     </div>
     <nav>
       <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#board" data-i18n="navBoard">Executive board</a>
       <a href="#achievements" data-i18n="navAch">Achievements</a>
       <a href="#activities" data-i18n="navAct">Activities</a>
       <a href="#gallery" data-i18n="navGal">Media gallery</a>
@@ -321,6 +338,16 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
   </div>
 </section>
 
+<section id="board">
+  <div class="section-bar">
+    <h2 style="margin:0;flex:1" data-i18n="boardTitle">Executive board</h2>
+    <a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a>
+  </div>
+  <p class="section-intro" data-i18n="boardIntro">Meet the student leaders representing the 5th District Schools for the 2026–2027 academic year.</p>
+  <div class="board-grid leadership-row" id="boardLeadershipGrid"></div>
+  <div class="board-grid rapporteurs-row" id="boardRapporteursGrid"></div>
+</section>
+
 <section id="honour">
   <div class="honour">
     <div class="section-bar"><h2 style="margin:0;flex:1" data-i18n="honourTitle">Honour board</h2><a href="#home" class="btn alt back-home" style="color:var(--gold);border-color:#d3b16a66" data-i18n="backHome">Back to Home</a></div>
@@ -356,7 +383,14 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
 </section>
 
 <section id="admin" hidden>
-  <div class="section-bar"><h2 id="formTitle" style="margin:0;flex:1">Create a post</h2><a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a></div>
+  <div class="section-bar"><h2 style="margin:0;flex:1">Executive board management</h2></div>
+  <p class="section-intro">Edit the seven office members. Changes will appear publicly in the Executive Board section.</p>
+  <form class="panel" id="boardAdminForm">
+    <div class="fields" id="boardAdminFields"></div>
+    <p><button type="submit" class="btn" id="saveBoardBtn">Save executive board</button></p>
+    <div class="meta" id="boardAdminStatus" role="status"></div>
+  </form>
+  <div class="section-bar" style="margin-top:34px"><h2 id="formTitle" style="margin:0;flex:1">Create a post</h2><a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a></div>
   <form class="panel" id="form"><div class="fields">
     <label>Title<input id="title" required maxlength="120"></label>
     <label>Category<select id="category"><option>Activity</option><option>Project</option><option>Competition</option><option>Achievement</option><option>Honour</option><option>Announcement</option></select></label>
@@ -489,6 +523,17 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 let items = [], editing = null, filter = 'All', query = '', sortMode = 'newest', admin = false, loadText = 'Loading posts…';
 let currentImages = [], currentVideos = [];
+const BOARD_DEFAULTS = [
+  { roleEn: 'Secretary', roleAr: 'الأمين', name: '', descriptionEn: 'Leads the Executive Board and coordinates its work.', descriptionAr: 'يقود المكتب التنفيذي وينسق أعماله.' },
+  { roleEn: 'Assistant Secretary', roleAr: 'الأمين المساعد', name: '', descriptionEn: 'Supports the Secretary and follows up on the Board’s work.', descriptionAr: 'يساند الأمين ويتابع أعمال المكتب التنفيذي.' },
+  ...Array.from({length:5}, (_,i) => ({
+    roleEn: `Rapporteur ${i+1}`, roleAr: `مقرر ${i+1}`,
+    name: '', descriptionEn: 'Coordinates the committee’s activities and initiatives.', descriptionAr: 'ينسق أنشطة اللجنة ومبادراتها.'
+  }))
+];
+let boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
+let postViewCounts = new Map();
+let unsubscribeViews = null;
 let modalPostId = null, modalPhotoIdx = 0, modalVideos = [], modalVideoIdx = 0, videoExpanded = false;
 let isPreviewMode = false, previewData = null;
 let pendingDeepPost = null, currentVideoSource = null;
@@ -499,7 +544,7 @@ const I18N = {
   en: {
     brand: '5th District Student Union',
     asideBrand: '5th District<br>Student Union',
-    navHome: 'Home', navAch: 'Achievements', navAct: 'Activities', navGal: 'Media gallery', navAdmin: 'Admin',
+    navHome: 'Home', navBoard: 'Executive board', navAch: 'Achievements', navAct: 'Activities', navGal: 'Media gallery', navAdmin: 'Admin',
     ownerLogin: 'Owner Login', signOut: 'Sign Out (Admin)',
     heroKicker: 'Student leadership · 2026—2027',
     heroTitle: '5th District<br><span style="color:#c8a65d">Students union</span>',
@@ -516,6 +561,12 @@ const I18N = {
     step1: '01 · Foundation', step1T: 'Building the team', step1D: 'Setting shared values, responsibilities and a clear direction for student leadership.',
     step2: '02 · Action', step2T: 'Turning plans into work', step2D: 'Recording initiatives, school activities, collaborations and student-led projects.',
     step3: '03 · Recognition', step3T: 'Celebrating impact', step3D: 'Preserving achievements and the moments that reflect the team’s collective effort.',
+    boardTitle: 'Executive board',
+    boardIntro: 'Meet the student leaders representing the 5th District Schools for the 2026–2027 academic year.',
+    rolePres: 'President', member1N: 'Executive Member', member1D: 'Leading the Executive Board and coordinating district-wide initiatives.',
+    roleVP: 'Vice President', member2N: 'Executive Member', member2D: 'Supporting school committees and overseeing project execution.',
+    roleMedia: 'Media Lead', member3N: 'Executive Member', member3D: 'Documenting events, managing coverage and preserving the archive.',
+    roleSec: 'Secretary', member4N: 'Executive Member', member4D: 'Organizing meetings, tracking milestones and coordinating teams.',
     honourTitle: 'Honour board', achTitle: 'Achievements', actTitle: 'Latest activities', galTitle: 'Media gallery',
     sortNewest: 'Newest first', sortOldest: 'Oldest first', sortLiked: 'Most liked',
     searchPh: 'Search posts…', resetFilters: 'Reset filters',
@@ -529,7 +580,7 @@ const I18N = {
   ar: {
     brand: 'اتحاد طلاب الحي الخامس',
     asideBrand: 'اتحاد طلاب<br>الحي الخامس',
-    navHome: 'الرئيسية', navAch: 'الإنجازات', navAct: 'الأنشطة', navGal: 'معرض الوسائط', navAdmin: 'لوحة الإدارة',
+    navHome: 'الرئيسية', navBoard: 'المكتب التنفيذي', navAch: 'الإنجازات', navAct: 'الأنشطة', navGal: 'معرض الوسائط', navAdmin: 'لوحة الإدارة',
     ownerLogin: 'دخول المشرف', signOut: 'تسجيل الخروج',
     heroKicker: 'القيادة الطلابية · 2026—2027',
     heroTitle: 'اتحاد طلاب<br><span style="color:#c8a65d">الحي الخامس</span>',
@@ -546,6 +597,12 @@ const I18N = {
     step1: '01 · التأسيس', step1T: 'بناء الفريق', step1D: 'ترسيخ القيم المشتركة والمسؤوليات وتحديد اتجاه واضح للقيادة الطلابية.',
     step2: '02 · العمل', step2T: 'تحويل الخطط لواقع', step2D: 'توثيق المبادرات والأنشطة المدرسية والتعاونات والمشاريع الطلابية.',
     step3: '03 · التقدير', step3T: 'الاحتفاء بالأثر', step3D: 'حفظ الإنجازات واللحظات التي تعكس الجهد الجماعي للفريق.',
+    boardTitle: 'المكتب التنفيذي',
+    boardIntro: 'تعرّف على القيادات الطلابية الممثلة لمدارس الحي الخامس للعام الدراسي 2026–2027.',
+    rolePres: 'رئيس الاتحاد', member1N: 'عضو المكتب التنفيذي', member1D: 'قيادة المكتب التنفيذي وتنسيق المبادرات على مستوى الحي.',
+    roleVP: 'نائب الرئيس', member2N: 'عضو المكتب التنفيذي', member2D: 'دعم اللجان المدرسية ومتابعة تنفيذ المشروعات.',
+    roleMedia: 'مسؤول الإعلام', member3N: 'عضو المكتب التنفيذي', member3D: 'توثيق الفعاليات وإدارة التغطية وحفظ الأرشيف.',
+    roleSec: 'أمين السر', member4N: 'عضو المكتب التنفيذي', member4D: 'تنظيم الاجتماعات ومتابعة المراحل وتنسيق الفرق.',
     honourTitle: 'لوحة الشرف', achTitle: 'الإنجازات', actTitle: 'أحدث الأنشطة', galTitle: 'معرض الوسائط',
     sortNewest: 'الأحدث أولاً', sortOldest: 'الأقدم أولاً', sortLiked: 'الأكثر إعجاباً',
     searchPh: 'ابحث في المنشورات…', resetFilters: 'إعادة الضبط',
@@ -603,6 +660,17 @@ function applyLang(lang) {
   if (modalPostId && !isPreviewMode) updateLikeButtonsUI(modalPostId);
 }
 $('langBtn').onclick = () => applyLang(currentLang === 'en' ? 'ar' : 'en');
+
+let unsubscribeBoard = onSnapshot(doc(db, 'siteContent', 'executiveBoard'), snap => {
+  const members = snap.exists() ? snap.data().members : null;
+  if (Array.isArray(members) && members.length === 7) {
+    boardMembers = members.map((m, i) => ({...BOARD_DEFAULTS[i], ...m}));
+  } else {
+    boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
+  }
+  renderBoard();
+  if (admin) renderBoardAdminForm();
+}, err => console.warn('Could not load Executive Board:', err));
 
 let currentUser = null;
 let anonymousSignInStarted = false;
@@ -880,6 +948,7 @@ function card(x, isSpotlight = false) {
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.description)}</p>
       <div class="card-actions">
+        ${admin ? `<span class="post-views">◉ ${postViewCounts.get(x.id) || 0} views</span>` : ''}
         <button type="button" class="like-btn${isLiked ? ' liked' : ''}" data-like="${esc(x.id)}" aria-pressed="${isLiked}" aria-label="${isLiked ? 'Unlike post' : 'Like post'}">
           <span class="heart-icon">${isLiked ? '♥' : '♡'}</span>
           <span>${isLiked ? t.liked : t.like}</span>
@@ -892,7 +961,69 @@ function card(x, isSpotlight = false) {
 
 const empty = t => `<div class="panel empty">${loadText || t}</div>`;
 
+function renderBoard() {
+  const leadershipGrid = $('boardLeadershipGrid');
+  const rapporteursGrid = $('boardRapporteursGrid');
+  if (!leadershipGrid || !rapporteursGrid) return;
+  const renderMember = (m, i) => {
+    const role = currentLang === 'ar' ? (m.roleAr || m.roleEn) : (m.roleEn || m.roleAr);
+    const description = currentLang === 'ar' ? (m.descriptionAr || m.descriptionEn) : (m.descriptionEn || m.descriptionAr);
+    const name = m.name || (currentLang === 'ar' ? 'يُضاف الاسم قريبًا' : 'Name to be announced');
+    const initials = esc((name.trim().split(/\s+/).slice(0,2).map(w => w[0]).join('') || String(i+1)).toUpperCase());
+    return `<article class="member-card">
+      <div class="member-avatar">${initials}</div>
+      <span class="member-role">${esc(role)}</span>
+      <h3>${esc(name)}</h3>
+      <p>${esc(description || '')}</p>
+    </article>`;
+  };
+  leadershipGrid.innerHTML = boardMembers.slice(0, 2).map(renderMember).join('');
+  rapporteursGrid.innerHTML = boardMembers.slice(2, 7).map((m, i) => renderMember(m, i + 2)).join('');
+}
+
+function renderBoardAdminForm() {
+  const host = $('boardAdminFields');
+  if (!host) return;
+  host.innerHTML = boardMembers.map((m, i) => `
+    <section class="board-admin-member full">
+      <h3>Member ${i+1} · ${esc(i === 0 ? 'Secretary' : i === 1 ? 'Assistant Secretary' : `Rapporteur ${i-1}`)}</h3>
+      <div class="fields">
+        <label>Position (English)<input data-board="${i}" data-field="roleEn" maxlength="80" value="${esc(m.roleEn || '')}"></label>
+        <label>المنصب (عربي)<input data-board="${i}" data-field="roleAr" maxlength="80" value="${esc(m.roleAr || '')}"></label>
+        <label class="full">Full name / الاسم بالكامل<input data-board="${i}" data-field="name" maxlength="100" value="${esc(m.name || '')}" placeholder="Enter member name"></label>
+        <label>Description (English)<textarea data-board="${i}" data-field="descriptionEn" maxlength="500">${esc(m.descriptionEn || '')}</textarea></label>
+        <label>الوصف (عربي)<textarea data-board="${i}" data-field="descriptionAr" maxlength="500">${esc(m.descriptionAr || '')}</textarea></label>
+      </div>
+    </section>`).join('');
+}
+
+$('boardAdminForm').onsubmit = async e => {
+  e.preventDefault();
+  if (!admin) return;
+  const btn = $('saveBoardBtn');
+  btn.disabled = true;
+  $('boardAdminStatus').textContent = 'Saving…';
+  const updated = boardMembers.map((m, i) => {
+    const out = {...m};
+    $('boardAdminFields').querySelectorAll(`[data-board="${i}"]`).forEach(input => {
+      out[input.dataset.field] = input.value.trim();
+    });
+    return out;
+  });
+  try {
+    await setDoc(doc(db, 'siteContent', 'executiveBoard'), { members: updated, updatedAt: Date.now() });
+    boardMembers = updated;
+    renderBoard();
+    $('boardAdminStatus').textContent = 'Executive Board saved successfully.';
+  } catch (err) {
+    console.error('Board save failed:', err);
+    $('boardAdminStatus').textContent = 'Could not save. Check the Firestore rules for siteContent.';
+  }
+  btn.disabled = false;
+};
+
 function render() {
+  renderBoard();
   const all = getSortedPosts(sortMode);
   const achList = getSortedPosts('newest').filter(x => x.category === 'Achievement');
   const honourList = getSortedPosts('newest').filter(x => x.category === 'Honour');
@@ -1076,9 +1207,21 @@ function openPostObject(x, startIdx = 0, preview = false) {
   $('viewModal').scrollTop = 0;
 }
 
+function recordPostView(id) {
+  const user = auth.currentUser;
+  if (!id || !user) return;
+  const viewId = `${id}__${user.uid}`;
+  setDoc(doc(db, 'postViews', viewId), {
+    postId: id,
+    userId: user.uid,
+    viewedAt: Date.now()
+  }, { merge: true }).catch(err => console.warn('Could not record post view:', err));
+}
+
 function openItem(id, startIdx = 0) {
   const x = items.find(i => i.id === id);
   if (!x) return;
+  recordPostView(id);
   openPostObject(x, startIdx, false);
 }
 
@@ -1278,10 +1421,28 @@ onAuthStateChanged(auth, user => {
   admin = !!(user && user.email === OWNER_EMAIL);
   rebuildLikeState();
 
+  if (unsubscribeViews) {
+    unsubscribeViews();
+    unsubscribeViews = null;
+  }
+  if (admin) {
+    unsubscribeViews = onSnapshot(collection(db, 'postViews'), snapshot => {
+      postViewCounts = new Map();
+      snapshot.docs.forEach(d => {
+        const data = d.data();
+        if (data.postId) postViewCounts.set(data.postId, (postViewCounts.get(data.postId) || 0) + 1);
+      });
+      render();
+    }, err => console.error('Could not load post views:', err));
+  } else {
+    postViewCounts = new Map();
+  }
+
   $('admin').hidden = !admin;
   $('adminLink').hidden = !admin;
   $('loginOpenBtn').hidden = admin;
   $('logoutBtn').hidden = !admin;
+  if (admin) renderBoardAdminForm();
 
   if ($('viewModal').open && modalPostId && !isPreviewMode) {
     $('modalEditBtn').hidden = !admin;
@@ -1460,7 +1621,7 @@ function route() {
 
   let v = rawHash.slice(1);
   if (v === 'admin' && !admin) v = 'home';
-  if (!['activities', 'achievements', 'honour', 'gallery', 'admin', 'journey'].includes(v)) v = 'home';
+  if (!['activities', 'achievements', 'honour', 'gallery', 'admin', 'journey', 'board'].includes(v)) v = 'home';
 
   const isHome = v === 'home';
   document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', !isHome));
