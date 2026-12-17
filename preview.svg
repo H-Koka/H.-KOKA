@@ -1,31 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <defs>
- <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071326"/><stop offset=".55" stop-color="#10294b"/><stop offset="1" stop-color="#071326"/></linearGradient>
- <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#8a672c"/><stop offset=".28" stop-color="#f5dfa0"/><stop offset=".55" stop-color="#c8a65d"/><stop offset=".78" stop-color="#fff0bc"/><stop offset="1" stop-color="#8a672c"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#c8a65d" stop-opacity=".2"/><stop offset="1" stop-color="#c8a65d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#07111f"/>
+    <stop offset=".52" stop-color="#102542"/>
+    <stop offset="1" stop-color="#081321"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f4e3b2"/>
+    <stop offset=".48" stop-color="#c8a65d"/>
+    <stop offset="1" stop-color="#8d6a32"/>
+  </linearGradient>
+  <radialGradient id="light">
+    <stop stop-color="#c8a65d" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#c8a65d" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M48 0H0V48" fill="none" stroke="#d8bd7b" stroke-opacity=".09" stroke-width="1"/>
+  </pattern>
 </defs>
 <rect width="1200" height="630" fill="url(#bg)"/>
-<circle cx="600" cy="300" r="480" fill="url(#glow)"/>
-<g opacity=".18" fill="#020914" stroke="#c8a65d" stroke-opacity=".35">
- <path d="M0 290h1200v340H0z"/><path d="M45 290v340M150 290v340M255 290v340M360 290v340M465 290v340M570 290v340M675 290v340M780 290v340M885 290v340M990 290v340M1095 290v340" stroke-width="5"/>
- <path d="M0 370h1200M0 470h1200M0 570h1200" stroke-width="5"/>
+<rect width="1200" height="630" fill="url(#grid)"/>
+<ellipse cx="930" cy="300" rx="430" ry="390" fill="url(#light)"/>
+<path d="M0 0H18V630H0Z" fill="url(#gold)"/>
+<path d="M80 90H1120M80 540H1120" stroke="#c8a65d" stroke-opacity=".42"/>
+<g fill="none" stroke="url(#gold)">
+  <circle cx="920" cy="315" r="205" stroke-width="1.5" opacity=".65"/>
+  <circle cx="920" cy="315" r="172" stroke-width="1" opacity=".4"/>
+  <path d="M920 80V550M685 315H1155" stroke-width="1" opacity=".28"/>
+  <path d="M780 175L1060 455M1060 175L780 455" stroke-width="1" opacity=".2"/>
 </g>
-<path d="M0 0h260L0 180zM1200 630H940l260-180z" fill="url(#gold)" opacity=".9"/>
-<path d="M0 30L170 0M0 70L240 0M1200 600L1030 630M1200 560L960 630" stroke="url(#gold)" stroke-width="2" opacity=".8"/>
-<g transform="translate(600 225)" stroke="url(#gold)" fill="none" stroke-width="7" stroke-linejoin="round">
- <path d="M0-160 112-105 112 15 0 94-112 15-112-105z"/>
- <path d="M0-137l-16 31h32z" fill="url(#gold)" stroke="none"/>
- <path d="M-73-50q-27 27-18 73M73-50q27 27 18 73" stroke-width="9"/>
- <path d="M-5-28q-53-30-69 11 37 4 69 28M5-28q53-30 69 11-37 4-69 28" fill="url(#gold)" stroke-width="2"/>
- <path d="M-85 57q-50-8-62-62M85 57q50-8 62-62" stroke-width="5"/>
- <path d="M-93 45l-22-8 4 22M93 45l22-8-4 22" stroke-width="4"/>
- <path d="M-87 105q-50 28-80-25M87 105q50 28 80-25" stroke-width="5"/>
- <path d="M-80 105q80-25 80 18 0-43 80-18v-42q-80-22-80 16-0-38-80-16z" fill="#10294b" stroke-width="5"/>
- <path d="M0 80v44" stroke-width="4"/>
+<g transform="translate(920 315)">
+  <path d="M0-118L102-59V59L0 118L-102 59V-59Z" fill="#0b1b30" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M-48 27V-30L0-58L48-30V27L0 56Z" fill="none" stroke="#c8a65d" stroke-width="2" opacity=".8"/>
+  <text x="0" y="17" text-anchor="middle" fill="url(#gold)" font-family="Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-5">SU</text>
 </g>
-<text x="600" y="430" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="78" letter-spacing="7">STUDENT UNION</text>
-<path d="M175 462H1025" stroke="url(#gold)" stroke-width="2"/>
-<text x="600" y="510" text-anchor="middle" fill="#f3e6c6" font-family="Arial,sans-serif" font-size="26" letter-spacing="8">FIFTH DISTRICT SECONDARY SCHOOL</text>
-<path d="M360 550H840" stroke="url(#gold)" stroke-width="2"/>
-<text x="600" y="592" text-anchor="middle" fill="url(#gold)" font-family="Arial,sans-serif" font-size="18" letter-spacing="6">OFFICIAL WEBSITE</text>
+<g font-family="Arial,Helvetica,sans-serif">
+  <text x="92" y="155" fill="#c8a65d" font-size="17" font-weight="700" letter-spacing="6">FIFTH DISTRICT  /  SECONDARY STAGE</text>
+  <text x="88" y="285" fill="#f5f1e7" font-size="74" font-weight="800" letter-spacing="-2">STUDENT</text>
+  <text x="88" y="370" fill="url(#gold)" font-size="88" font-weight="800" letter-spacing="-3">UNION</text>
+  <path d="M94 410H540" stroke="url(#gold)" stroke-width="3"/>
+  <text x="94" y="458" fill="#d6deea" font-size="21" letter-spacing="3">LEADERSHIP  •  INITIATIVE  •  IMPACT</text>
+  <text x="94" y="584" fill="#aebbd0" font-size="13" letter-spacing="4">OFFICIAL DIGITAL ARCHIVE</text>
+</g>
+<g fill="#c8a65d">
+  <circle cx="1110" cy="90" r="4"/><circle cx="1080" cy="90" r="2"/>
+  <circle cx="1110" cy="120" r="2"/><circle cx="80" cy="500" r="3"/>
+</g>
 </svg>
