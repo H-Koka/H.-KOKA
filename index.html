@@ -140,7 +140,7 @@ main.in{flex:1}
 @media(max-width:800px){.journey-grid{grid-template-columns:1fr}}
 
 /* Executive Board Section */
-.board-grid{display:grid;gap:16px}.board-grid.top-leader-row{grid-template-columns:minmax(220px,310px);max-width:310px;margin:0 auto 18px}.board-grid.leadership-row{grid-template-columns:repeat(2,minmax(220px,1fr));max-width:620px;margin:0 auto 18px}.board-grid.rapporteurs-row{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.board-grid.rapporteurs-row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.board-grid.top-leader-row,.board-grid.leadership-row{grid-template-columns:1fr;max-width:360px}.board-grid.rapporteurs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.board-grid{display:grid;gap:16px}.board-grid.top-leader-row{grid-template-columns:repeat(2,minmax(0,310px));justify-content:space-between;margin:0 0 18px}.board-grid.leadership-row{grid-template-columns:repeat(2,minmax(220px,1fr));max-width:620px;margin:0 auto 18px}.board-grid.rapporteurs-row{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.board-grid.rapporteurs-row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.board-grid.leadership-row{grid-template-columns:1fr;max-width:360px}.board-grid.rapporteurs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .member-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px 18px;text-align:center;box-shadow:0 8px 20px #0e1c330d;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .member-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 28px #0e1c331a}
 .member-avatar{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,#14294a,#213f69);border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:800 26px/1 Fraunces,Georgia,serif;overflow:hidden}
@@ -240,6 +240,7 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
 .view-video-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .view-video-nav{display:flex;gap:6px;align-items:center}
 .view-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#0a1426;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:0 0 18px}
+.view-video-wrap{width:calc(100% - 8px);margin-inline:4px;margin-top:4px;border:5px solid transparent;background:linear-gradient(#0a1426,#0a1426) padding-box,linear-gradient(135deg,#8a6a2a,#f3dc9b 25%,#c8a65d 50%,#f7e6b0 75%,#8a6a2a) border-box;box-shadow:0 0 0 1px #c8a65d,0 0 0 4px #c8a65d33,0 8px 24px #0000004d}
 .view-video-wrap:not([hidden]){animation:suPanelReveal .22s cubic-bezier(.22,1,.36,1) both}
 .view-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .photo-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 24px 0}
@@ -544,7 +545,8 @@ const BOARD_DEFAULTS = [
   ...Array.from({length:5}, (_,i) => ({
     roleEn: `Rapporteur ${i+1}`, roleAr: `مقرر ${i+1}`,
     name: '', photo: '', descriptionEn: 'Coordinates the committee’s activities and initiatives.', descriptionAr: 'ينسق أنشطة اللجنة ومبادراتها.'
-  }))
+  })),
+  { roleEn: 'New Position', roleAr: 'منصب جديد', name: '', photo: '', descriptionEn: '', descriptionAr: '' }
 ];
 let boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
 let postViewCounts = new Map();
@@ -692,12 +694,13 @@ $('langBtn').onclick = () => applyLang(currentLang === 'en' ? 'ar' : 'en');
 
 let unsubscribeBoard = onSnapshot(doc(db, 'siteContent', 'executiveBoard'), snap => {
   const members = snap.exists() ? snap.data().members : null;
-  if (Array.isArray(members) && members.length === 8) {
-    boardMembers = members.map((m, i) => ({...BOARD_DEFAULTS[i], ...m}));
+  if (Array.isArray(members) && (members.length === 8 || members.length === 9)) {
+    boardMembers = BOARD_DEFAULTS.map((d, i) => ({...d, ...members[i]}));
   } else if (Array.isArray(members) && members.length === 7) {
     boardMembers = [
       {...BOARD_DEFAULTS[0]},
-      ...members.map((m, i) => ({...BOARD_DEFAULTS[i + 1], ...m}))
+      ...members.map((m, i) => ({...BOARD_DEFAULTS[i + 1], ...m})),
+      {...BOARD_DEFAULTS[8]}
     ];
   } else {
     boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
@@ -1024,7 +1027,7 @@ function renderBoard() {
       <p>${esc(description || '')}</p>
     </article>`;
   };
-  topGrid.innerHTML = boardMembers.slice(0, 1).map((m, i) => renderMember(m, i)).join('');
+  topGrid.innerHTML = renderMember(boardMembers[0], 0) + renderMember(boardMembers[8], 8);
   leadershipGrid.innerHTML = boardMembers.slice(1, 3).map((m, i) => renderMember(m, i + 1)).join('');
   rapporteursGrid.innerHTML = boardMembers.slice(3, 8).map((m, i) => renderMember(m, i + 3)).join('');
 }
@@ -1033,6 +1036,7 @@ function getBoardMemberLabel(i) {
   if (i === 0) return 'Top Lead (Above Secretary & Assistant)';
   if (i === 1) return 'Secretary';
   if (i === 2) return 'Assistant Secretary';
+  if (i === 8) return 'Top row (beside the Lead)';
   return `Rapporteur ${i - 2}`;
 }
 
