@@ -140,7 +140,7 @@ main.in{flex:1}
 @media(max-width:800px){.journey-grid{grid-template-columns:1fr}}
 
 /* Executive Board Section */
-.board-grid{display:grid;gap:16px}.board-grid.top-leader-row{grid-template-columns:repeat(2,minmax(0,310px));justify-content:space-between;margin:0 0 18px}.board-grid.leadership-row{grid-template-columns:repeat(2,minmax(220px,1fr));max-width:620px;margin:0 auto 18px}.board-grid.rapporteurs-row{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.board-grid.rapporteurs-row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.board-grid.leadership-row{grid-template-columns:1fr;max-width:360px}.board-grid.rapporteurs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.board-grid{display:grid;gap:16px}.board-grid.top-leader-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 24px}.board-grid.leadership-row{grid-template-columns:minmax(220px,310px);justify-content:center;max-width:340px;margin:0 auto 24px}.board-grid.rapporteurs-row{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.board-grid.rapporteurs-row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.board-grid.top-leader-row{grid-template-columns:1fr;max-width:360px;margin:0 auto 18px}.board-grid.leadership-row{grid-template-columns:1fr;max-width:360px}.board-grid.rapporteurs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .member-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px 18px;text-align:center;box-shadow:0 8px 20px #0e1c330d;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .member-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 28px #0e1c331a}
 .member-avatar{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,#14294a,#213f69);border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:800 26px/1 Fraunces,Georgia,serif;overflow:hidden}
@@ -1027,8 +1027,8 @@ function renderBoard() {
       <p>${esc(description || '')}</p>
     </article>`;
   };
-  topGrid.innerHTML = renderMember(boardMembers[0], 0) + renderMember(boardMembers[8], 8);
-  leadershipGrid.innerHTML = boardMembers.slice(1, 3).map((m, i) => renderMember(m, i + 1)).join('');
+  topGrid.innerHTML = renderMember(boardMembers[0], 0) + renderMember(boardMembers[1], 1) + renderMember(boardMembers[8], 8);
+  leadershipGrid.innerHTML = renderMember(boardMembers[2], 2);
   rapporteursGrid.innerHTML = boardMembers.slice(3, 8).map((m, i) => renderMember(m, i + 3)).join('');
 }
 
