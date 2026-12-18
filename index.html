@@ -16,13 +16,9 @@
 <meta property="og:site_name" content="5th District Student Union">
 <meta property="og:title" content="5th District Student Union — Executive Board Archive">
 <meta property="og:description" content="Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.">
-<meta property="og:image" content="https://h-koka.github.io/H.-KOKA/preview.svg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="5th District Student Union — Executive Board Archive">
 <meta name="twitter:description" content="Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.">
-<meta name="twitter:image" content="https://h-koka.github.io/H.-KOKA/preview.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fraunces:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <script>
 (() => {
@@ -498,7 +494,6 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
         <a id="viewVideo" class="btn sm" target="_blank" rel="noopener" hidden>Open video</a>
         <button type="button" class="btn alt sm" id="hideVideoBtn" hidden>Hide video</button>
         <button type="button" class="btn alt sm" id="sharePostBtn" data-i18n="sharePost">Share post</button>
-        <button type="button" class="btn alt sm" id="copyCaptionBtn" data-i18n="copyCaption">Copy caption</button>
         <button type="button" class="btn alt sm" id="modalEditBtn" hidden>Edit</button>
         <button type="button" class="btn alt sm" id="modalDeleteBtn" style="color:#d9534f;border-color:#d9534f66" hidden>Delete</button>
         <button type="button" class="btn alt sm" id="viewCloseBtn" data-i18n="closeBtn">Close</button>
@@ -607,7 +602,7 @@ const I18N = {
     searchPh: 'Search posts…', resetFilters: 'Reset filters',
     footerText: '5th District Student Union, Fifth District Schools. Leadership, creativity, impact.',
     loginHeading: 'Owner Sign In', emailLabel: 'Email', passLabel: 'Password', signInBtn: 'Sign In', cancelBtn: 'Cancel',
-    prevPhoto: 'Prev photo', nextPhoto: 'Next photo', sharePost: 'Share post', copyCaption: 'Copy caption', closeBtn: 'Close',
+    prevPhoto: 'Prev photo', nextPhoto: 'Next photo', sharePost: 'Share post', closeBtn: 'Close',
     prevPost: 'Previous post', nextPost: 'Next post',
     like: 'Like', liked: 'Liked', langBtn: 'Language: EN',
     themeLight: 'Light', themeDark: 'Dark'
@@ -643,7 +638,7 @@ const I18N = {
     searchPh: 'ابحث في المنشورات…', resetFilters: 'إعادة الضبط',
     footerText: 'اتحاد طلاب الحي الخامس — مدارس الحي الخامس. قيادة، إبداع، أثر.',
     loginHeading: 'تسجيل دخول المشرف', emailLabel: 'البريد الإلكتروني', passLabel: 'كلمة المرور', signInBtn: 'دخول', cancelBtn: 'إلغاء',
-    prevPhoto: 'الصورة السابقة', nextPhoto: 'الصورة التالية', sharePost: 'مشاركة الرابط', copyCaption: 'نسخ الوصف', closeBtn: 'إغلاق',
+    prevPhoto: 'الصورة السابقة', nextPhoto: 'الصورة التالية', sharePost: 'مشاركة الرابط', closeBtn: 'إغلاق',
     prevPost: 'المنشور السابق', nextPost: 'المنشور التالي',
     like: 'إعجاب', liked: 'أعجبني', langBtn: 'اللغة: عربي',
     themeLight: 'فاتح', themeDark: 'داكن'
@@ -1283,7 +1278,6 @@ function openPostObject(x, startIdx = 0, preview = false) {
 
   $('modalLikeBtn').hidden = preview;
   $('sharePostBtn').hidden = preview;
-  $('copyCaptionBtn').hidden = preview;
   $('modalEditBtn').hidden = preview || !admin;
   $('modalDeleteBtn').hidden = preview || !admin;
   $('modalDeleteBtn').textContent = 'Delete';
@@ -1430,22 +1424,6 @@ $('sharePostBtn').onclick = async () => {
     showToast(currentLang === 'ar' ? 'تم نسخ رابط المنشور' : 'Post link copied');
   } catch {
     prompt('Copy post link:', shareUrl);
-  }
-};
-
-$('copyCaptionBtn').onclick = async () => {
-  if (!modalPostId) return;
-  const shareUrl = location.origin + location.pathname + '#post=' + encodeURIComponent(modalPostId);
-  const title = $('viewTitle').textContent.trim();
-  const desc = $('viewDesc').textContent.trim();
-  const snippet = desc.length > 180 ? desc.slice(0, 177) + '…' : desc;
-  const text = `${title}\n${snippet}\n${shareUrl}`;
-  try {
-    await navigator.clipboard.writeText(text);
-    $('shareFeedback').textContent = 'Caption copied!';
-    showToast(currentLang === 'ar' ? 'تم نسخ الوصف' : 'Caption copied');
-  } catch {
-    prompt('Copy caption:', text);
   }
 };
 
@@ -1787,3 +1765,4 @@ route();
 </script>
 </body>
 </html>
+```[cite: 1]
