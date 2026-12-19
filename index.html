@@ -1666,7 +1666,7 @@ onAuthStateChanged(auth, user => {
     });
   }
 
-  if (user) { anonymousSignInStarted = false; if (user.isAnonymous) updateVisitorPresence(user); }
+  if (user) { anonymousSignInStarted = false; if (user.isAnonymous) { updateVisitorPresence(user); recordVisitorEvent('page_view', location.hash || '#home'); } }
 
   const isNowAdmin = !!(user && user.email === OWNER_EMAIL);
   const adminChanged = isNowAdmin !== wasAdmin;
