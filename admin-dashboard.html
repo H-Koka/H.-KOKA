@@ -123,7 +123,7 @@ body[data-theme="black"] .pie-panel,body[data-theme="black"] .comparison-panel{b
  <div class="market-kpis"><div><small>7-DAY VISITORS</small><strong id="marketWeekVisitors">—</strong></div><div><small>7-DAY SESSIONS</small><strong id="marketWeekSessions">—</strong></div><div><small>ACTIVE NOW</small><strong id="marketActiveNow">—</strong></div><div><small>RECORDED VIEWS</small><strong id="marketViews">—</strong></div></div>
  <div class="market-chart-wrap"><div class="market-chart-title"><div><b>Visitor performance</b><small id="marketChartSubtitle">Unique visitors · last 24 hours</small></div><span id="marketWeekChange">LIVE TREND</span></div>
  <div class="market-range-row"><div class="market-ranges" role="group" aria-label="Chart period"><button type="button" data-market-range="1D" class="active">1D</button><button type="button" data-market-range="1W">1W</button><button type="button" data-market-range="1M">1M</button><button type="button" data-market-range="3M">3M</button><button type="button" data-market-range="YTD">YTD</button></div><label class="market-calendar" title="Choose a day"><span aria-hidden="true">▦</span><input id="marketDate" type="date" aria-label="Choose a day"></label></div>
- <div class="market-line-wrap"><svg id="marketLineChart" viewBox="0 0 900 230" role="img" aria-label="Visitor trend chart" preserveAspectRatio="none"><path d="M0 190 L900 190" stroke="#ffffff18" stroke-width="1" fill="none"/></svg></div>
+ <div class="market-line-wrap"><svg id="marketLineChart" viewBox="0 0 900 230" role="img" aria-label="Visitor trend chart" preserveAspectRatio="none"><path d="M0 190 L900 190" stroke="#ffffff18" stroke-width="1" fill="none"/></svg></div><div id="marketChart" hidden></div>
  <div class="market-chart-axis"><span id="marketAxisStart">24H AGO</span><span id="marketAxisEnd">NOW</span></div></div>
  <div class="market-bottom"><div><small>BEST DAY</small><b id="marketBestDay">—</b></div><div><small>QUIETEST DAY</small><b id="marketQuietDay">—</b></div><div class="market-sources"><small>TOP TRAFFIC SOURCES · 7 DAYS</small><div id="marketSources">Waiting for data…</div></div></div>
 </div>
@@ -250,7 +250,6 @@ function renderVisitorActivity(){
 function compactNumber(value){return new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(Number(value)||0)}
 function egyptDayKey(value){const n=typeof value==='number'?value:(value?.toMillis?.()||Number(value)||0);return n?new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(n)):''}
 function renderVisitorComparison(){
- renderMarketLineChart();
  const now=Date.now(),todayKey=egyptDayKey(now),yesterdayDate=new Date(now);yesterdayDate.setDate(yesterdayDate.getDate()-1);const yesterdayKey=egyptDayKey(yesterdayDate.getTime());
  const sessions=events.filter(e=>e.eventType==='session_start');
  const eventTime=e=>typeof e.createdAt==='number'?e.createdAt:(e.createdAt?.toMillis?.()||0);
@@ -276,6 +275,7 @@ function renderVisitorComparison(){
  const top=Object.entries(sources).sort((a,b)=>b[1]-a[1]).slice(0,4);
  $('marketSources').innerHTML=top.length?top.map(([name,count])=>'<span class="market-source-chip">'+esc(name)+' <b>'+count+'</b></span>').join(''):'<span class="market-source-chip">No source data yet</span>';
  const weekTrend=$('marketWeekChange');weekTrend.textContent=(weekDelta>0?'▲ ':weekDelta<0?'▼ ':'→ ')+(previousWeek===0?(week>0?'New activity':'0%'):(weekDelta>0?'+':'')+((weekDelta/previousWeek)*100).toFixed(1)+'%')+' VS PRIOR 7 DAYS';weekTrend.classList.toggle('trend-up',weekDelta>0);weekTrend.classList.toggle('trend-down',weekDelta<0);
+ renderMarketLineChart();
 }
 
 
