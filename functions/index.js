@@ -1,4 +1,5 @@
 const {onCall, HttpsError} = require("firebase-functions/v2/https");
+const {onSchedule} = require("firebase-functions/v2/scheduler");
 const {initializeApp} = require("firebase-admin/app");
 const {getFirestore, FieldValue, Timestamp} = require("firebase-admin/firestore");
 const {createHash} = require("node:crypto");
@@ -75,5 +76,29 @@ exports.reportFailedAdminLogin = onCall(
     });
 
     return {accepted: true};
+  }
+);
+
+
+// Remove expired attempt and rate-limit records once per day.
+exports.cleanupExpiredLoginSecurityRecords = onSchedule(
+  {schedule: "every day 03:00", timeZone: "Africa/Cairo", region: REGION, maxInstances: 1},
+  async () => {
+    const cutoff = Timestamp.now();
+    for (const collectionName of ["adminLoginAttempts", "adminLoginRateLimits"]) {
+      const ref = db.collection(collectionName);
+      while (true) {
+        const expired = await ref
+          .where("expiresAt", "<=", cutoff)
+          .orderBy("expiresAt")
+          .limit(400)
+          .get();
+        if (expired.empty) break;
+        const batch = db.batch();
+        expired.docs.forEach((doc) => batch.delete(doc.ref));
+        await batch.commit();
+        if (expired.size < 400) break;
+      }
+    }
   }
 );
