@@ -293,9 +293,18 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
     content:none!important;
   }
 }
+
+/* Optional approximate location consent */
+.geo-consent{position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:#101d32;color:#fff;border:1px solid #c8a65d;border-radius:14px;padding:16px 18px;box-shadow:0 14px 40px #0008;font:14px/1.5 inherit}
+.geo-consent p{margin:6px 0 12px;color:#d5dbea}.geo-consent-actions{display:flex;gap:9px;flex-wrap:wrap}.geo-consent button{border:1px solid #c8a65d;border-radius:8px;padding:8px 13px;font-weight:700;cursor:pointer}.geo-consent .allow{background:#c8a65d;color:#101d32}.geo-consent .deny{background:transparent;color:#fff}
 </style>
 </head>
 <body>
+<div class="geo-consent" id="geoConsent" hidden role="dialog" aria-live="polite" aria-label="Approximate location preference">
+  <strong>Help us understand where visitors come from</strong>
+  <p>With your permission, we can estimate your city and country from your internet connection. This is approximate—not GPS—and your IP address is processed by the location lookup provider. You can decline.</p>
+  <div class="geo-consent-actions"><button class="allow" id="geoAllow" type="button">Allow approximate location</button><button class="deny" id="geoDeny" type="button">Not now</button></div>
+</div>
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
 
@@ -1400,6 +1409,24 @@ let visitorHeartbeat = null;
 let visitorSessionRecorded = false;
 let visitorSessionId = null;
 let visitorSessionStartedAt = 0;
+let visitorGeo = null;
+let visitorGeoLookupStarted = false;
+function getApproximateVisitorLocation() {
+  if (visitorGeoLookupStarted) return Promise.resolve(visitorGeo);
+  visitorGeoLookupStarted = true;
+  if (localStorage.getItem('su-geo-consent') !== 'yes') return Promise.resolve(null);
+  return fetch('https://ipwho.is/', {cache:'no-store'}).then(r => r.json()).then(data => {
+    if (!data || data.success === false) return null;
+    visitorGeo = {
+      city: String(data.city || '').slice(0,80),
+      region: String(data.region || '').slice(0,80),
+      country: String(data.country || '').slice(0,80),
+      countryCode: String(data.country_code || '').slice(0,8),
+      locationSource: 'Approximate IP location'
+    };
+    return visitorGeo;
+  }).catch(err => { console.warn('Approximate location unavailable:', err); return null; });
+}
 function recordVisitorEvent(eventType, extra = {}) {
   const user = auth.currentUser;
   if (!user || user.isAnonymous !== true) return Promise.resolve();
@@ -1409,7 +1436,7 @@ function recordVisitorEvent(eventType, extra = {}) {
   }
   const createdAt = Date.now();
   const data = { userId:user.uid, sessionId:visitorSessionId, eventType:eventType, createdAt:createdAt };
-  ['page','postId','postTitle','category','durationMs','trafficSource','referrerHost','landingUrl'].forEach(k => { if (extra[k] !== undefined && extra[k] !== null) data[k] = extra[k]; });
+  ['page','postId','postTitle','category','durationMs','trafficSource','referrerHost','landingUrl','city','region','country','countryCode','locationSource'].forEach(k => { if (extra[k] !== undefined && extra[k] !== null && extra[k] !== '') data[k] = extra[k]; });
   const eventId = user.uid + '__' + createdAt + '_' + Math.random().toString(36).slice(2,8);
   return setDoc(doc(db, 'visitorEvents', eventId), data).catch(err => console.warn('Visitor event could not be saved:', err));
 }
@@ -1441,9 +1468,31 @@ function startVisitorSession(user) {
   if (!user || !user.isAnonymous || visitorSessionRecorded) return;
   visitorSessionRecorded = true; visitorSessionStartedAt = Date.now();
   const entry = getVisitorTrafficSource();
-  recordVisitorEvent('session_start', { page:visitorPageName(), trafficSource:entry.source, referrerHost:entry.referrerHost, landingUrl:entry.landingUrl });
-  recordVisitorEvent('page_view', { page:visitorPageName() });
+  const saveSession = () => {
+    const locationData = visitorGeo || {};
+    recordVisitorEvent('session_start', { page:visitorPageName(), trafficSource:entry.source, referrerHost:entry.referrerHost, landingUrl:entry.landingUrl, ...locationData });
+    recordVisitorEvent('page_view', { page:visitorPageName(), ...locationData });
+  };
+  if (localStorage.getItem('su-geo-consent') === 'yes') getApproximateVisitorLocation().then(saveSession);
+  else saveSession();
 }
+function setupGeoConsent() {
+  const panel = document.getElementById('geoConsent');
+  if (!panel || localStorage.getItem('su-geo-consent')) return;
+  panel.hidden = false;
+  document.getElementById('geoAllow').addEventListener('click', () => {
+    localStorage.setItem('su-geo-consent','yes'); panel.hidden = true;
+    if (auth.currentUser && auth.currentUser.isAnonymous) {
+      getApproximateVisitorLocation().then(loc => {
+        if (loc) recordVisitorEvent('location_updated', { page:visitorPageName(), ...loc });
+      });
+    }
+  });
+  document.getElementById('geoDeny').addEventListener('click', () => {
+    localStorage.setItem('su-geo-consent','no'); panel.hidden = true;
+  });
+}
+setupGeoConsent();
 addEventListener('hashchange', () => { if (auth.currentUser && auth.currentUser.isAnonymous) recordVisitorEvent('page_view', { page:visitorPageName() }); });
 addEventListener('pagehide', () => { if (auth.currentUser && auth.currentUser.isAnonymous && visitorSessionRecorded) recordVisitorEvent('session_end', { page:visitorPageName(), durationMs:Math.min(Date.now()-visitorSessionStartedAt,86400000) }); });
 
