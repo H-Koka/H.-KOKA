@@ -1962,6 +1962,8 @@ function route() {
   scrollTo({ top: 0, behavior: 'auto' });
 }
 addEventListener('hashchange', route);
+// Re-evaluate scheduled posts periodically so they become visible without a full reload.
+setInterval(() => { if (!location.hash.startsWith('#post=')) render(); }, 30000);
 applyLang(currentLang);
 updateSizeMeter();
 route();
