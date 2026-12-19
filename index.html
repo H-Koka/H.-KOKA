@@ -1409,15 +1409,39 @@ function recordVisitorEvent(eventType, extra = {}) {
   }
   const createdAt = Date.now();
   const data = { userId:user.uid, sessionId:visitorSessionId, eventType:eventType, createdAt:createdAt };
-  ['page','postId','postTitle','category','durationMs'].forEach(k => { if (extra[k] !== undefined && extra[k] !== null) data[k] = extra[k]; });
+  ['page','postId','postTitle','category','durationMs','trafficSource','referrerHost','landingUrl'].forEach(k => { if (extra[k] !== undefined && extra[k] !== null) data[k] = extra[k]; });
   const eventId = user.uid + '__' + createdAt + '_' + Math.random().toString(36).slice(2,8);
   return setDoc(doc(db, 'visitorEvents', eventId), data).catch(err => console.warn('Visitor event could not be saved:', err));
+}
+function getVisitorTrafficSource() {
+  const rawReferrer = document.referrer || '';
+  let referrerHost = '';
+  try { if (rawReferrer) referrerHost = new URL(rawReferrer).hostname.replace(/^www\./i, ''); } catch (_) {}
+  const params = new URLSearchParams(location.search);
+  const taggedSource = params.get('utm_source');
+  const host = referrerHost.toLowerCase();
+  let source = 'Direct / Unknown';
+  if (taggedSource) source = taggedSource.slice(0,80);
+  else if (host) {
+    if (host.includes('google.')) source = 'Google';
+    else if (host.includes('bing.')) source = 'Bing';
+    else if (host.includes('yahoo.')) source = 'Yahoo';
+    else if (host.includes('facebook.com') || host.includes('fb.com')) source = 'Facebook';
+    else if (host.includes('instagram.com')) source = 'Instagram';
+    else if (host.includes('t.co') || host.includes('x.com') || host.includes('twitter.com')) source = 'X / Twitter';
+    else if (host.includes('youtube.com') || host.includes('youtu.be')) source = 'YouTube';
+    else if (host.includes('tiktok.com')) source = 'TikTok';
+    else if (host.includes('whatsapp.com') || host.includes('wa.me')) source = 'WhatsApp';
+    else source = 'Other website';
+  }
+  return { source:source, referrerHost:referrerHost, landingUrl:location.pathname + location.search + location.hash };
 }
 function visitorPageName() { return (location.hash || '#home').replace(/^#/, '').split('?')[0] || 'home'; }
 function startVisitorSession(user) {
   if (!user || !user.isAnonymous || visitorSessionRecorded) return;
   visitorSessionRecorded = true; visitorSessionStartedAt = Date.now();
-  recordVisitorEvent('session_start', { page:visitorPageName() });
+  const entry = getVisitorTrafficSource();
+  recordVisitorEvent('session_start', { page:visitorPageName(), trafficSource:entry.source, referrerHost:entry.referrerHost, landingUrl:entry.landingUrl });
   recordVisitorEvent('page_view', { page:visitorPageName() });
 }
 addEventListener('hashchange', () => { if (auth.currentUser && auth.currentUser.isAnonymous) recordVisitorEvent('page_view', { page:visitorPageName() }); });
