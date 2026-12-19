@@ -1042,8 +1042,8 @@ function renderBoard() {
     const role = currentLang === 'ar' ? (m.roleAr || m.roleEn) : (m.roleEn || m.roleAr);
     const description = currentLang === 'ar' ? (m.descriptionAr || m.descriptionEn) : (m.descriptionEn || m.descriptionAr);
     const name = m.name || (currentLang === 'ar' ? 'يُضاف الاسم قريبًا' : 'Name to be announced');
-    const hasPhoto = /^data:image\\//.test(m.photo || '');
-    const initials = esc((name.trim().split(/\\s+/).slice(0,2).map(w => w[0]).join('') || String(i+1)).toUpperCase());
+    const hasPhoto = /^data:image\//.test(m.photo || '');
+    const initials = esc((name.trim().split(/\s+/).slice(0,2).map(w => w[0]).join('') || String(i+1)).toUpperCase());
     const avatarContent = hasPhoto
       ? `<img src="${esc(m.photo)}" alt="${esc(name)}">`
       : initials;
