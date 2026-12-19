@@ -811,9 +811,11 @@ async function toggleLike(id) {
   try {
     if (isLiked) {
       await deleteDoc(likeRef);
+      recordVisitorEvent('unlike', { postId:String(id).slice(0,120), postTitle:String(x.title || '').slice(0,120), category:String(x.category || '').slice(0,60), page:visitorPageName() });
       showToast(currentLang === 'ar' ? 'تم إزالة الإعجاب' : 'Like removed');
     } else {
       await setDoc(likeRef, { postId: id, userId: user.uid, createdAt: Date.now() });
+      recordVisitorEvent('like', { postId:String(id).slice(0,120), postTitle:String(x.title || '').slice(0,120), category:String(x.category || '').slice(0,60), page:visitorPageName() });
       showToast(currentLang === 'ar' ? 'تم تسجيل إعجابك' : 'Liked');
     }
   } catch (error) {
@@ -1396,6 +1398,30 @@ function openPostObject(x, startIdx = 0, preview = false) {
 // Privacy-friendly visitor analytics: anonymous Firebase UID, coarse device details only.
 let visitorHeartbeat = null;
 let visitorSessionRecorded = false;
+let visitorSessionId = null;
+let visitorSessionStartedAt = 0;
+function recordVisitorEvent(eventType, extra = {}) {
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous !== true) return Promise.resolve();
+  if (!visitorSessionId) {
+    visitorSessionId = sessionStorage.getItem('su-visitor-session-id');
+    if (!visitorSessionId) { visitorSessionId = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)); sessionStorage.setItem('su-visitor-session-id', visitorSessionId); }
+  }
+  const createdAt = Date.now();
+  const data = { userId:user.uid, sessionId:visitorSessionId, eventType:eventType, createdAt:createdAt };
+  ['page','postId','postTitle','category','durationMs'].forEach(k => { if (extra[k] !== undefined && extra[k] !== null) data[k] = extra[k]; });
+  const eventId = user.uid + '__' + createdAt + '_' + Math.random().toString(36).slice(2,8);
+  return setDoc(doc(db, 'visitorEvents', eventId), data).catch(err => console.warn('Visitor event could not be saved:', err));
+}
+function visitorPageName() { return (location.hash || '#home').replace(/^#/, '').split('?')[0] || 'home'; }
+function startVisitorSession(user) {
+  if (!user || !user.isAnonymous || visitorSessionRecorded) return;
+  visitorSessionRecorded = true; visitorSessionStartedAt = Date.now();
+  recordVisitorEvent('session_start', { page:visitorPageName() });
+  recordVisitorEvent('page_view', { page:visitorPageName() });
+}
+addEventListener('hashchange', () => { if (auth.currentUser && auth.currentUser.isAnonymous) recordVisitorEvent('page_view', { page:visitorPageName() }); });
+addEventListener('pagehide', () => { if (auth.currentUser && auth.currentUser.isAnonymous && visitorSessionRecorded) recordVisitorEvent('session_end', { page:visitorPageName(), durationMs:Math.min(Date.now()-visitorSessionStartedAt,86400000) }); });
 
 function getVisitorDeviceInfo() {
   const ua = navigator.userAgent || '';
@@ -1464,6 +1490,7 @@ function openItem(id, startIdx = 0) {
   const x = items.find(i => i.id === id);
   if (!x) return;
   recordPostView(id);
+  recordVisitorEvent('post_open', { postId:String(id).slice(0,120), postTitle:String(x.title || '').slice(0,120), category:String(x.category || '').slice(0,60), page:visitorPageName() });
   openPostObject(x, startIdx, false);
 }
 
@@ -1649,7 +1676,7 @@ onAuthStateChanged(auth, user => {
     });
   }
 
-  if (user) { anonymousSignInStarted = false; if (user.isAnonymous) updateVisitorPresence(user); }
+  if (user) { anonymousSignInStarted = false; if (user.isAnonymous) { startVisitorSession(user); updateVisitorPresence(user); } }
 
   const isNowAdmin = !!(user && user.email === OWNER_EMAIL);
   const adminChanged = isNowAdmin !== wasAdmin;
