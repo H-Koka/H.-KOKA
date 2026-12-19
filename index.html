@@ -297,6 +297,21 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
     border-bottom:1px solid var(--gold)!important;
   }
 }
+
+/* Mobile board: remove doubled gold strokes and the decorative stage rings */
+@media(max-width:600px){
+  .mobile-board-stage:before,
+  .mobile-board-stage:after{
+    display:none!important;
+    content:none!important;
+  }
+  .mobile-board-card.member-card{
+    border:1px solid var(--gold)!important;
+    border-top:1px solid var(--gold)!important;
+    border-bottom:1px solid var(--gold)!important;
+    box-shadow:0 14px 32px #07142635!important;
+  }
+}
 </style>
 </head>
 <body>
