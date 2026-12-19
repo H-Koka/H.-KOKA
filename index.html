@@ -976,7 +976,7 @@ function getPostImages(x) {
 }
 
 function getSortedPosts(mode = 'newest') {
-  const list = [...items];
+  const list = [...items].filter(x => (x.status || 'published') !== 'draft' && (!x.publishAt || Number(x.publishAt) <= Date.now()));
   list.sort((a, b) => {
     const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
     if (pinDiff !== 0) return pinDiff;
@@ -1962,6 +1962,8 @@ function route() {
   scrollTo({ top: 0, behavior: 'auto' });
 }
 addEventListener('hashchange', route);
+// Re-evaluate scheduled posts periodically so they become visible without a full reload.
+setInterval(() => { if (!location.hash.startsWith('#post=')) render(); }, 30000);
 applyLang(currentLang);
 updateSizeMeter();
 route();
