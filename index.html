@@ -1437,7 +1437,12 @@ function getVisitorLocation() {
       if (cached) return JSON.parse(cached);
     } catch (_) {}
     try {
-      const response = await fetch('https://ipwho.is/?fields=success,city,region,country,country_code', { cache:'no-store' });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3500);
+      let response;
+      try {
+        response = await fetch('https://ipwho.is/?fields=success,city,region,country,country_code', { cache:'no-store', signal:controller.signal });
+      } finally { clearTimeout(timeoutId); }
       if (!response.ok) throw new Error('Location lookup unavailable');
       const result = await response.json();
       if (!result.success) throw new Error('Location lookup unsuccessful');
