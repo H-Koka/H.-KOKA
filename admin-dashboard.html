@@ -111,70 +111,6 @@ body[data-theme="black"] .pie-panel,body[data-theme="black"] .comparison-panel{b
 
 
 /* Minimal spherical global visitor globe */
-.visitor-map-panel{margin:18px 0;overflow:hidden;background:radial-gradient(ellipse at 70% 5%,#c8a65d12,transparent 38%),linear-gradient(135deg,#070a10,#0c1420 65%,#080d16)!important;border:1px solid #c8a65d45!important;color:#f5f7fb!important;padding:22px}
-.visitor-map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.visitor-map-head h2{color:#fff;font:800 22px Fraunces,serif;margin:4px 0}.visitor-map-head .sub{color:#aebbd0}
-.map-live{display:inline-flex;align-items:center;gap:8px;color:#e7ca83;border:1px solid #c8a65d55;background:#c8a65d0d;border-radius:30px;padding:8px 12px;font-size:9px;font-weight:800;letter-spacing:.12em}.map-live i{width:7px;height:7px;border-radius:50%;background:#43d58d;box-shadow:0 0 0 4px #43d58d20}
-.visitor-map-kpis{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.visitor-map-kpis span{background:#ffffff0a;color:#e8d7ad;border:1px solid #ffffff16;border-radius:20px;padding:7px 11px;font-size:10px;font-weight:800}
-.visitor-map-layout{display:grid;grid-template-columns:minmax(205px,.34fr) minmax(0,1fr);gap:14px;align-items:stretch}.visitor-map-ranking{border:1px solid #ffffff1c;border-radius:13px;background:#080e19b8;padding:15px;min-width:0}
-.visitor-ranking-title{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #ffffff18}.visitor-ranking-title>span{font-size:23px;color:#d9b96e}.visitor-ranking-title strong{display:block;color:#fff;font:700 16px Fraunces}.visitor-ranking-title small{display:block;color:#9eacc0;font-size:9px;margin-top:2px}
-#visitorMap{display:block;width:100%;height:480px;border:1px solid #c8a65d30;border-radius:12px;overflow:hidden;background:#070b12}.visitor-map-stage{position:relative;min-width:0;border-radius:13px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#142237 0,#080e19 68%)}
-.visitor-map-svg{display:block;width:100%;height:100%;min-height:330px}.visitor-map-svg .globe-grid{fill:none;stroke:#b99a5b;stroke-opacity:.24;stroke-width:1.1}.visitor-map-svg .globe-land{fill:#8e7548;fill-opacity:.24;stroke:#d2b36f;stroke-opacity:.38;stroke-width:1.2}
-.visitor-map-svg .globe-pin-halo{fill:#e4c579;opacity:.18;animation:globePulse 2.8s ease-out infinite}.visitor-map-svg .globe-pin{fill:#f0d38a;stroke:#fff2ca;stroke-width:1.6}.visitor-map-svg .globe-pin-text{fill:#fff;font:700 11px Manrope,Arial,sans-serif;paint-order:stroke;stroke:#080e19;stroke-width:4px;stroke-linejoin:round}
-.visitor-map-svg .globe-meta{fill:#b7a477;font:700 10px Manrope,Arial,sans-serif;letter-spacing:2px}.visitor-map-svg .globe-coord{fill:#aebbd0;font:600 10px Manrope,Arial,sans-serif;letter-spacing:1px}.visitor-map-svg .globe-empty{fill:#aebbd0;font:700 13px Manrope,Arial,sans-serif}
-@keyframes globePulse{0%{opacity:.25}70%{opacity:.04}100%{opacity:.02}}@keyframes globeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.globe-core{transform-origin:450px 260px;animation:globeFloat 7s ease-in-out infinite}.globe-spin{transform-origin:450px 260px;animation:globeRotate 70s linear infinite}@keyframes globeRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.map-region-label{position:absolute;z-index:2;top:12px;left:14px;color:#e7ca83;background:#090f1dcc;border:1px solid #c8a65d40;border-radius:20px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.13em;pointer-events:none}.map-region-label span{color:#43d58d;padding:0 3px}.map-caption{position:absolute;z-index:2;bottom:10px;left:12px;color:#c6d0df;background:#090f1dcc;border:1px solid #ffffff20;border-radius:20px;padding:6px 9px;font-size:9px;pointer-events:none}
-.visitor-map-locations{display:grid;gap:7px;margin-top:12px}.visitor-map-location{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:8px;padding:9px 8px;border:1px solid #ffffff13;border-radius:9px;background:#ffffff08;color:#fff;font-size:11px}.visitor-map-location .rank{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f0d38a,#a77b2c);color:#111827;font-size:10px;font-weight:900}.visitor-map-location strong{display:block;font-size:10px;line-height:1.35;overflow-wrap:anywhere}.visitor-map-location small{display:block;color:#9eacc0;font-size:9px;margin-top:3px}.visitor-map-location b{display:block;color:#e7ca83;font-size:10px;margin-top:3px}.visitor-map-location .location-empty{grid-column:1/-1;color:#9eacc0;text-align:center;padding:12px 3px;font-size:10px}
-.visitor-map-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#9eacc0;font-size:10px}
-@media(max-width:850px){.visitor-map-layout{grid-template-columns:1fr}.visitor-map-ranking{order:2}.visitor-map-stage{order:1}#visitorMap{height:420px}.visitor-map-locations{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.visitor-map-panel{padding:15px}.visitor-map-layout{gap:10px}#visitorMap{height:340px}.visitor-map-locations{grid-template-columns:1fr}.visitor-map-foot{display:block}.visitor-map-foot span{display:block;margin-top:4px}}
-
-
-/* Cinematic intelligence-style globe */
-.visitor-map-panel{background:linear-gradient(135deg,#05080d,#09111a 55%,#05080d)!important;border-color:#b896514a!important}
-.visitor-map-stage{background:radial-gradient(ellipse at 50% 48%,#10212a 0,#071019 55%,#05080d 100%)}
-.visitor-map-svg .globe-grid{stroke:#d3b36d;stroke-opacity:.32;stroke-width:1;fill:none}
-.visitor-map-svg .globe-land{fill:#b99a5b;fill-opacity:.10;stroke:#e0c27a;stroke-opacity:.68;stroke-width:1.25}
-.visitor-map-svg .globe-pin-halo{fill:#f0d38a;opacity:.22;filter:url(#hudGlow);animation:globePulse 2.2s ease-out infinite}
-.visitor-map-svg .globe-pin{fill:#f5d78c;stroke:#fff1c7;stroke-width:1.4;filter:url(#hudGlow)}
-.visitor-map-svg .globe-pin-text{fill:#fff2d0;font:700 11px Manrope,Arial,sans-serif;paint-order:stroke;stroke:#071019;stroke-width:4px}
-.visitor-map-svg .hud-line{stroke:#d6b66f;stroke-opacity:.62;fill:none;stroke-width:1}
-.visitor-map-svg .hud-dim{stroke:#d6b66f;stroke-opacity:.22;fill:none;stroke-width:1}
-.visitor-map-svg .hud-text{fill:#d7c18f;font:700 9px Manrope,Arial,sans-serif;letter-spacing:2px}
-.visitor-map-svg .hud-small{fill:#8fa5a9;font:600 8px Manrope,Arial,sans-serif;letter-spacing:1.4px}
-.visitor-map-svg .radar-sweep{transform-origin:450px 260px;animation:radarTurn 16s linear infinite;opacity:.36}
-.visitor-map-svg .scan-line{animation:scanMove 5s ease-in-out infinite}
-.globe-core{animation:none!important}.globe-spin{transform-origin:450px 260px;animation:globeRotate 95s linear infinite}
-@keyframes radarTurn{to{transform:rotate(360deg)}}@keyframes scanMove{0%,100%{transform:translateY(-125px);opacity:0}15%,80%{opacity:.5}50%{transform:translateY(125px);opacity:.2}}
-.map-live{color:#e7ca83}
-@media(prefers-reduced-motion:reduce){.globe-spin,.radar-sweep,.scan-line,.globe-pin-halo{animation:none!important}}
-
-
-/* Blue holographic tabletop world map */
-.visitor-map-panel{background:linear-gradient(145deg,#030914,#07182a 58%,#030914)!important;border-color:#2879a8!important}
-.visitor-map-stage{background:radial-gradient(ellipse at 50% 48%,#0a2942 0,#061426 54%,#030914 100%)}
-.visitor-map-svg{min-height:330px}
-.visitor-map-svg .holo-scan{animation:holoScanMove 7s ease-in-out infinite;pointer-events:none}
-.visitor-map-svg .globe-pin-halo,.visitor-map-svg .globe-pin{filter:none}
-.visitor-map-ranking{background:#061322d9;border-color:#1d5276}
-.visitor-ranking-title>span{color:#65d7ff}
-.visitor-map-kpis span{color:#aeeaff;border-color:#28658a;background:#0b2940}
-.map-region-label{color:#a9eaff;background:#041526e8;border-color:#2b83b1}
-.map-region-label span{color:#54d6ff}
-.map-caption{color:#9bdcf5;background:#041526e8;border-color:#28658a}
-.visitor-map-location .rank{background:linear-gradient(145deg,#72ddff,#1677b0);color:#031321}
-.visitor-map-location b{color:#79dcff}
-.visitor-map-foot{color:#7caac3}
-@keyframes holoScanMove{0%,100%{transform:translateY(-125px);opacity:0}18%,82%{opacity:.7}50%{transform:translateY(125px);opacity:.15}}
-@media(prefers-reduced-motion:reduce){.visitor-map-svg .holo-scan{animation:none!important}}
-
-
-/* Real topographic world-map tabletop finish */
-.visitor-map-stage{background:radial-gradient(ellipse at 50% 44%,#211b10 0,#0b0a08 70%)!important}
-#visitorMap{background:#080705!important;border-color:#8b6b324d!important;box-shadow:inset 0 0 45px #d9b96e0a,0 12px 32px #0008}
-.visitor-map-panel{background:radial-gradient(ellipse at 70% 0%,#c8a65d18,transparent 40%),linear-gradient(135deg,#080806,#100e0a 68%,#070706)!important;border-color:#c8a65d66!important}
-.visitor-map-ranking{background:#090806d9;border-color:#8b6b324d}
-.holo-scan{animation:goldScanPulse 5s ease-in-out infinite;transform-origin:center}
-@keyframes goldScanPulse{0%,100%{opacity:.28}50%{opacity:.72}}
-@media(max-width:700px){#visitorMap{height:360px}}
 </style>
 </head>
 <body>
@@ -241,6 +177,42 @@ body[data-theme="black"] .pie-panel,body[data-theme="black"] .comparison-panel{b
 <div class="field full"><div class="form-actions"><button class="btn" type="submit" id="saveWebsiteSettings">Save website settings</button><button class="btn secondary" type="button" id="resetWebsiteSettings">Reset form</button></div><div class="sub" id="websiteSettingsStatus" role="status"></div></div>
 </form></div><div class="panel"><div class="panel-head"><div><h2>Preview notes</h2><div class="sub">Changes sync to the public website automatically after saving.</div></div></div><div class="notice">The announcement is hidden unless you enable it and enter a message. Social links are only displayed when valid links are saved.</div></div></section><section class="section" id="security"><div class="welcome"><div><div class="eyebrow">Account protection</div><h1>Security Center</h1><p>Manage the password for your owner account.</p></div><span class="pill">OWNER ONLY</span></div><div class="panel"><div class="panel-head"><div><h2>My Profile</h2><div class="sub">Change the name and profile photo shown in your admin dashboard.</div></div></div><form id="profileForm" class="form-grid"><div class="field"><label for="profileName">DISPLAY NAME</label><input id="profileName" maxlength="80" placeholder="Your name" required></div><div class="field"><label for="profilePhoto">PROFILE PHOTO URL</label><input id="profilePhoto" type="url" placeholder="https://…"></div><div class="field full"><button class="btn" type="submit" id="saveProfile">Save profile</button><div class="sub" id="profileStatus" role="status"></div></div></form></div><div class="panel"><div class="panel-head"><div><h2>Account status</h2><div class="sub">Only the configured owner email can access this dashboard.</div></div><span class="pill">SECURE SESSION</span></div><p><strong id="securityEmail">—</strong></p><p class="sub" id="securityStatus">Checking authentication…</p></div><div class="panel"><div class="panel-head"><div><h2>Change password</h2><div class="sub">Confirm your current password before setting a new one.</div></div></div><form id="passwordForm" class="form-grid"><div class="field full"><label>CURRENT PASSWORD</label><input id="currentPassword" type="password" autocomplete="current-password" required></div><div class="field"><label>NEW PASSWORD</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label>CONFIRM NEW PASSWORD</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field full"><button class="btn" type="submit" id="changePassword">Update password</button><div class="sub" id="passwordStatus" role="status"></div></div></form></div><div class="panel"><div class="panel-head"><div><h2>Session control</h2><div class="sub">Force every currently open admin dashboard session to sign out.</div></div><button class="btn danger" id="revokeSessions" type="button">Sign out all sessions</button></div><div class="sub" id="sessionStatus">Active dashboard sessions can be ended from here. This does not revoke Firebase refresh tokens.</div></div><div class="panel"><div class="panel-head"><div><h2>Threat monitoring</h2><div class="sub">Server-recorded failed sign-ins and owner security activity.</div></div><span class="pill" id="securityMonitorState">MONITORING</span></div><div class="security-metrics"><div class="security-metric"><small>SYNCED FAILED SIGN-INS</small><strong id="securityFailedCount">—</strong></div><div class="security-metric"><small>SESSION RESETS</small><strong id="securityResetCount">—</strong></div><div class="security-metric"><small>AUDIT RECORDS</small><strong id="securityAuditCount">—</strong></div></div><div class="sub" id="securityMonitorNote" style="margin:13px 0">Waiting for security records…</div><div class="security-feed" id="securityAlertFeed"><div class="empty">No security signals loaded yet.</div></div></div><div class="panel"><div class="panel-head"><div><h2>Admin activity & notifications</h2><div class="sub">Recent successful sign-ins, board edits, password changes and session actions.</div></div></div><div class="activity" id="adminAuditList"><div class="empty">No admin activity recorded yet.</div></div></div><div class="panel"><div class="panel-head"><div><h2>Login attempts</h2><div class="sub">Failed sign-ins are sent to a Firebase server function. The log stores a masked email, Firebase error code, server timestamp, and browser user-agent. Passwords and full IP addresses are never stored.</div></div></div><div class="activity" id="loginAttemptList"><div class="empty">Waiting for server-recorded attempts…</div></div><div class="sub" id="loginQueueStatus" role="status">Recent attempts will appear here automatically.</div></div><div class="notice">For stronger protection, enable two-step verification in your Google account / Firebase Authentication provider settings. The session control signs out open dashboard sessions; true Firebase token revocation requires a trusted server-side Firebase Admin SDK.</div></section>
 </main></div></div><div class="toast" id="toast" hidden></div>
+<script>
+/* Keep dashboard appearance controls independent from Firebase initialization. */
+(() => {
+  const body = document.body;
+  const buttons = Array.from(document.querySelectorAll('[data-theme-choice]'));
+  if (!buttons.length || body.dataset.dashboardThemeBound === 'true') return;
+  body.dataset.dashboardThemeBound = 'true';
+
+  const applyTheme = (value) => {
+    const theme = value === 'black' ? 'black' : 'navy';
+    body.dataset.theme = theme;
+    buttons.forEach((button) => {
+      const active = button.dataset.themeChoice === theme;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    try {
+      localStorage.setItem('su-admin-theme', theme);
+    } catch (error) {
+      console.warn('Dashboard theme preference could not be saved:', error);
+    }
+  };
+
+  let savedTheme = 'navy';
+  try {
+    savedTheme = localStorage.getItem('su-admin-theme') || 'navy';
+  } catch (error) {
+    console.warn('Dashboard theme preference could not be read:', error);
+  }
+  applyTheme(savedTheme);
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => applyTheme(button.dataset.themeChoice));
+  });
+})();
+</script>
+
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword,updateProfile} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
@@ -248,7 +220,6 @@ import {getFirestore,collection,doc,onSnapshot,setDoc,deleteDoc,getDoc,query,ord
 import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-functions.js';
 const firebaseConfig={apiKey:'AIzaSyCV2ej1EYRMz5-DR88kvXiEGgjcecfndcQ',authDomain:'koka-f60a5.firebaseapp.com',projectId:'koka-f60a5',storageBucket:'koka-f60a5.firebasestorage.app',messagingSenderId:'383399182178',appId:'1:383399182178:web:162ca819e9933c283ff63b'};
 try{localStorage.removeItem('su-admin-failed-login-attempts-v1')}catch{}const OWNER_EMAIL='hussienkoka7@gmail.com';const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);const functions=getFunctions(app,'europe-west1');const reportFailedAdminLogin=httpsCallable(functions,'reportFailedAdminLogin');const $=id=>document.getElementById(id);let posts=[],likes=[],views=[],board=[],presence=[],devices=[],events=[],editingId=null,unsubs=[],presenceTimer=null;
-let visitorMap=null;
 const defaults=[{roleEn:'Board Advisor / Lead',roleAr:'المشرف / مسؤول المكتب',name:'',photo:'',descriptionEn:'Oversees the Executive Board and guides its strategic direction.',descriptionAr:'يشرف على المكتب التنفيذي ويوجه مساره العام.'},{roleEn:'Secretary',roleAr:'الأمين',name:'',photo:'',descriptionEn:'Leads the Executive Board and coordinates its work.',descriptionAr:'يقود المكتب التنفيذي وينسق أعماله.'},{roleEn:'Assistant Secretary',roleAr:'الأمين المساعد',name:'',photo:'',descriptionEn:'Supports the Secretary and follows up on the Board’s work.',descriptionAr:'يساند الأمين ويتابع أعمال المكتب التنفيذي.'},...Array.from({length:5},(_,i)=>({roleEn:`Rapporteur ${i+1}`,roleAr:`مقرر ${i+1}`,name:'',photo:'',descriptionEn:'Coordinates the committee’s activities and initiatives.',descriptionAr:'ينسق أنشطة اللجنة ومبادراتها.'})),{roleEn:'New Position',roleAr:'منصب جديد',name:'',photo:'',descriptionEn:'',descriptionAr:''}];
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,2800)}
 let sessionVersion=null,sessionControlReady=false,adminAuditItems=[];
@@ -295,79 +266,6 @@ const visitorCityCoords={
  'nairobi':[-1.2921,36.8219],'casablanca':[33.5731,-7.5898],'tunis':[36.8065,10.1815],
  'algiers':[36.7538,3.0588],'tripoli':[32.8872,13.1913]
 };
-const visitorCountryCoords={
- EG:[26.8206,30.8025],SA:[23.8859,45.0792],AE:[23.4241,53.8478],QA:[25.3548,51.1839],
- KW:[29.3117,47.4818],JO:[30.5852,36.2384],LB:[33.8547,35.8623],IQ:[33.2232,43.6793],
- US:[37.0902,-95.7129],GB:[55.3781,-3.436],CA:[56.1304,-106.3468],AU:[-25.2744,133.7751],
- FR:[46.2276,2.2137],DE:[51.1657,10.4515],IT:[41.8719,12.5674],ES:[40.4637,-3.7492],
- TR:[38.9637,35.2433],IN:[20.5937,78.9629],PK:[30.3753,69.3451],NG:[9.082,8.6753],
- KE:[-0.0236,37.9062],MA:[31.7917,-7.0926],TN:[33.8869,9.5375],DZ:[28.0339,1.6596],
- LY:[26.3351,17.2283],NL:[52.1326,5.2913],SE:[60.1282,18.6435],BR:[-14.235,-51.9253],
- JP:[36.2048,138.2529],CN:[35.8617,104.1954],RU:[61.524,105.3188]
-};
-function visitorMapPoint(e){
- const rawCity=String(e.city||e.cityName||e.locality||e.town||'').trim();
- const city=rawCity.toLowerCase().replace(/[،,]/g,' ').replace(/\s+/g,' ').trim();
- const country=String(e.country||e.countryName||'Unknown').trim();
- const code=String(e.countryCode||e.country_code||'').trim().toUpperCase();
- const aliases=[
-  {keys:['6th of october','6 october','october city','october','sheikh zayed','الشيخ زايد','السادس من اكتوبر','مدينة 6 اكتوبر','مدينة السادس من اكتوبر'],name:'6th of October / Sheikh Zayed',coords:[29.9753,30.945]},
-  {keys:['al haram','el haram','haram','giza pyramids','pyramids','الهرم','حي الهرم','منطقة الهرم'],name:'Al Haram, Giza',coords:[29.992,31.135]},
-  {keys:['giza','جيزة','الجيزة'],name:'Giza',coords:[29.987,31.2118]},
-  {keys:['cairo','القاهرة'],name:'Cairo',coords:[30.0444,31.2357]},
-  {keys:['faisal','faysal','فيصل'],name:'Faisal, Giza',coords:[29.999,31.166]},
-  {keys:['dokki','الدقي'],name:'Dokki, Giza',coords:[30.038,31.211]},
-  {keys:['mohandessin','mohandeseen','المهندسين'],name:'Mohandessin, Giza',coords:[30.052,31.2]},
-  {keys:['6th of october city','6th of october','6 october','october city'],name:'6th of October',coords:[29.9285,30.9188]}
- ];
- const match=aliases.find(a=>a.keys.some(k=>city===k||city.includes(k)));
- if(match)return {coords:match.coords,label:match.name+', '+country,level:'City'};
- if(city&&visitorCityCoords[city])return {coords:visitorCityCoords[city],label:rawCity+', '+country,level:'City'};
- if(code&&visitorCountryCoords[code])return {coords:visitorCountryCoords[code],label:country,level:'Country'};
- return null;
-}
-function renderVisitorMap(sessions){
- const host=$('visitorMap'),listHost=$('visitorMapLocations'),kpis=$('visitorMapKpis'),status=$('visitorMapStatus');if(!host||!listHost||!kpis||!status)return;
- const grouped=new Map();sessions.forEach(e=>{const p=visitorMapPoint(e);if(!p)return;const key=p.level==='City'?p.label.toLowerCase():'country:'+String(e.countryCode||p.label).toUpperCase();if(!grouped.has(key))grouped.set(key,{...p,count:0,visitors:new Set()});const item=grouped.get(key);item.count++;const id=e.sessionId||e.userId;if(id)item.visitors.add(id)});
- const rows=[...grouped.values()].sort((a,b)=>b.count-a.count),cityCount=rows.filter(x=>x.level==='City').length,countryCount=rows.filter(x=>x.level==='Country').length,totalVisitors=new Set(sessions.map(e=>e.sessionId||e.userId).filter(Boolean)).size,mappedVisits=rows.reduce((sum,x)=>sum+x.count,0);
- kpis.innerHTML='<span>'+totalVisitors.toLocaleString()+' visitors in period</span><span>'+cityCount+' city locations</span><span>'+countryCount+' country locations</span>';
- const X=95,Y=100,W=710,H=355,project=([lat,lon])=>({x:X+(lon+180)/360*W,y:Y+(90-lat)/180*H});
- let svg='<defs><linearGradient id="mapSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071727" stop-opacity=".72"/><stop offset="1" stop-color="#01050b" stop-opacity=".92"/></linearGradient><linearGradient id="mapScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5baeff" stop-opacity="0"/><stop offset=".5" stop-color="#5baeff" stop-opacity=".18"/><stop offset="1" stop-color="#5baeff" stop-opacity="0"/></linearGradient><filter id="mapGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="countryLines" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.18 0 0 0 0 0.43 0 0 0 0 0.72 -1 -1 -1 0 2.88"/></filter><clipPath id="worldClip"><rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" rx="26"/></clipPath></defs><rect width="900" height="520" fill="#000"/>';
- for(let i=0;i<42;i++){const x=(i*137+31)%890,y=(i*83+19)%510;svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%7===0?1:.5)+'" fill="#315d89" opacity="'+(i%3===0?.16:.06)+'"/>'}
- svg+='<text x="38" y="39" fill="#6ca6df" font-size="10" font-weight="800" letter-spacing="2.4">GLOBAL VISITOR NETWORK</text><text x="862" y="39" text-anchor="end" fill="#345f8b" font-size="9" letter-spacing="1.8">WORLD LOCATION SIGNALS</text>';
- svg+='<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" rx="26" fill="url(#mapSea)" stroke="#28517b" stroke-opacity=".72" stroke-width="1.8"/><g clip-path="url(#worldClip)">';
- /* Equirectangular country-outline map: pins use the exact same longitude/latitude projection. */
- svg+='<image href="https://commons.wikimedia.org/wiki/Special:FilePath/BlankMap-World.svg" x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" preserveAspectRatio="none" opacity=".95" filter="url(#countryLines)"/>';
- for(let lon=-180;lon<=180;lon+=15){const x=X+(lon+180)/360*W;svg+='<path d="M'+x+' '+Y+'V'+(Y+H)+'" stroke="#28517b" stroke-opacity="'+(lon%30===0?.42:.2)+'" stroke-width="1"/>'}
- for(let lat=-90;lat<=90;lat+=15){const y=Y+(90-lat)/180*H;svg+='<path d="M'+X+' '+y+'H'+(X+W)+'" stroke="#28517b" stroke-opacity="'+(lat%30===0?.42:.2)+'" stroke-width="1"/>'}
- svg+='<rect class="holo-scan" x="'+X+'" y="'+(Y+130)+'" width="'+W+'" height="48" fill="url(#mapScan)"/>';
- const visiblePins=rows.map(item=>({item,p:project(item.coords)}));
- if(visiblePins.length){visiblePins.forEach(({item,p})=>{const size=Math.min(5.5,3.2+Math.sqrt(item.count)*.4);svg+='<g filter="url(#mapGlow)"><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(size*3.5)+'" fill="#397fbd" opacity=".22"/><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+size+'" fill="#d4edff" stroke="#4d8cc8" stroke-width="1.5"/><path d="M'+p.x.toFixed(1)+' '+(p.y-size-2).toFixed(1)+'v-12" stroke="#83bfff" stroke-width="1.4"/></g><text x="'+(p.x+9).toFixed(1)+'" y="'+(p.y-14).toFixed(1)+'" fill="#e0f2ff" font-size="12" font-weight="800" paint-order="stroke" stroke="#020812" stroke-width="2.6">'+esc(item.label.split(',')[0])+' · '+item.count+'</text>'})}
- else svg+='<text x="450" y="280" text-anchor="middle" fill="#78a9d8" font-size="12" font-weight="700">AWAITING VISITOR SIGNALS</text>';
- svg+='</g><rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" rx="26" fill="none" stroke="#3979b2" stroke-opacity=".48" stroke-width="1.2"/><text x="450" y="490" text-anchor="middle" fill="#5689bb" font-size="9" letter-spacing="2">ACCURATE LONGITUDE / LATITUDE PLACEMENT · APPROXIMATE CITY-LEVEL ORIGINS</text>';
- host.innerHTML=svg;
- status.textContent=rows.length?('Showing '+rows.length+' approximate location(s) · '+mappedVisits.toLocaleString()+' mapped session events.'): 'No location data in this period yet. No sample pins or invented counts are shown.';
- listHost.innerHTML=rows.length?rows.slice(0,8).map((x,i)=>{const share=mappedVisits?Math.round(x.count/mappedVisits*100):0;return '<div class="visitor-map-location"><span class="rank">'+(i+1)+'</span><div><strong>'+esc(x.label)+'</strong><small>'+x.level+' estimate · '+share+'% of mapped visits</small><b>'+x.count.toLocaleString()+' visits</b></div></div>'}).join(''):'<div class="visitor-map-location"><div class="location-empty">No visitor locations recorded for this period yet. No sample pins or invented counts are shown.</div></div>';
-}
-function renderAnalytics(){
- const list=analyticsRangeEvents(),sessions=list.filter(e=>e.eventType==='session_start'),pageViews=list.filter(e=>e.eventType==='page_view'),postOpens=list.filter(e=>e.eventType==='post_open'),durations=list.filter(e=>e.eventType==='session_end'&&Number(e.durationMs)>0).map(e=>Number(e.durationMs));
- const active=presence.filter(x=>{const t=typeof x.lastSeen==='number'?x.lastSeen:(x.lastSeen?.toMillis?.()||0);return t>=Date.now()-120000}).length,avg=durations.length?durations.reduce((a,b)=>a+b,0)/durations.length:0;
- $('anVisitors').textContent=analyticsUnique(list).toLocaleString();$('anSessions').textContent=sessions.length.toLocaleString();$('anPageViews').textContent=pageViews.length.toLocaleString();$('anPostOpens').textContent=postOpens.length.toLocaleString();$('anActive').textContent=active.toLocaleString();$('anDuration').textContent=avg?Math.floor(avg/60000)+'m '+Math.round(avg/1000%60)+'s':'—';
- $('analyticsUpdated').textContent='Updated '+new Intl.DateTimeFormat('en',{timeStyle:'medium',timeZone:'Africa/Cairo'}).format(new Date())+' · '+list.length.toLocaleString()+' events in this period';
- const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=egyptDayKey(d.getTime()),group=sessions.filter(e=>egyptDayKey(analyticsEventTime(e))===key);days.push({label:new Intl.DateTimeFormat('en',{weekday:'short',timeZone:'Africa/Cairo'}).format(d),count:analyticsUnique(group)})}
- const max=Math.max(1,...days.map(d=>d.count));$('anTrend').innerHTML='<div class="trend-bars">'+days.map(d=>'<div class="trend-col"><strong>'+d.count+'</strong><div class="trend-track"><i style="height:'+Math.max(5,d.count/max*100)+'%"></i></div><small>'+d.label+'</small></div>').join('')+'</div>';
- function breakdown(target,entries,empty){const rows=Object.entries(entries).sort((a,b)=>b[1]-a[1]).slice(0,7),top=Math.max(1,...rows.map(x=>x[1]));$(target).innerHTML=rows.length?rows.map(([name,count])=>'<div class="source-row"><span>'+esc(name)+'</span><div><i style="width:'+Math.max(4,count/top*100)+'%"></i></div><b>'+count+'</b></div>').join(''):'<div class="empty">'+empty+'</div>'}
- const sources={};sessions.forEach(e=>{const k=e.trafficSource||'Direct / Unknown';sources[k]=(sources[k]||0)+1});breakdown('anSources',sources,'No acquisition data in this period yet.');
- const cities={};sessions.forEach(e=>{const city=[e.city,e.country].filter(Boolean).join(', ')||'Location unavailable';cities[city]=(cities[city]||0)+1});breakdown('anCities',cities,'City data will appear as new visits are recorded.');
- const pages={};pageViews.forEach(e=>{const k=e.page||'Unspecified page';pages[k]=(pages[k]||0)+1});breakdown('anPages',pages,'No page views in this period yet.');
- const deviceCounts={};devices.forEach(d=>{const k=d.deviceType||'Unknown';deviceCounts[k]=(deviceCounts[k]||0)+1});breakdown('anDevices',deviceCounts,'No device data available yet.');
- const postCounts={};postOpens.forEach(e=>{const k=e.postTitle||'Untitled post';postCounts[k]=(postCounts[k]||0)+1});const topPosts=Object.entries(postCounts).sort((a,b)=>b[1]-a[1]).slice(0,6);
- $('anPosts').innerHTML=topPosts.length?topPosts.map(([name,count],i)=>'<div class="top-row"><b>'+(i+1)+'</b><span>'+esc(name)+'</span><strong>'+count+' opens</strong></div>').join(''):'<div class="empty">Post rankings will appear as visitors open posts.</div>';
- const engagement=[['Page views',pageViews.length],['Post opens',postOpens.length],['Likes',list.filter(e=>e.eventType==='like').length],['Category views',list.filter(e=>e.eventType==='category_view').length],['Completed sessions',durations.length]];
- $('anEngagement').innerHTML=engagement.map(([name,count])=>'<div class="top-row"><span>'+name+'</span><strong>'+count.toLocaleString()+'</strong></div>').join('');
- const labels={session_start:'Session started',session_end:'Session ended',page_view:'Page viewed',post_open:'Post opened',like:'Liked a post',unlike:'Removed a like',category_view:'Category viewed'},recent=[...list].sort((a,b)=>analyticsEventTime(b)-analyticsEventTime(a)).slice(0,18);
- $('anRecent').innerHTML=recent.length?recent.map(e=>'<tr><td>'+esc(safeDate(e.createdAt))+'</td><td><strong>'+esc(labels[e.eventType]||e.eventType||'Activity')+'</strong></td><td>'+esc(e.postTitle||e.page||'—')+'</td><td>'+esc(e.trafficSource||e.referrerHost||'—')+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">No activity in this period yet.</td></tr>';
-}
 function visitorEventTime(e){const v=e?.createdAt;return typeof v==='number'?v:(v?.toMillis?.()||Number(v)||0)}
 let visitorActivityCutoff=0;
 try{visitorActivityCutoff=Number(localStorage.getItem('su-visitor-activity-cutoff')||0)||0}catch{}
@@ -512,11 +410,9 @@ function boardLabel(i){if(i===0)return 'Top Lead';if(i===1)return 'Secretary';if
 function renderBoard(){if(!board.length)board=defaults.map(x=>({...x}));$('boardEditor').innerHTML=board.map((m,i)=>`<article class="board-row"><div class="panel-head"><h3>MEMBER ${i+1} · ${esc(boardLabel(i))}</h3>${i>=9?`<button class="mini del" type="button" data-remove-board="${i}">Remove member</button>`:''}</div><div class="form-grid"><div class="field"><label>POSITION (ENGLISH)</label><input data-board="${i}" data-field="roleEn" maxlength="80" value="${esc(m.roleEn||'')}"></div><div class="field"><label>المنصب (عربي)</label><input data-board="${i}" data-field="roleAr" maxlength="80" value="${esc(m.roleAr||'')}"></div><div class="field full"><label>FULL NAME / الاسم بالكامل</label><input data-board="${i}" data-field="name" maxlength="100" value="${esc(m.name||'')}"></div><div class="field full"><label>PHOTO URL (OPTIONAL)</label><input data-board="${i}" data-field="photo" value="${esc(m.photo||'')}" placeholder="https://…"></div><div class="field"><label>DESCRIPTION (ENGLISH)</label><textarea data-board="${i}" data-field="descriptionEn" maxlength="500">${esc(m.descriptionEn||'')}</textarea></div><div class="field"><label>الوصف (عربي)</label><textarea data-board="${i}" data-field="descriptionAr" maxlength="500">${esc(m.descriptionAr||'')}</textarea></div></div></article>`).join('')}
 function collectBoardEdits(){return board.map((m,i)=>{const out={...m};document.querySelectorAll(`[data-board="${i}"]`).forEach(el=>out[el.dataset.field]=el.value.trim());return out})}
 function subscribe(){unsubs.forEach(u=>u());unsubs=[];unsubs.push(onSnapshot(doc(db,'siteContent','websiteSettings'),s=>fillWebsiteSettings(s.exists()?s.data():{}),e=>{$('websiteSettingsStatus').textContent='Could not load settings: '+e.message}));unsubs.push(onSnapshot(collection(db,'posts'),s=>{posts=s.docs.map(d=>({...d.data(),id:d.id}));renderOverview();renderPosts();$('dbStatus').textContent='Connected · Posts synced';$('connection').textContent='LIVE';},e=>{$('dbStatus').textContent='Posts unavailable: '+e.code;$('connection').textContent='ERROR'}));unsubs.push(onSnapshot(collection(db,'postLikes'),s=>{likes=s.docs.map(d=>d.data());renderOverview()}));unsubs.push(onSnapshot(collection(db,'postViews'),s=>{views=s.docs.map(d=>d.data());renderOverview()}));unsubs.push(onSnapshot(collection(db,'sitePresence'),s=>{presence=s.docs.map(d=>d.data());renderOverview()},e=>{$('activeNowCount').textContent='—';$('activeNowNote').textContent='Presence tracking not configured';}));unsubs.push(onSnapshot(collection(db,'visitorDevices'),s=>{devices=s.docs.map(d=>({...d.data(),id:d.id}));renderDevices();renderVisitorActivity();renderOverview()},e=>{console.error('Visitor devices listener failed:',e);$('deviceRows').innerHTML='<tr><td colspan="6" class="empty">Device data unavailable: '+esc(e.code||e.message||'unknown')+'. Check Firestore rules.</td></tr>'; $('todayVisitorsNote').textContent='Device lookup failed: '+(e.code||'unknown')+' · Visitors Today uses session records.';}));unsubs.push(onSnapshot(collection(db,'visitorEvents'),s=>{events=s.docs.map(d=>({...d.data(),_docId:d.id}));renderVisitorActivity();renderOverview();$('visitorConnectionStatus').textContent='LIVE · '+events.length.toLocaleString()+' events synced';},e=>{console.error('Visitor activity listener failed:',e);$('visitorConnectionStatus').textContent='FIREBASE ERROR · '+(e.code||e.message||'unknown');$('visitorSummary').innerHTML='<span style="background:#fdecec;color:#a33">Firebase error: '+esc(e.code||e.message||'unknown')+'</span>';$('visitorList').innerHTML='<div class="empty">Could not read visitorEvents. The owner account needs Firestore read permission. Exact error: '+esc(e.code||e.message||'unknown')+'. The public site may still be recording events.</div>';}));if(presenceTimer)clearInterval(presenceTimer);presenceTimer=setInterval(renderOverview,15000);unsubs.push(onSnapshot(doc(db,'siteContent','executiveBoard'),s=>{const data=s.exists()?s.data():{};board=Array.isArray(data.members)?data.members.map(x=>({...x})):defaults.map(x=>({...x}));renderBoard();renderOverview()}));unsubs.push(onSnapshot(doc(db,'adminAudit','recent'),s=>{adminAuditItems=s.exists()&&Array.isArray(s.data().entries)?s.data().entries:[];renderAdminAudit()},e=>{$('adminAuditList').innerHTML='<div class="empty">Admin activity is locked until admin-only Firestore rules are added for adminAudit.</div>';adminAuditItems=[];renderSecurityMonitor()}));unsubs.push(onSnapshot(query(collection(db,'adminLoginAttempts'),orderBy('createdAt','desc'),limit(100)),s=>{loginAttemptItems=s.docs.map(d=>({...d.data(),id:d.id}));renderLoginAttempts()},e=>{$('loginAttemptList').innerHTML='<div class="empty">Could not load server login attempts. Check the adminLoginAttempts read rule.</div>';console.error('Login attempts listener failed:',e)}));unsubs.push(onSnapshot(doc(db,'adminSecurity','control'),s=>{const next=Number(s.exists()?s.data().sessionVersion:0);if(sessionControlReady&&sessionVersion!==null&&next!==sessionVersion){$('sessionStatus').textContent='This dashboard session was ended by the owner.';signOut(auth).catch(()=>{});return}sessionVersion=next;sessionControlReady=true;$('sessionStatus').textContent='Session control is active for open dashboard sessions.';renderSecurityMonitor()},e=>{$('sessionStatus').textContent='Session control is waiting for admin-only Firestore rules on adminSecurity.'}));}
-onAuthStateChanged(auth,user=>{if(user&&user.email===OWNER_EMAIL){sessionControlReady=false;sessionVersion=null;$('securityEmail').textContent=user.email||'Owner account';$('securityStatus').textContent='Authenticated · owner access';document.body.classList.remove('auth-locked');$('loginView').hidden=true;$('appView').hidden=false;$('authStatus').textContent='Signed in as owner';(async()=>{await writeAdminAudit('login_success')})();renderLoginAttempts();renderSecurityMonitor();renderOwnProfile();subscribe()}else{document.body.classList.add('auth-locked');unsubs.forEach(u=>u());unsubs=[];if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;$('appView').hidden=true;$('loginView').hidden=false;if(user)signOut(auth).catch(()=>{})}});
+onAuthStateChanged(auth,user=>{if(user&&user.email===OWNER_EMAIL){sessionControlReady=false;sessionVersion=null;$('securityEmail').textContent=user.email||'Owner account';$('securityStatus').textContent='Authenticated · owner access';document.body.classList.remove('auth-locked');$('loginView').hidden=true;$('appView').hidden=false;$('authStatus').textContent='Signed in as owner';(async()=>{await writeAdminAudit('login_success')})();renderLoginAttempts();renderSecurityMonitor();renderOwnProfile();subscribe()}else{document.body.classList.add('auth-locked');unsubs.forEach(u=>u());unsubs=[];if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;$('appView').hidden=true;$('loginView').hidden=false;if(user&&!user.isAnonymous){reportFailedAdminLogin({email:user.email||'',errorCode:'auth/unauthorized-account'}).catch(reportError=>console.warn('Unauthorized sign-in report was not accepted:',reportError));}if(user)signOut(auth).catch(()=>{})}});
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';const email=$('email').value.trim();try{await signInWithEmailAndPassword(auth,email,$('password').value)}catch(err){reportFailedAdminLogin({email,errorCode:err.code||'auth/unknown'}).catch(reportError=>console.warn('Failed-login report was not accepted:',reportError));$('loginError').textContent='Sign-in failed. Check your email and password.'}});$('logout').addEventListener('click',async e=>{e.preventDefault();const btn=$('logout');btn.disabled=true;btn.textContent='Signing out…';try{await writeAdminAudit('logout');await signOut(auth);document.body.classList.add('auth-locked');unsubs.forEach(u=>u());unsubs=[];if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;$('appView').hidden=true;$('loginView').hidden=false;$('loginForm').reset();$('loginError').textContent='You have been signed out.';}catch(err){toast('Sign out failed: '+(err.code||err.message));}finally{btn.disabled=false;btn.textContent='⇥ Sign out';}});$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');document.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>showSection(b.dataset.section));document.querySelectorAll('[data-market-range]').forEach(b=>b.addEventListener('click',()=>{marketRange=b.dataset.marketRange;marketCustomDate='';$('marketDate').value='';renderMarketLineChart()}));$('marketDate').addEventListener('change',e=>{marketCustomDate=e.target.value||'';renderMarketLineChart()});document.querySelectorAll('[data-analytics-range]').forEach(b=>b.addEventListener('click',()=>{analyticsRange=b.dataset.analyticsRange;document.querySelectorAll('[data-analytics-range]').forEach(x=>x.classList.toggle('active',x===b));renderAnalytics()}));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showSection(b.dataset.go);if(b.dataset.new==='1')openPostForm()});renderLoginQueue();$('today').textContent=new Intl.DateTimeFormat('en',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
-function applyDashboardTheme(theme){const chosen=theme==='black'?'black':'navy';document.body.dataset.theme=chosen;document.querySelectorAll('[data-theme-choice]').forEach(btn=>{const active=btn.dataset.themeChoice===chosen;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});try{localStorage.setItem('su-admin-theme',chosen)}catch{}}
-try{applyDashboardTheme(localStorage.getItem('su-admin-theme')||'navy')}catch{applyDashboardTheme('navy')}
-document.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.addEventListener('click',()=>applyDashboardTheme(btn.dataset.themeChoice)));$('postStatusSelect').onchange=()=>$('scheduleField').hidden=$('postStatusSelect').value!=='scheduled';$('newPost').onclick=()=>openPostForm();$('cancelPost').onclick=()=>{$('postFormPanel').hidden=true;resetPost()};$('clearPost').onclick=resetPost;$('postSearch').oninput=renderPosts;$('refresh').onclick=()=>{renderOverview();renderPosts();toast('Dashboard refreshed')};$('refreshDevices').onclick=renderDevices;
+// Dashboard theme is initialized independently of Firebase above this module.$('postStatusSelect').onchange=()=>$('scheduleField').hidden=$('postStatusSelect').value!=='scheduled';$('newPost').onclick=()=>openPostForm();$('cancelPost').onclick=()=>{$('postFormPanel').hidden=true;resetPost()};$('clearPost').onclick=resetPost;$('postSearch').oninput=renderPosts;$('refresh').onclick=()=>{renderOverview();renderPosts();toast('Dashboard refreshed')};$('refreshDevices').onclick=renderDevices;
 $('startFreshVisitor').onclick=()=>{visitorActivityCutoff=Date.now();try{localStorage.setItem('su-visitor-activity-cutoff',String(visitorActivityCutoff))}catch{}renderVisitorActivity();toast('Fresh activity view started · older events remain in Firebase');};
 
 $('postForm').onsubmit=async e=>{e.preventDefault();const btn=$('savePost');btn.disabled=true;try{const old=posts.find(p=>p.id===editingId);const id=editingId||'p'+Date.now();const imageUrl=$('postImage').value.trim();const status=$('postStatusSelect').value;const publishAt=status==='scheduled'?new Date($('publishAt').value).getTime():null;if(status==='scheduled'&&(!publishAt||publishAt<=Date.now()))throw new Error('Choose a future publishing date and time.');const post={title:$('postTitle').value.trim(),category:$('postCategory').value,description:$('postDescription').value.trim(),date:$('postDate').value,tag:$('postTag').value.trim(),pinned:$('postPinned').checked,status,publishAt,video:old?.video||'',videos:old?.videos||[],image:imageUrl||old?.image||'',images:imageUrl?[imageUrl]:(old?.images||[]),likes:old?.likes||0,created:old?.created||Date.now()};await setDoc(doc(db,'posts',id),post);toast(editingId?'Post updated':'Post published');$('postFormPanel').hidden=true;resetPost()}catch(err){$('postStatus').textContent='Could not save: '+err.message;toast('Save failed — check Firestore permissions')}finally{btn.disabled=false}};
