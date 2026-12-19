@@ -1484,7 +1484,7 @@ function setupGeoConsent() {
     localStorage.setItem('su-geo-consent','yes'); panel.hidden = true;
     if (auth.currentUser && auth.currentUser.isAnonymous) {
       getApproximateVisitorLocation().then(loc => {
-        if (loc) recordVisitorEvent('location_updated', { page:visitorPageName(), ...loc });
+        if (loc) recordVisitorEvent('page_view', { page:visitorPageName(), ...loc });
       });
     }
   });
