@@ -154,12 +154,7 @@ main.in{flex:1}
   .mobile-board-card.is-right{z-index:2;opacity:.62;transform:translateX(83%) translateZ(-55px) rotateY(-28deg) scale(.78);filter:blur(.2px)}
   .mobile-board-card.is-hidden{opacity:0;transform:translateX(0) scale(.55);pointer-events:none}
   .mobile-board-card .member-avatar{width:82px;height:82px}
-  .mobile-board-card h3{font-size:18px}
-  .mobile-board-card{border:1px solid var(--gold);border-top:1px solid var(--gold);box-shadow:0 14px 32px #07142635,0 0 18px #c8a65d18}
-  .mobile-board-card .member-avatar{border:2px solid var(--gold)}
-  .mobile-board-card.is-center{border-color:var(--gold)}
-
-  .mobile-board-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
+  .mobile-board-card h3{font-size:18px}.mobile-board-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
   .mobile-board-controls button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--head);font-size:20px;cursor:pointer}
   .mobile-board-count{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted);min-width:56px;text-align:center}
 }
@@ -289,27 +284,12 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
   .in{padding:0 18px}.top{padding:36px 22px 60px;width:calc(100% - 24px);margin-top:16px}.stats{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}.card{flex-direction:column}.card-media{width:100%;height:190px}.values{grid-template-columns:1fr}.honour{padding:22px}.view-body{padding:18px 20px}.view-thumbs,.photo-nav{padding:10px 20px 0}.search-input,.sort-select{max-width:none;width:100%}.toolbar-right{width:100%}
 }
 
-/* Final mobile board card frame override: neutralize the base member-card top strip */
-@media(max-width:600px){
-  .mobile-board-card.member-card{
-    border:1px solid var(--gold)!important;
-    border-top:1px solid var(--gold)!important;
-    border-bottom:1px solid var(--gold)!important;
-  }
-}
-
-/* Mobile board: remove doubled gold strokes and the decorative stage rings */
+/* Mobile board: keep member cards on the shared site-wide card design */
 @media(max-width:600px){
   .mobile-board-stage:before,
   .mobile-board-stage:after{
     display:none!important;
     content:none!important;
-  }
-  .mobile-board-card.member-card{
-    border:1px solid var(--gold)!important;
-    border-top:1px solid var(--gold)!important;
-    border-bottom:1px solid var(--gold)!important;
-    box-shadow:0 14px 32px #07142635!important;
   }
 }
 </style>
