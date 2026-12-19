@@ -141,6 +141,24 @@ main.in{flex:1}
 
 /* Executive Board Section */
 .board-grid{display:grid;gap:16px}.board-grid.top-leader-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 24px}.board-grid.leadership-row{grid-template-columns:minmax(220px,310px);justify-content:center;max-width:340px;margin:0 auto 24px}.board-grid.rapporteurs-row{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.board-grid.rapporteurs-row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.board-grid.top-leader-row{grid-template-columns:1fr;max-width:360px;margin:0 auto 18px}.board-grid.leadership-row{grid-template-columns:1fr;max-width:360px}.board-grid.rapporteurs-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mobile-board-carousel{display:none}
+@media(max-width:600px){
+  #boardTopGrid,#boardLeadershipGrid,#boardRapporteursGrid{display:none!important}
+  .mobile-board-carousel{display:block;position:relative;overflow:hidden;padding:18px 0 14px;perspective:900px;touch-action:pan-y}
+  .mobile-board-stage{position:relative;height:310px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+  .mobile-board-stage:before{content:"";position:absolute;width:78%;height:48px;bottom:14px;left:11%;border:2px solid #c8a65d99;border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 18px #c8a65d30,inset 0 0 18px #c8a65d20;z-index:-1}
+  .mobile-board-stage:after{content:"";position:absolute;width:58%;height:18px;bottom:17px;left:21%;border-radius:50%;background:radial-gradient(ellipse,#c8a65d35,transparent 70%);filter:blur(5px);z-index:-1}
+  .mobile-board-card{position:absolute;width:min(66%,260px);min-height:258px;display:flex;flex-direction:column;justify-content:center;transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .55s ease,filter .55s ease;will-change:transform,opacity;backface-visibility:hidden}
+  .mobile-board-card.is-center{z-index:3;opacity:1;transform:translateX(0) translateZ(65px) scale(1);filter:none}
+  .mobile-board-card.is-left{z-index:2;opacity:.38;transform:translateX(-83%) translateZ(-90px) rotateY(28deg) scale(.78);filter:blur(.5px)}
+  .mobile-board-card.is-right{z-index:2;opacity:.62;transform:translateX(83%) translateZ(-55px) rotateY(-28deg) scale(.78);filter:blur(.2px)}
+  .mobile-board-card.is-hidden{opacity:0;transform:translateX(0) scale(.55);pointer-events:none}
+  .mobile-board-card .member-avatar{width:82px;height:82px}
+  .mobile-board-card h3{font-size:18px}
+  .mobile-board-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
+  .mobile-board-controls button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--head);font-size:20px;cursor:pointer}
+  .mobile-board-count{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted);min-width:56px;text-align:center}
+}
 .member-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px 18px;text-align:center;box-shadow:0 8px 20px #0e1c330d;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .member-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 28px #0e1c331a}
 .member-avatar{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,#14294a,#213f69);border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:800 26px/1 Fraunces,Georgia,serif;overflow:hidden}
@@ -362,6 +380,14 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
   <div class="board-grid top-leader-row" id="boardTopGrid"></div>
   <div class="board-grid leadership-row" id="boardLeadershipGrid"></div>
   <div class="board-grid rapporteurs-row" id="boardRapporteursGrid"></div>
+  <div class="mobile-board-carousel" id="mobileBoardCarousel" aria-label="Executive Board members">
+    <div class="mobile-board-stage" id="mobileBoardStage" aria-live="polite"></div>
+    <div class="mobile-board-controls">
+      <button type="button" id="mobileBoardPrev" aria-label="Previous member">‹</button>
+      <span class="mobile-board-count" id="mobileBoardCount">01 / 09</span>
+      <button type="button" id="mobileBoardNext" aria-label="Next member">›</button>
+    </div>
+  </div>
 </section>
 
 <section id="honour">
@@ -1006,21 +1032,22 @@ function card(x, isSpotlight = false) {
 
 const empty = t => `<div class="panel empty">${loadText || t}</div>`;
 
+let mobileBoardIndex = 0;
 function renderBoard() {
   const topGrid = $('boardTopGrid');
   const leadershipGrid = $('boardLeadershipGrid');
   const rapporteursGrid = $('boardRapporteursGrid');
   if (!topGrid || !leadershipGrid || !rapporteursGrid) return;
-  const renderMember = (m, i) => {
+  const renderMember = (m, i, extraClass = '') => {
     const role = currentLang === 'ar' ? (m.roleAr || m.roleEn) : (m.roleEn || m.roleAr);
     const description = currentLang === 'ar' ? (m.descriptionAr || m.descriptionEn) : (m.descriptionEn || m.descriptionAr);
     const name = m.name || (currentLang === 'ar' ? 'يُضاف الاسم قريبًا' : 'Name to be announced');
-    const hasPhoto = /^data:image\//.test(m.photo || '');
-    const initials = esc((name.trim().split(/\s+/).slice(0,2).map(w => w[0]).join('') || String(i+1)).toUpperCase());
+    const hasPhoto = /^data:image\\//.test(m.photo || '');
+    const initials = esc((name.trim().split(/\\s+/).slice(0,2).map(w => w[0]).join('') || String(i+1)).toUpperCase());
     const avatarContent = hasPhoto
       ? `<img src="${esc(m.photo)}" alt="${esc(name)}">`
       : initials;
-    return `<article class="member-card">
+    return `<article class="member-card ${extraClass}">
       <div class="member-avatar">${avatarContent}</div>
       <span class="member-role">${esc(role)}</span>
       <h3>${esc(name)}</h3>
@@ -1030,8 +1057,44 @@ function renderBoard() {
   topGrid.innerHTML = renderMember(boardMembers[0], 0) + renderMember(boardMembers[1], 1) + renderMember(boardMembers[8], 8);
   leadershipGrid.innerHTML = renderMember(boardMembers[2], 2);
   rapporteursGrid.innerHTML = boardMembers.slice(3, 8).map((m, i) => renderMember(m, i + 3)).join('');
+  renderMobileBoardCarousel(renderMember);
 }
 
+function renderMobileBoardCarousel(renderMember) {
+  const stage = $('mobileBoardStage');
+  if (!stage || !boardMembers.length) return;
+  mobileBoardIndex = ((mobileBoardIndex % boardMembers.length) + boardMembers.length) % boardMembers.length;
+  const total = boardMembers.length;
+  const prev = (mobileBoardIndex - 1 + total) % total;
+  const next = (mobileBoardIndex + 1) % total;
+  stage.innerHTML =
+    renderMember(boardMembers[prev], prev, 'mobile-board-card is-left') +
+    renderMember(boardMembers[mobileBoardIndex], mobileBoardIndex, 'mobile-board-card is-center') +
+    renderMember(boardMembers[next], next, 'mobile-board-card is-right');
+  const count = $('mobileBoardCount');
+  if (count) count.textContent = String(mobileBoardIndex + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+}
+
+function moveMobileBoard(step) {
+  if (!boardMembers.length) return;
+  mobileBoardIndex = (mobileBoardIndex + step + boardMembers.length) % boardMembers.length;
+  renderBoard();
+}
+
+$('mobileBoardPrev')?.addEventListener('click', () => moveMobileBoard(-1));
+$('mobileBoardNext')?.addEventListener('click', () => moveMobileBoard(1));
+(() => {
+  const stage = $('mobileBoardStage');
+  if (!stage) return;
+  let startX = 0, startY = 0;
+  stage.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY;
+  }, {passive:true});
+  stage.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - startX, dy = t.clientY - startY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) moveMobileBoard(dx < 0 ? 1 : -1);
+  }, {passive:true});
+})();
 function getBoardMemberLabel(i) {
   if (i === 0) return 'Top Lead (Above Secretary & Assistant)';
   if (i === 1) return 'Secretary';
