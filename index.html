@@ -545,6 +545,45 @@ dialog#viewModal{max-width:720px;max-height:88vh;overflow-y:auto;padding:0;overs
   </div>
 </dialog>
 
+<script>
+/* Independent theme controller: remains available even if Firebase fails to load. */
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById('themeSwitch');
+  const label = document.getElementById('themeLabel');
+  if (!button || button.dataset.themeBound === 'true') return;
+  button.dataset.themeBound = 'true';
+
+  const isDark = () => {
+    const saved = root.dataset.theme;
+    return saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  };
+
+  const sync = () => {
+    const dark = isDark();
+    button.setAttribute('aria-checked', String(dark));
+    button.setAttribute('aria-label', root.lang === 'ar' ? 'تبديل المظهر' : 'Toggle dark mode');
+    if (label) label.textContent = root.lang === 'ar' ? (dark ? 'داكن' : 'فاتح') : (dark ? 'Dark' : 'Light');
+  };
+
+  button.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('su-theme', next); } catch (error) {
+      console.warn('Theme preference could not be saved:', error);
+    }
+    sync();
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (!root.dataset.theme) sync();
+  });
+
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  sync();
+})();
+</script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {
@@ -697,14 +736,7 @@ function syncThemeSwitch() {
   $('themeLabel').textContent = dark ? t.themeDark : t.themeLight;
 }
 
-$('themeSwitch').onclick = () => {
-  const nextDark = !isDarkActive();
-  const next = nextDark ? 'dark' : 'light';
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem('su-theme', next);
-  syncThemeSwitch();
-};
-
+// Theme rendering is handled by the standalone controller above the Firebase module.
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if (!document.documentElement.dataset.theme) syncThemeSwitch();
 });
