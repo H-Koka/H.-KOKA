@@ -1409,11 +1409,39 @@ function recordVisitorEvent(eventType, extra = {}) {
     visitorSessionId = sessionStorage.getItem('su-visitor-session-id');
     if (!visitorSessionId) { visitorSessionId = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)); sessionStorage.setItem('su-visitor-session-id', visitorSessionId); }
   }
-  const createdAt = Date.now();
-  const data = { userId:user.uid, sessionId:visitorSessionId, eventType:eventType, createdAt:createdAt };
-  ['page','postId','postTitle','category','durationMs','trafficSource','referrerHost','landingUrl'].forEach(k => { if (extra[k] !== undefined && extra[k] !== null && extra[k] !== '') data[k] = extra[k]; });
-  const eventId = user.uid + '__' + createdAt + '_' + Math.random().toString(36).slice(2,8);
-  return setDoc(doc(db, 'visitorEvents', eventId), data).catch(err => console.warn('Visitor event could not be saved:', err));
+  return getVisitorLocation().then(locationInfo => {
+    const createdAt = Date.now();
+    const data = { userId:user.uid, sessionId:visitorSessionId, eventType:eventType, createdAt:createdAt, ...locationInfo };
+    ['page','postId','postTitle','category','durationMs','trafficSource','referrerHost','landingUrl'].forEach(k => { if (extra[k] !== undefined && extra[k] !== null && extra[k] !== '') data[k] = extra[k]; });
+    const eventId = user.uid + '__' + createdAt + '_' + Math.random().toString(36).slice(2,8);
+    return setDoc(doc(db, 'visitorEvents', eventId), data);
+  }).catch(err => console.warn('Visitor event could not be saved:', err));
+}
+let visitorLocationPromise = null;
+function getVisitorLocation() {
+  if (!visitorLocationPromise) visitorLocationPromise = (async () => {
+    const cacheKey = 'su-visitor-coarse-location';
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) return JSON.parse(cached);
+    } catch (_) {}
+    try {
+      const response = await fetch('https://ipwho.is/?fields=success,city,region,country,country_code', { cache:'no-store' });
+      if (!response.ok) throw new Error('Location lookup unavailable');
+      const result = await response.json();
+      if (!result.success) throw new Error('Location lookup unsuccessful');
+      const info = {
+        city: String(result.city || '').slice(0,80),
+        region: String(result.region || '').slice(0,80),
+        country: String(result.country || '').slice(0,80),
+        countryCode: String(result.country_code || '').slice(0,8)
+      };
+      try { sessionStorage.setItem(cacheKey, JSON.stringify(info)); } catch (_) {}
+      return info;
+    } catch (_) { return {}; }
+  })();
+  return visitorLocationPromise;
+}
 }
 function getVisitorTrafficSource() {
   const rawReferrer = document.referrer || '';
@@ -1475,11 +1503,12 @@ async function updateVisitorPresence(user) {
   if (!user || user.isAnonymous !== true) return;
   const now = Date.now();
   const info = getVisitorDeviceInfo();
+  const locationInfo = await getVisitorLocation();
   const deviceRef = doc(db, 'visitorDevices', user.uid);
   const presenceRef = doc(db, 'sitePresence', user.uid);
   const sessionKey = `su-visitor-session-${user.uid}`;
   const newSession = !sessionStorage.getItem(sessionKey);
-  const deviceData = { ...info, lastSeen: now, updatedAt: now };
+  const deviceData = { ...info, ...locationInfo, lastSeen: now, updatedAt: now };
   if (newSession) {
     deviceData.visits = increment(1);
     sessionStorage.setItem(sessionKey, '1');
