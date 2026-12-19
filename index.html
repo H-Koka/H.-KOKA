@@ -149,7 +149,8 @@ main.in{flex:1}
   .mobile-board-stage:before{content:"";position:absolute;width:78%;height:48px;bottom:14px;left:11%;border:2px solid #c8a65d99;border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 18px #c8a65d30,inset 0 0 18px #c8a65d20;z-index:-1}
   .mobile-board-stage:after{content:"";position:absolute;width:58%;height:18px;bottom:17px;left:21%;border-radius:50%;background:radial-gradient(ellipse,#c8a65d35,transparent 70%);filter:blur(5px);z-index:-1}
   .mobile-board-card{position:absolute;width:min(66%,260px);min-height:258px;display:flex;flex-direction:column;justify-content:center;transition:transform .55s cubic-bezier(.2,.75,.25,1);will-change:transform;backface-visibility:hidden;opacity:1;filter:none}
-  .mobile-board-card.is-center{z-index:3;opacity:1;transform:translateX(0) translateZ(65px) scale(1);filter:none}
+  .mobile-board-card.is-center{z-index:3;opacity:1;transform:translateX(0) translateZ(0) scale(1);filter:none;animation:mobileBoardSingleEnter .55s cubic-bezier(.2,.75,.25,1) both}
+  @keyframes mobileBoardSingleEnter{from{transform:translateY(12px) scale(.97)}to{transform:translateY(0) scale(1)}}
   .mobile-board-card.is-left{z-index:2;opacity:1;transform:translateX(-83%) translateZ(-90px) rotateY(28deg) scale(.78);filter:none}
   .mobile-board-card.is-right{z-index:2;opacity:1;transform:translateX(83%) translateZ(-55px) rotateY(-28deg) scale(.78);filter:none}
   .mobile-board-card.is-hidden{opacity:1;transform:translateX(0) scale(.55);pointer-events:none}
@@ -1073,12 +1074,11 @@ function renderMobileBoardCarousel(renderMember) {
   if (!stage || !boardMembers.length) return;
   mobileBoardIndex = ((mobileBoardIndex % boardMembers.length) + boardMembers.length) % boardMembers.length;
   const total = boardMembers.length;
-  const prev = (mobileBoardIndex - 1 + total) % total;
-  const next = (mobileBoardIndex + 1) % total;
-  stage.innerHTML =
-    renderMember(boardMembers[prev], prev, 'mobile-board-card is-left') +
-    renderMember(boardMembers[mobileBoardIndex], mobileBoardIndex, 'mobile-board-card is-center') +
-    renderMember(boardMembers[next], next, 'mobile-board-card is-right');
+  stage.innerHTML = renderMember(
+    boardMembers[mobileBoardIndex],
+    mobileBoardIndex,
+    'mobile-board-card is-center'
+  );
   const count = $('mobileBoardCount');
   if (count) count.textContent = String(mobileBoardIndex + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
 }
