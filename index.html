@@ -148,11 +148,11 @@ main.in{flex:1}
   .mobile-board-stage{position:relative;height:310px;display:flex;align-items:center;justify-content:center;isolation:isolate}
   .mobile-board-stage:before{content:"";position:absolute;width:78%;height:48px;bottom:14px;left:11%;border:2px solid #c8a65d99;border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 18px #c8a65d30,inset 0 0 18px #c8a65d20;z-index:-1}
   .mobile-board-stage:after{content:"";position:absolute;width:58%;height:18px;bottom:17px;left:21%;border-radius:50%;background:radial-gradient(ellipse,#c8a65d35,transparent 70%);filter:blur(5px);z-index:-1}
-  .mobile-board-card{position:absolute;width:min(66%,260px);min-height:258px;display:flex;flex-direction:column;justify-content:center;transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .55s ease,filter .55s ease;will-change:transform,opacity;backface-visibility:hidden}
+  .mobile-board-card{position:absolute;width:min(66%,260px);min-height:258px;display:flex;flex-direction:column;justify-content:center;transition:transform .55s cubic-bezier(.2,.75,.25,1);will-change:transform;backface-visibility:hidden;opacity:1;filter:none}
   .mobile-board-card.is-center{z-index:3;opacity:1;transform:translateX(0) translateZ(65px) scale(1);filter:none}
-  .mobile-board-card.is-left{z-index:2;opacity:.38;transform:translateX(-83%) translateZ(-90px) rotateY(28deg) scale(.78);filter:blur(.5px)}
-  .mobile-board-card.is-right{z-index:2;opacity:.62;transform:translateX(83%) translateZ(-55px) rotateY(-28deg) scale(.78);filter:blur(.2px)}
-  .mobile-board-card.is-hidden{opacity:0;transform:translateX(0) scale(.55);pointer-events:none}
+  .mobile-board-card.is-left{z-index:2;opacity:1;transform:translateX(-83%) translateZ(-90px) rotateY(28deg) scale(.78);filter:none}
+  .mobile-board-card.is-right{z-index:2;opacity:1;transform:translateX(83%) translateZ(-55px) rotateY(-28deg) scale(.78);filter:none}
+  .mobile-board-card.is-hidden{opacity:1;transform:translateX(0) scale(.55);pointer-events:none}
   .mobile-board-card .member-avatar{width:82px;height:82px}
   .mobile-board-card h3{font-size:18px}.mobile-board-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
   .mobile-board-controls button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--head);font-size:20px;cursor:pointer}
