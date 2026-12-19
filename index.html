@@ -1490,15 +1490,18 @@ function setupVisitorLocationNotice() {
   const choice = localStorage.getItem('su-location-choice');
   const notice = $('visitorLocationNotice');
   if (!choice) notice.hidden = false;
-  $('allowVisitorLocation').addEventListener('click', () => {
-    localStorage.setItem('su-location-choice', 'allow');
-    notice.hidden = true;
-    requestApproximateVisitorCity(auth.currentUser);
-  });
-  $('skipVisitorLocation').addEventListener('click', () => {
-    localStorage.setItem('su-location-choice', 'decline');
-    notice.hidden = true;
-  });
+  if (notice.dataset.bound !== '1') {
+    notice.dataset.bound = '1';
+    $('allowVisitorLocation').addEventListener('click', () => {
+      localStorage.setItem('su-location-choice', 'allow');
+      notice.hidden = true;
+      requestApproximateVisitorCity(auth.currentUser);
+    });
+    $('skipVisitorLocation').addEventListener('click', () => {
+      localStorage.setItem('su-location-choice', 'decline');
+      notice.hidden = true;
+    });
+  }
   if (choice === 'allow' && auth.currentUser?.isAnonymous) requestApproximateVisitorCity(auth.currentUser);
 }
 
