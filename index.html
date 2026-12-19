@@ -1036,7 +1036,7 @@ function card(x, isSpotlight = false) {
 
 const empty = t => `<div class="panel empty">${loadText || t}</div>`;
 
-let mobileBoardIndex = 0;
+let mobileBoardIndex = 8;
 function renderBoard() {
   const topGrid = $('boardTopGrid');
   const leadershipGrid = $('boardLeadershipGrid');
@@ -1085,7 +1085,7 @@ function startMobileBoardAuto() {
   if (window.matchMedia('(max-width: 600px)').matches) {
     mobileBoardAutoTimer = setInterval(() => {
       if (!document.hidden) moveMobileBoard(1);
-    }, 3800);
+    }, 2000);
   }
 }
 function stopMobileBoardAuto() {
