@@ -1749,7 +1749,7 @@ onAuthStateChanged(auth, user => {
 
 onSnapshot(collection(db, 'posts'), snapshot => {
   const newItems = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
-  items = newItems;
+  items = newItems.filter(post => (post.status || 'published') !== 'draft' && (!post.publishAt || Number(post.publishAt) <= Date.now()));
   loadText = '';
   render();
   if (modalPostId && !isPreviewMode) updateLikeButtonsUI(modalPostId);
