@@ -108,48 +108,23 @@ body[data-theme="black"] .pie-panel,body[data-theme="black"] .comparison-panel{b
 @media(max-width:700px){.market-range-row{gap:6px}.market-ranges{gap:1px}.market-ranges button{padding:8px 9px;font-size:11px}.market-line-wrap{height:175px}.market-calendar{width:42px;height:39px;flex-shrink:0}}
 
 
-/* Premium dark visitor map */
-.visitor-map-panel{margin:18px 0;overflow:hidden;background:radial-gradient(ellipse at 82% 8%,#c8a65d12,transparent 34%),linear-gradient(135deg,#090f1b,#101a2a 65%,#0b1422)!important;border:1px solid #c8a65d45!important;color:#f5f7fb!important;padding:22px}
-.visitor-map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.visitor-map-head h2{color:#fff;font:800 22px Fraunces,serif;margin:4px 0}
-.visitor-map-head .sub{color:#aebbd0}
-.map-live{display:inline-flex;align-items:center;gap:8px;color:#e7ca83;border:1px solid #c8a65d55;background:#c8a65d0d;border-radius:30px;padding:8px 12px;font-size:9px;font-weight:800;letter-spacing:.12em}
-.map-live i{width:7px;height:7px;border-radius:50%;background:#43d58d;box-shadow:0 0 0 4px #43d58d20}
-.visitor-map-kpis{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.visitor-map-kpis span{background:#ffffff0a;color:#e8d7ad;border:1px solid #ffffff16;border-radius:20px;padding:7px 11px;font-size:10px;font-weight:800}
-.visitor-map-layout{display:grid;grid-template-columns:minmax(205px,.34fr) minmax(0,1fr);gap:14px;align-items:stretch}
-.visitor-map-ranking{border:1px solid #ffffff1c;border-radius:13px;background:#080e19b8;padding:15px;min-width:0}
-.visitor-ranking-title{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #ffffff18}
-.visitor-ranking-title>span{font-size:23px;color:#d9b96e}
-.visitor-ranking-title strong{display:block;color:#fff;font:700 16px Fraunces}
-.visitor-ranking-title small{display:block;color:#9eacc0;font-size:9px;margin-top:2px}
-#visitorMap{display:block;width:100%;height:430px;border:1px solid #c8a65d30;border-radius:12px;overflow:hidden;background:#080e19}
-.visitor-map-stage{position:relative;min-width:0;border-radius:13px;overflow:hidden;background:#080e19}
-.visitor-map-svg{display:block;width:100%;height:100%;min-height:330px}
-.visitor-map-svg .map-land{fill:#111e30;stroke:#b08d4b;stroke-opacity:.38;stroke-width:2}
-.visitor-map-svg .map-road{fill:none;stroke:#40516a;stroke-width:2;stroke-opacity:.55}
-.visitor-map-svg .map-road.major{stroke:#c8a65d;stroke-width:3;stroke-opacity:.55}
-.visitor-map-svg .map-nile{fill:none;stroke:#4b91a0;stroke-width:18;stroke-linecap:round;stroke-opacity:.62}
-.visitor-map-svg .map-nile-edge{fill:none;stroke:#9bd0d0;stroke-width:2;stroke-opacity:.4}
-.visitor-map-svg .map-label{fill:#8fa1b9;font:700 12px Manrope,Arial,sans-serif;letter-spacing:2px}
-.visitor-map-svg .map-label.major{fill:#e6d2a2;font-size:14px}
-.visitor-map-svg .map-pin-halo{fill:#d9b96e;opacity:.18}
-.visitor-map-svg .map-pin{fill:#e7c879;stroke:#fff1c6;stroke-width:2}
-.visitor-map-svg .map-pin-text{fill:#fff;font:800 11px Manrope,Arial,sans-serif;paint-order:stroke;stroke:#080e19;stroke-width:4px;stroke-linejoin:round}
-.visitor-map-svg .map-empty{fill:#9eacc0;font:700 13px Manrope,Arial,sans-serif}
-.map-region-label{position:absolute;z-index:400;top:12px;left:14px;color:#e7ca83;background:#090f1dcc;border:1px solid #c8a65d40;border-radius:20px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.13em;pointer-events:none}
-.map-region-label span{color:#43d58d;padding:0 3px}
-.map-caption{position:absolute;z-index:400;bottom:10px;left:12px;color:#c6d0df;background:#090f1dcc;border:1px solid #ffffff20;border-radius:20px;padding:6px 9px;font-size:9px;pointer-events:none}
-.visitor-map-locations{display:grid;gap:7px;margin-top:12px}
-.visitor-map-location{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:8px;padding:9px 8px;border:1px solid #ffffff13;border-radius:9px;background:#ffffff08;color:#fff;font-size:11px}
-.visitor-map-location .rank{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f0d38a,#a77b2c);color:#111827;font-size:10px;font-weight:900}
-.visitor-map-location strong{display:block;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
-.visitor-map-location small{display:block;color:#9eacc0;font-size:9px;margin-top:3px}
-.visitor-map-location b{display:block;color:#e7ca83;font-size:10px;margin-top:3px}
-.visitor-map-location .location-empty{grid-column:1/-1;color:#9eacc0;text-align:center;padding:12px 3px;font-size:10px}
+
+/* Minimal spherical global visitor globe */
+.visitor-map-panel{margin:18px 0;overflow:hidden;background:radial-gradient(ellipse at 70% 5%,#c8a65d12,transparent 38%),linear-gradient(135deg,#070a10,#0c1420 65%,#080d16)!important;border:1px solid #c8a65d45!important;color:#f5f7fb!important;padding:22px}
+.visitor-map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.visitor-map-head h2{color:#fff;font:800 22px Fraunces,serif;margin:4px 0}.visitor-map-head .sub{color:#aebbd0}
+.map-live{display:inline-flex;align-items:center;gap:8px;color:#e7ca83;border:1px solid #c8a65d55;background:#c8a65d0d;border-radius:30px;padding:8px 12px;font-size:9px;font-weight:800;letter-spacing:.12em}.map-live i{width:7px;height:7px;border-radius:50%;background:#43d58d;box-shadow:0 0 0 4px #43d58d20}
+.visitor-map-kpis{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.visitor-map-kpis span{background:#ffffff0a;color:#e8d7ad;border:1px solid #ffffff16;border-radius:20px;padding:7px 11px;font-size:10px;font-weight:800}
+.visitor-map-layout{display:grid;grid-template-columns:minmax(205px,.34fr) minmax(0,1fr);gap:14px;align-items:stretch}.visitor-map-ranking{border:1px solid #ffffff1c;border-radius:13px;background:#080e19b8;padding:15px;min-width:0}
+.visitor-ranking-title{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #ffffff18}.visitor-ranking-title>span{font-size:23px;color:#d9b96e}.visitor-ranking-title strong{display:block;color:#fff;font:700 16px Fraunces}.visitor-ranking-title small{display:block;color:#9eacc0;font-size:9px;margin-top:2px}
+#visitorMap{display:block;width:100%;height:480px;border:1px solid #c8a65d30;border-radius:12px;overflow:hidden;background:#070b12}.visitor-map-stage{position:relative;min-width:0;border-radius:13px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#142237 0,#080e19 68%)}
+.visitor-map-svg{display:block;width:100%;height:100%;min-height:330px}.visitor-map-svg .globe-grid{fill:none;stroke:#b99a5b;stroke-opacity:.24;stroke-width:1.1}.visitor-map-svg .globe-land{fill:#8e7548;fill-opacity:.24;stroke:#d2b36f;stroke-opacity:.38;stroke-width:1.2}
+.visitor-map-svg .globe-pin-halo{fill:#e4c579;opacity:.18;animation:globePulse 2.8s ease-out infinite}.visitor-map-svg .globe-pin{fill:#f0d38a;stroke:#fff2ca;stroke-width:1.6}.visitor-map-svg .globe-pin-text{fill:#fff;font:700 11px Manrope,Arial,sans-serif;paint-order:stroke;stroke:#080e19;stroke-width:4px;stroke-linejoin:round}
+.visitor-map-svg .globe-meta{fill:#b7a477;font:700 10px Manrope,Arial,sans-serif;letter-spacing:2px}.visitor-map-svg .globe-coord{fill:#aebbd0;font:600 10px Manrope,Arial,sans-serif;letter-spacing:1px}.visitor-map-svg .globe-empty{fill:#aebbd0;font:700 13px Manrope,Arial,sans-serif}
+@keyframes globePulse{0%{opacity:.25}70%{opacity:.04}100%{opacity:.02}}@keyframes globeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.globe-core{transform-origin:450px 260px;animation:globeFloat 7s ease-in-out infinite}.globe-spin{transform-origin:450px 260px;animation:globeRotate 70s linear infinite}@keyframes globeRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.map-region-label{position:absolute;z-index:2;top:12px;left:14px;color:#e7ca83;background:#090f1dcc;border:1px solid #c8a65d40;border-radius:20px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.13em;pointer-events:none}.map-region-label span{color:#43d58d;padding:0 3px}.map-caption{position:absolute;z-index:2;bottom:10px;left:12px;color:#c6d0df;background:#090f1dcc;border:1px solid #ffffff20;border-radius:20px;padding:6px 9px;font-size:9px;pointer-events:none}
+.visitor-map-locations{display:grid;gap:7px;margin-top:12px}.visitor-map-location{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:8px;padding:9px 8px;border:1px solid #ffffff13;border-radius:9px;background:#ffffff08;color:#fff;font-size:11px}.visitor-map-location .rank{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f0d38a,#a77b2c);color:#111827;font-size:10px;font-weight:900}.visitor-map-location strong{display:block;font-size:10px;line-height:1.35;overflow-wrap:anywhere}.visitor-map-location small{display:block;color:#9eacc0;font-size:9px;margin-top:3px}.visitor-map-location b{display:block;color:#e7ca83;font-size:10px;margin-top:3px}.visitor-map-location .location-empty{grid-column:1/-1;color:#9eacc0;text-align:center;padding:12px 3px;font-size:10px}
 .visitor-map-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#9eacc0;font-size:10px}
-@media(max-width:850px){.visitor-map-layout{grid-template-columns:1fr}.visitor-map-ranking{order:2}.visitor-map-stage{order:1}#visitorMap{height:380px}.visitor-map-locations{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.visitor-map-panel{padding:15px}.visitor-map-layout{gap:10px}#visitorMap{height:330px}.visitor-map-locations{grid-template-columns:1fr}.visitor-map-foot{display:block}.visitor-map-foot span{display:block;margin-top:4px}}
+@media(max-width:850px){.visitor-map-layout{grid-template-columns:1fr}.visitor-map-ranking{order:2}.visitor-map-stage{order:1}#visitorMap{height:420px}.visitor-map-locations{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.visitor-map-panel{padding:15px}.visitor-map-layout{gap:10px}#visitorMap{height:340px}.visitor-map-locations{grid-template-columns:1fr}.visitor-map-foot{display:block}.visitor-map-foot span{display:block;margin-top:4px}}
 
 </style>
 </head>
@@ -187,7 +162,7 @@ body[data-theme="black"] .pie-panel,body[data-theme="black"] .comparison-panel{b
   <div class="visitor-map-kpis" id="visitorMapKpis"><span>Loading locations…</span></div>
   <div class="visitor-map-layout">
    <aside class="visitor-map-ranking"><div class="visitor-ranking-title"><span>⌖</span><div><strong>Top Locations</strong><small>Ranked by recorded visits</small></div></div><div class="visitor-map-locations" id="visitorMapLocations"></div></aside>
-   <div class="visitor-map-stage"><div class="map-region-label">GREATER CAIRO <span>•</span> VISITOR ORIGINS</div><svg id="visitorMap" class="visitor-map-svg" viewBox="0 0 900 520" role="img" aria-label="Custom schematic map of Greater Cairo and nearby areas" preserveAspectRatio="xMidYMid meet"></svg><div class="map-caption">✦ Custom schematic · approximate city-level data</div></div>
+   <div class="visitor-map-stage"><div class="map-region-label">GLOBAL REACH <span>•</span> VISITOR ORIGINS</div><svg id="visitorMap" class="visitor-map-svg" viewBox="0 0 900 520" role="img" aria-label="Animated spherical global visitor map" preserveAspectRatio="xMidYMid meet"></svg><div class="map-caption">✦ Spherical projection · approximate city-level data</div></div>
   </div>
   <div class="visitor-map-foot"><span id="visitorMapStatus">Waiting for visitor location data…</span><span>No GPS or exact addresses collected</span></div>
   <div class="sub" style="margin-top:10px">Locations depend on the data provided by visitors’ networks and may be affected by VPNs or mobile carriers.</div>
@@ -313,46 +288,20 @@ function visitorMapPoint(e){
  return null;
 }
 function renderVisitorMap(sessions){
- const host=$('visitorMap'),listHost=$('visitorMapLocations'),kpis=$('visitorMapKpis'),status=$('visitorMapStatus');
- if(!host||!listHost||!kpis||!status)return;
- const grouped=new Map();
- sessions.forEach(e=>{
-  const p=visitorMapPoint(e);if(!p)return;
-  const key=p.level==='City'?p.label.toLowerCase():'country:'+String(e.countryCode||p.label).toUpperCase();
-  if(!grouped.has(key))grouped.set(key,{...p,count:0,visitors:new Set()});
-  const item=grouped.get(key);item.count++;const id=e.sessionId||e.userId;if(id)item.visitors.add(id);
- });
- const rows=[...grouped.values()].sort((a,b)=>b.count-a.count);
- const cityCount=rows.filter(x=>x.level==='City').length,countryCount=rows.filter(x=>x.level==='Country').length;
- const totalVisitors=new Set(sessions.map(e=>e.sessionId||e.userId).filter(Boolean)).size;
- const mappedVisits=rows.reduce((sum,x)=>sum+x.count,0);
+ const host=$('visitorMap'),listHost=$('visitorMapLocations'),kpis=$('visitorMapKpis'),status=$('visitorMapStatus');if(!host||!listHost||!kpis||!status)return;
+ const grouped=new Map();sessions.forEach(e=>{const p=visitorMapPoint(e);if(!p)return;const key=p.level==='City'?p.label.toLowerCase():'country:'+String(e.countryCode||p.label).toUpperCase();if(!grouped.has(key))grouped.set(key,{...p,count:0,visitors:new Set()});const item=grouped.get(key);item.count++;const id=e.sessionId||e.userId;if(id)item.visitors.add(id)});
+ const rows=[...grouped.values()].sort((a,b)=>b.count-a.count),cityCount=rows.filter(x=>x.level==='City').length,countryCount=rows.filter(x=>x.level==='Country').length,totalVisitors=new Set(sessions.map(e=>e.sessionId||e.userId).filter(Boolean)).size,mappedVisits=rows.reduce((sum,x)=>sum+x.count,0);
  kpis.innerHTML='<span>'+totalVisitors.toLocaleString()+' visitors in period</span><span>'+cityCount+' city locations</span><span>'+countryCount+' country locations</span>';
- const localPins=rows.filter(x=>x.level==='City'&&x.coords[0]>=29.65&&x.coords[0]<=30.22&&x.coords[1]>=30.72&&x.coords[1]<=31.65);
- const project=([lat,lon])=>({x:95+(lon-30.72)/(31.65-30.72)*710,y:55+(30.22-lat)/(30.22-29.65)*390});
- const roads=[
-  'M90 110 C220 85 300 145 420 112 S660 92 810 145',
-  'M70 205 C220 175 300 235 450 205 S680 180 840 230',
-  'M85 310 C230 275 330 330 470 300 S690 280 825 330',
-  'M170 55 C145 160 210 250 185 440','M315 45 C290 155 350 255 325 470',
-  'M470 55 C445 160 505 255 480 465','M630 55 C605 160 670 270 645 465',
-  'M770 70 C745 180 800 280 780 440'
- ];
- const nile='M390 -15 C355 70 420 120 395 185 C370 250 430 300 400 365 C375 425 415 475 390 545';
- let svg='<defs><pattern id="mapGrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/></pattern><radialGradient id="mapGlow"><stop offset="0" stop-color="#c8a65d" stop-opacity=".15"/><stop offset="1" stop-color="#c8a65d" stop-opacity="0"/></radialGradient></defs><rect width="900" height="520" fill="#080e19"/><rect width="900" height="520" fill="url(#mapGrid)"/><ellipse cx="440" cy="255" rx="380" ry="245" fill="url(#mapGlow)"/>';
- svg+='<path class="map-land" d="M55 92 L160 42 270 65 360 35 475 72 585 40 730 75 845 135 820 250 850 365 760 455 610 480 490 455 360 490 225 450 85 390 45 260Z"/>';
- svg+='<path class="map-nile" d="'+nile+'"/><path class="map-nile-edge" d="'+nile+'"/>';
- roads.forEach(d=>svg+='<path class="map-road" d="'+d+'"/>');
- svg+='<path class="map-road major" d="M55 390 C220 350 330 395 470 360 S700 350 845 390"/><path class="map-road major" d="M130 65 C260 145 300 195 510 225 S700 275 820 430"/>';
- svg+='<text class="map-label major" x="425" y="42">CAIRO METROPOLITAN AREA</text><text class="map-label" x="420" y="160">NILE RIVER</text><text class="map-label major" x="105" y="115">6TH OF OCTOBER</text><text class="map-label" x="115" y="135">WESTERN DISTRICT</text><text class="map-label major" x="600" y="125">NEW CAIRO</text><text class="map-label major" x="575" y="390">HELIOPOLIS</text><text class="map-label major" x="445" y="275">GIZA</text><text class="map-label" x="445" y="295">DOWNTOWN / CENTRAL</text><text class="map-label" x="250" y="365">SHEIKH ZAYED</text><text class="map-label" x="95" y="460">WEST GIZA</text>';
- if(localPins.length){
-  localPins.forEach(item=>{const p=project(item.coords),r=Math.min(22,10+Math.sqrt(item.count)*2.3);svg+='<g><title>'+esc(item.label)+' · '+item.count+' recorded visits</title><circle class="map-pin-halo" cx="'+p.x+'" cy="'+p.y+'" r="'+(r*2.2)+'"/><circle class="map-pin" cx="'+p.x+'" cy="'+p.y+'" r="'+r+'"/><text class="map-pin-text" x="'+(p.x+14)+'" y="'+(p.y-14)+'">'+esc(item.label.split(',')[0])+' · '+item.count+'</text></g>'});
- }else svg+='<text class="map-empty" x="450" y="490" text-anchor="middle">No Greater Cairo city pins recorded in this period yet</text>';
- host.innerHTML=svg;
- status.textContent=rows.length?('Showing '+rows.length+' approximate location(s) · '+mappedVisits.toLocaleString()+' mapped session events. '+(localPins.length?'Greater Cairo pins: '+localPins.length+'.':'No Greater Cairo city pins in this period.')):'No location data in this period yet. The schematic is centered on Greater Cairo until location-enabled sessions are recorded.';
- listHost.innerHTML=rows.length?rows.slice(0,8).map((x,i)=>{
-  const share=mappedVisits?Math.round(x.count/mappedVisits*100):0;
-  return '<div class="visitor-map-location"><span class="rank">'+(i+1)+'</span><div><strong>'+esc(x.label)+'</strong><small>'+x.level+' estimate · '+share+'% of mapped visits</small><b>'+x.count.toLocaleString()+' visits</b></div></div>';
- }).join(''):'<div class="visitor-map-location"><div class="location-empty">No visitor locations recorded for this period yet. No sample pins or invented counts are shown.</div></div>';
+ const cx=450,cy=260,r=207,centerLon=25,project=([lat,lon])=>{const phi=lat*Math.PI/180,delta=(lon-centerLon)*Math.PI/180,depth=Math.cos(phi)*Math.cos(delta);return{x:cx+r*Math.cos(phi)*Math.sin(delta),y:cy-r*Math.sin(phi),visible:depth>0.025}};
+ let svg='<defs><radialGradient id="globeOcean" cx="34%" cy="28%" r="75%"><stop offset="0" stop-color="#263b54"/><stop offset=".58" stop-color="#101e30"/><stop offset="1" stop-color="#050910"/></radialGradient><radialGradient id="globeRim"><stop offset=".82" stop-color="#d9b96e" stop-opacity="0"/><stop offset="1" stop-color="#d9b96e" stop-opacity=".22"/></radialGradient><clipPath id="globeClip"><circle cx="450" cy="260" r="207"/></clipPath><filter id="globeGlow"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="900" height="520" fill="#070b12"/><g opacity=".4" fill="#d9b96e"><circle cx="110" cy="110" r="1.2"/><circle cx="770" cy="95" r="1"/><circle cx="730" cy="390" r="1.3"/><circle cx="160" cy="420" r="1"/><circle cx="610" cy="55" r=".8"/></g><ellipse cx="450" cy="478" rx="230" ry="18" fill="#000" opacity=".55" filter="url(#globeGlow)"/><g class="globe-core"><circle cx="450" cy="260" r="222" fill="none" stroke="#b99858" stroke-opacity=".16"/><g class="globe-spin" clip-path="url(#globeClip)"><circle cx="450" cy="260" r="207" fill="url(#globeOcean)">';
+ for(let lat=-60;lat<=60;lat+=30){const yy=cy-r*Math.sin(lat*Math.PI/180),rx=r*Math.cos(lat*Math.PI/180);svg+='<ellipse class="globe-grid" cx="'+cx+'" cy="'+yy+'" rx="'+rx+'" ry="'+Math.max(10,rx*.18)+'"/>'}
+ for(let k=-3;k<=3;k++){const rx=Math.max(16,r*Math.cos(k*Math.PI/8));svg+='<ellipse class="globe-grid" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+r+'" transform="rotate('+(k*22.5)+' '+cx+' '+cy+')"/>'}
+ svg+='<g class="globe-land"><path d="M310 125l25-35 43-12 30 19 22-7 17 29-15 26-35 8-12 28-33 5-18-22-28-3-17-20z"/><path d="M380 194l33-15 39 13 22 36-9 44-26 35-13 58-24 47-21-14-7-52-24-42 8-53-13-30z"/><path d="M440 82l33-18 56 7 34 27 49 7 38 30-12 28-50-3-25 23-44-8-21 24-38-20-22-35-29-17z"/><path d="M514 222l44-22 52 18 29 45-17 50-36 26-16 48-35 23-31-24-4-48-26-37 11-43z"/><path d="M642 319l31-10 27 17-8 33-30 13-24-19z"/><path d="M270 246l-27-12-20 14 12 25 34 7 18-17z"/><path d="M700 175l22-8 20 13-7 25-25 4-18-16z"/><path d="M350 405l19-6 17 12-6 20-21 3z"/></g></g><circle cx="450" cy="260" r="207" fill="url(#globeRim)" stroke="#d1b36f" stroke-opacity=".52" stroke-width="1.3"/><ellipse cx="450" cy="260" rx="235" ry="74" fill="none" stroke="#c8a65d" stroke-opacity=".24" transform="rotate(-17 450 260)"/></g>';
+ const visiblePins=rows.map(item=>({item,p:project(item.coords)})).filter(x=>x.p.visible).sort((a,b)=>a.p.y-b.p.y);
+ if(visiblePins.length){visiblePins.forEach(({item,p})=>{const size=Math.min(8,4+Math.sqrt(item.count)*.65);svg+='<g><title>'+esc(item.label)+' · '+item.count+' recorded visits</title><circle class="globe-pin-halo" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(size*3.1)+'"/><circle class="globe-pin" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+size+'"/><text class="globe-pin-text" x="'+(p.x+10).toFixed(1)+'" y="'+(p.y-9).toFixed(1)+'">'+esc(item.label.split(',')[0])+' · '+item.count+'</text></g>'})}else svg+='<text class="globe-empty" x="450" y="492" text-anchor="middle">Visitor locations will appear here as real data is recorded</text>';
+ svg+='<text class="globe-meta" x="450" y="28" text-anchor="middle">GLOBAL VISITOR NETWORK</text><text class="globe-coord" x="450" y="506" text-anchor="middle">LATITUDE / LONGITUDE GRID · APPROXIMATE ORIGINS</text>';host.innerHTML=svg;
+ status.textContent=rows.length?('Showing '+rows.length+' approximate location(s) · '+mappedVisits.toLocaleString()+' mapped session events. '+visiblePins.length+' markers visible on this side of the globe.'):'No location data in this period yet. The globe is shown as a visual reference until location-enabled sessions are recorded.';
+ listHost.innerHTML=rows.length?rows.slice(0,8).map((x,i)=>{const share=mappedVisits?Math.round(x.count/mappedVisits*100):0;return '<div class="visitor-map-location"><span class="rank">'+(i+1)+'</span><div><strong>'+esc(x.label)+'</strong><small>'+x.level+' estimate · '+share+'% of mapped visits</small><b>'+x.count.toLocaleString()+' visits</b></div></div>'}).join(''):'<div class="visitor-map-location"><div class="location-empty">No visitor locations recorded for this period yet. No sample pins or invented counts are shown.</div></div>';
 }
 function renderAnalytics(){
  const list=analyticsRangeEvents(),sessions=list.filter(e=>e.eventType==='session_start'),pageViews=list.filter(e=>e.eventType==='page_view'),postOpens=list.filter(e=>e.eventType==='post_open'),durations=list.filter(e=>e.eventType==='session_end'&&Number(e.durationMs)>0).map(e=>Number(e.durationMs));
