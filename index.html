@@ -1449,6 +1449,22 @@ async function updateVisitorPresence(user) {
 }
 
 
+
+function recordVisitorEvent(eventType, page, postId = '') {
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous !== true) return;
+  const eventId = user.uid + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+  const eventData = {
+    userId: user.uid,
+    eventType,
+    page: String(page || '#home').slice(0, 200),
+    createdAt: Date.now()
+  };
+  if (postId) eventData.postId = String(postId).slice(0, 120);
+  setDoc(doc(db, 'visitorEvents', eventId), eventData)
+    .catch(error => console.warn('Visitor activity could not be saved:', error));
+}
+
 function recordPostView(id) {
   const user = auth.currentUser;
   if (!id || !user) return;
@@ -1464,6 +1480,7 @@ function openItem(id, startIdx = 0) {
   const x = items.find(i => i.id === id);
   if (!x) return;
   recordPostView(id);
+  recordVisitorEvent('post_open', location.hash || '#home', id);
   openPostObject(x, startIdx, false);
 }
 
@@ -1909,10 +1926,11 @@ function route() {
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   scrollTo({ top: 0, behavior: 'auto' });
 }
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => { route(); recordVisitorEvent('page_view', location.hash || '#home'); });
 applyLang(currentLang);
 updateSizeMeter();
 route();
+recordVisitorEvent('page_view', location.hash || '#home');
 </script>
 </body>
 </html>
