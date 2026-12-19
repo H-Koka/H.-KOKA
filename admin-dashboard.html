@@ -122,8 +122,13 @@ body[data-theme="black"] .pie-panel,body[data-theme="black"] .comparison-panel{b
 .visitor-map-location strong{display:block;font-size:11px}
 .visitor-map-location small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
 .visitor-map-location b{color:#8b6b2c;background:#f5f0e4;border-radius:20px;padding:4px 8px;white-space:nowrap}
-.leaflet-popup-content-wrapper{border-radius:10px}
+.leaflet-popup-content-wrapper{border-radius:10px;background:#101827;color:#f5f1e8;border:1px solid #b08d4b;box-shadow:0 10px 30px #0008}
+.leaflet-popup-tip{background:#101827;border:1px solid #b08d4b}
 .leaflet-popup-content{font:12px/1.5 Manrope,Arial,sans-serif}
+.leaflet-container{background:#0b1220}
+.leaflet-control-zoom a{background:#101827!important;color:#e8d7ad!important;border-color:#344155!important}
+.leaflet-control-attribution{background:#101827cc!important;color:#aeb8c7!important}
+.leaflet-control-attribution a{color:#d7b765!important}
 @media(max-width:700px){#visitorMap{height:340px}.visitor-map-panel{padding:15px}.visitor-map-foot{display:block}}
 
 </style>
@@ -265,10 +270,23 @@ const visitorCountryCoords={
  JP:[36.2048,138.2529],CN:[35.8617,104.1954],RU:[61.524,105.3188]
 };
 function visitorMapPoint(e){
- const city=String(e.city||'').trim().toLowerCase().replace(/\s+/g,' ');
- const country=String(e.country||'Unknown').trim();
- const code=String(e.countryCode||'').trim().toUpperCase();
- if(city&&visitorCityCoords[city])return {coords:visitorCityCoords[city],label:city.replace(/\b\w/g,c=>c.toUpperCase())+', '+country,level:'City'};
+ const rawCity=String(e.city||e.cityName||e.locality||e.town||'').trim();
+ const city=rawCity.toLowerCase().replace(/[،,]/g,' ').replace(/\s+/g,' ').trim();
+ const country=String(e.country||e.countryName||'Unknown').trim();
+ const code=String(e.countryCode||e.country_code||'').trim().toUpperCase();
+ const aliases=[
+  {keys:['6th of october','6 october','october city','october','sheikh zayed','الشيخ زايد','السادس من اكتوبر','مدينة 6 اكتوبر','مدينة السادس من اكتوبر'],name:'6th of October / Sheikh Zayed',coords:[29.9753,30.945]},
+  {keys:['al haram','el haram','haram','giza pyramids','pyramids','الهرم','حي الهرم','منطقة الهرم'],name:'Al Haram, Giza',coords:[29.992,31.135]},
+  {keys:['giza','جيزة','الجيزة'],name:'Giza',coords:[29.987,31.2118]},
+  {keys:['cairo','القاهرة'],name:'Cairo',coords:[30.0444,31.2357]},
+  {keys:['faisal','faysal','فيصل'],name:'Faisal, Giza',coords:[29.999,31.166]},
+  {keys:['dokki','الدقي'],name:'Dokki, Giza',coords:[30.038,31.211]},
+  {keys:['mohandessin','mohandeseen','المهندسين'],name:'Mohandessin, Giza',coords:[30.052,31.2]},
+  {keys:['6th of october city','6th of october','6 october','october city'],name:'6th of October',coords:[29.9285,30.9188]}
+ ];
+ const match=aliases.find(a=>a.keys.some(k=>city===k||city.includes(k)));
+ if(match)return {coords:match.coords,label:match.name+', '+country,level:'City'};
+ if(city&&visitorCityCoords[city])return {coords:visitorCityCoords[city],label:rawCity+', '+country,level:'City'};
  if(code&&visitorCountryCoords[code])return {coords:visitorCountryCoords[code],label:country,level:'Country'};
  return null;
 }
@@ -289,7 +307,7 @@ function renderVisitorMap(sessions){
  if(!window.L){status.textContent='Map library could not load. Check your internet connection.';listHost.innerHTML='<div class="empty">Map unavailable.</div>';return}
  if(!visitorMap){
   visitorMap=L.map('visitorMap',{scrollWheelZoom:false,worldCopyJump:true}).setView([24,15],2);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(visitorMap);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(visitorMap);
   visitorMapLayer=L.layerGroup().addTo(visitorMap);
  }
  visitorMapLayer.clearLayers();
