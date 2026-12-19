@@ -730,8 +730,9 @@ $('langBtn').onclick = () => applyLang(currentLang === 'en' ? 'ar' : 'en');
 
 let unsubscribeBoard = onSnapshot(doc(db, 'siteContent', 'executiveBoard'), snap => {
   const members = snap.exists() ? snap.data().members : null;
-  if (Array.isArray(members) && (members.length === 8 || members.length === 9)) {
-    boardMembers = BOARD_DEFAULTS.map((d, i) => ({...d, ...members[i]}));
+  if (Array.isArray(members) && members.length >= 8) {
+    boardMembers = BOARD_DEFAULTS.map((d, i) => ({...d, ...(members[i] || {})}));
+    if (members.length > 9) boardMembers.push(...members.slice(9).map(m => ({...m})));
   } else if (Array.isArray(members) && members.length === 7) {
     boardMembers = [
       {...BOARD_DEFAULTS[0]},
@@ -1068,7 +1069,7 @@ function renderBoard() {
   };
   topGrid.innerHTML = renderMember(boardMembers[0], 0) + renderMember(boardMembers[1], 1) + renderMember(boardMembers[8], 8);
   leadershipGrid.innerHTML = renderMember(boardMembers[2], 2);
-  rapporteursGrid.innerHTML = boardMembers.slice(3, 8).map((m, i) => renderMember(m, i + 3)).join('');
+  rapporteursGrid.innerHTML = boardMembers.slice(3, 8).map((m, i) => renderMember(m, i + 3)).join('') + boardMembers.slice(9).map((m, i) => renderMember(m, i + 9)).join('');
   renderMobileBoardCarousel(renderMember);
 }
 
