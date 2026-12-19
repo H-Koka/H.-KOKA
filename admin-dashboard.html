@@ -265,10 +265,10 @@ const visitorCountryCoords={
  JP:[36.2048,138.2529],CN:[35.8617,104.1954],RU:[61.524,105.3188]
 };
 function visitorMapPoint(e){
- const city=String(e.city||'').trim().toLowerCase().replace(/\\s+/g,' ');
+ const city=String(e.city||'').trim().toLowerCase().replace(/\s+/g,' ');
  const country=String(e.country||'Unknown').trim();
  const code=String(e.countryCode||'').trim().toUpperCase();
- if(city&&visitorCityCoords[city])return {coords:visitorCityCoords[city],label:city.replace(/\\b\\w/g,c=>c.toUpperCase())+', '+country,level:'City'};
+ if(city&&visitorCityCoords[city])return {coords:visitorCityCoords[city],label:city.replace(/\b\w/g,c=>c.toUpperCase())+', '+country,level:'City'};
  if(code&&visitorCountryCoords[code])return {coords:visitorCountryCoords[code],label:country,level:'Country'};
  return null;
 }
