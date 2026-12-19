@@ -76,10 +76,6 @@ function renderDevices(){
 }
 function renderVisitorActivity(){
  const today=events.filter(e=>isTodayInEgypt(e.createdAt));
- $('eventToday').textContent=today.length.toLocaleString();
- $('eventPostOpens').textContent=today.filter(e=>e.eventType==='post_open').length.toLocaleString();
- $('eventLikes').textContent=today.filter(e=>e.eventType==='like').length.toLocaleString();
- $('eventSessions').textContent=today.filter(e=>e.eventType==='session_start').length.toLocaleString();
  const labels={session_start:'Session started',session_end:'Session ended',page_view:'Page viewed',post_open:'Post opened',like:'Liked a post',unlike:'Removed a like',category_view:'Category viewed'};
  const grouped=new Map();
  [...events].sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).forEach(e=>{
@@ -88,7 +84,7 @@ function renderVisitorActivity(){
    grouped.get(key).push(e);
  });
  const visitors=[...grouped.entries()].sort((a,b)=>(Number(b[1][0]?.createdAt)||0)-(Number(a[1][0]?.createdAt)||0));
- $('visitorSummary').innerHTML='<span>'+visitors.length.toLocaleString()+' visitors recorded</span><span>'+events.length.toLocaleString()+' total actions</span><span>'+today.length.toLocaleString()+' actions today</span>';
+ $('visitorSummary').innerHTML='<span>'+visitors.length.toLocaleString()+' visitors recorded</span><span>'+events.length.toLocaleString()+' total actions</span><span>'+today.length.toLocaleString()+' actions today</span><span>'+today.filter(e=>e.eventType==='post_open').length.toLocaleString()+' post opens today</span><span>'+today.filter(e=>e.eventType==='like').length.toLocaleString()+' likes today</span><span>'+today.filter(e=>e.eventType==='session_start').length.toLocaleString()+' sessions today</span>';
  $('visitorList').innerHTML=visitors.length?visitors.map(([id,list])=>{
    const latest=list[0], last=safeDate(latest.createdAt), visitorId=String(id);
    const items=list.slice(0,100).map(e=>'<div class="visitor-event"><time>'+esc(safeDate(e.createdAt))+'</time><div><strong>'+esc(labels[e.eventType]||e.eventType||'Activity')+'</strong><small>'+esc(e.postTitle||e.page||'Page not specified')+(e.category?' · '+esc(e.category):'')+'</small></div></div>').join('');
