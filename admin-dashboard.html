@@ -110,26 +110,43 @@ body[data-theme="black"] .pie-panel,body[data-theme="black"] .comparison-panel{b
 @media(max-width:700px){.market-range-row{gap:6px}.market-ranges{gap:1px}.market-ranges button{padding:8px 9px;font-size:11px}.market-line-wrap{height:175px}.market-calendar{width:42px;height:39px;flex-shrink:0}}
 
 
-/* Interactive visitor origin map */
-.visitor-map-panel{margin:18px 0;overflow:hidden}
+/* Premium dark visitor map */
+.visitor-map-panel{margin:18px 0;overflow:hidden;background:radial-gradient(ellipse at 82% 8%,#c8a65d12,transparent 34%),linear-gradient(135deg,#090f1b,#101a2a 65%,#0b1422)!important;border:1px solid #c8a65d45!important;color:#f5f7fb!important;padding:22px}
 .visitor-map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.visitor-map-kpis{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.visitor-map-kpis span{background:#f5f0e4;color:#80632d;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:800}
-#visitorMap{height:430px;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e8edf2;z-index:1}
-.visitor-map-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:10px}
-.visitor-map-locations{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:14px}
-.visitor-map-location{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:11px}
-.visitor-map-location strong{display:block;font-size:11px}
-.visitor-map-location small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
-.visitor-map-location b{color:#8b6b2c;background:#f5f0e4;border-radius:20px;padding:4px 8px;white-space:nowrap}
-.leaflet-popup-content-wrapper{border-radius:10px;background:#101827;color:#f5f1e8;border:1px solid #b08d4b;box-shadow:0 10px 30px #0008}
-.leaflet-popup-tip{background:#101827;border:1px solid #b08d4b}
-.leaflet-popup-content{font:12px/1.5 Manrope,Arial,sans-serif}
-.leaflet-container{background:#0b1220}
-.leaflet-control-zoom a{background:#101827!important;color:#e8d7ad!important;border-color:#344155!important}
-.leaflet-control-attribution{background:#101827cc!important;color:#aeb8c7!important}
-.leaflet-control-attribution a{color:#d7b765!important}
-@media(max-width:700px){#visitorMap{height:340px}.visitor-map-panel{padding:15px}.visitor-map-foot{display:block}}
+.visitor-map-head h2{color:#fff;font:800 22px Fraunces,serif;margin:4px 0}
+.visitor-map-head .sub{color:#aebbd0}
+.map-live{display:inline-flex;align-items:center;gap:8px;color:#e7ca83;border:1px solid #c8a65d55;background:#c8a65d0d;border-radius:30px;padding:8px 12px;font-size:9px;font-weight:800;letter-spacing:.12em}
+.map-live i{width:7px;height:7px;border-radius:50%;background:#43d58d;box-shadow:0 0 0 4px #43d58d20}
+.visitor-map-kpis{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.visitor-map-kpis span{background:#ffffff0a;color:#e8d7ad;border:1px solid #ffffff16;border-radius:20px;padding:7px 11px;font-size:10px;font-weight:800}
+.visitor-map-layout{display:grid;grid-template-columns:minmax(205px,.34fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.visitor-map-ranking{border:1px solid #ffffff1c;border-radius:13px;background:#080e19b8;padding:15px;min-width:0}
+.visitor-ranking-title{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #ffffff18}
+.visitor-ranking-title>span{font-size:23px;color:#d9b96e}
+.visitor-ranking-title strong{display:block;color:#fff;font:700 16px Fraunces}
+.visitor-ranking-title small{display:block;color:#9eacc0;font-size:9px;margin-top:2px}
+#visitorMap{height:430px;width:100%;border:1px solid #c8a65d30;border-radius:12px;overflow:hidden;background:#080e19;z-index:1}
+.visitor-map-stage{position:relative;min-width:0;border-radius:13px;overflow:hidden;background:#080e19}
+.map-region-label{position:absolute;z-index:400;top:12px;left:14px;color:#e7ca83;background:#090f1dcc;border:1px solid #c8a65d40;border-radius:20px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.13em;pointer-events:none}
+.map-region-label span{color:#43d58d;padding:0 3px}
+.map-caption{position:absolute;z-index:400;bottom:10px;left:12px;color:#c6d0df;background:#090f1dcc;border:1px solid #ffffff20;border-radius:20px;padding:6px 9px;font-size:9px;pointer-events:none}
+.visitor-map-locations{display:grid;gap:7px;margin-top:12px}
+.visitor-map-location{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:8px;padding:9px 8px;border:1px solid #ffffff13;border-radius:9px;background:#ffffff08;color:#fff;font-size:11px}
+.visitor-map-location .rank{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f0d38a,#a77b2c);color:#111827;font-size:10px;font-weight:900}
+.visitor-map-location strong{display:block;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.visitor-map-location small{display:block;color:#9eacc0;font-size:9px;margin-top:3px}
+.visitor-map-location b{display:block;color:#e7ca83;font-size:10px;margin-top:3px}
+.visitor-map-location .location-empty{grid-column:1/-1;color:#9eacc0;text-align:center;padding:12px 3px;font-size:10px}
+.visitor-map-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#9eacc0;font-size:10px}
+.visitor-map-panel .leaflet-popup-content-wrapper{border-radius:10px;background:#101827;color:#f5f1e8;border:1px solid #b08d4b;box-shadow:0 10px 30px #0008}
+.visitor-map-panel .leaflet-popup-tip{background:#101827;border:1px solid #b08d4b}
+.visitor-map-panel .leaflet-popup-content{font:12px/1.5 Manrope,Arial,sans-serif}
+.visitor-map-panel .leaflet-container{background:#080e19}
+.visitor-map-panel .leaflet-control-zoom a{background:#101827!important;color:#e8d7ad!important;border-color:#344155!important}
+.visitor-map-panel .leaflet-control-attribution{background:#101827cc!important;color:#aeb8c7!important}
+.visitor-map-panel .leaflet-control-attribution a{color:#d7b765!important}
+@media(max-width:850px){.visitor-map-layout{grid-template-columns:1fr}.visitor-map-ranking{order:2}.visitor-map-stage{order:1}#visitorMap{height:380px}.visitor-map-locations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.visitor-map-panel{padding:15px}.visitor-map-layout{gap:10px}#visitorMap{height:330px}.visitor-map-locations{grid-template-columns:1fr}.visitor-map-foot{display:block}.visitor-map-foot span{display:block;margin-top:4px}}
 
 </style>
 </head>
@@ -163,12 +180,14 @@ body[data-theme="black"] .pie-panel,body[data-theme="black"] .comparison-panel{b
   <article class="stat"><div class="stat-top">UNIQUE VISITORS</div><strong id="anVisitors">—</strong><small>Anonymous visitors in period</small></article><article class="stat"><div class="stat-top">SESSIONS</div><strong id="anSessions">—</strong><small>Recorded visits</small></article><article class="stat"><div class="stat-top">PAGE VIEWS</div><strong id="anPageViews">—</strong><small>Pages opened</small></article><article class="stat"><div class="stat-top">POST OPENS</div><strong id="anPostOpens">—</strong><small>Archive content opened</small></article><article class="stat"><div class="stat-top">ACTIVE NOW</div><strong id="anActive">—</strong><small>Seen in the last 2 minutes</small></article><article class="stat"><div class="stat-top">AVG. SESSION</div><strong id="anDuration">—</strong><small>Based on completed sessions</small></article>
  </div>
  <div class="panel visitor-map-panel">
-  <div class="visitor-map-head"><div><h2>Visitor Map</h2><div class="sub">Approximate visitor origins based on city and country data.</div></div><span class="pill">LIVE LOCATIONS</span></div>
+  <div class="visitor-map-head"><div><div class="eyebrow">Visitor intelligence</div><h2>Visitor Locations</h2><div class="sub">Approximate origins from recorded city and country data.</div></div><span class="map-live"><i></i> LIVE DATA</span></div>
   <div class="visitor-map-kpis" id="visitorMapKpis"><span>Loading locations…</span></div>
-  <div id="visitorMap" role="img" aria-label="Map showing approximate visitor locations"></div>
-  <div class="visitor-map-foot"><span id="visitorMapStatus">Waiting for visitor location data…</span><span>City-level when available · otherwise country-level</span></div>
-  <div class="visitor-map-locations" id="visitorMapLocations"></div>
-  <div class="sub" style="margin-top:12px">Locations are approximate and may be affected by VPNs or mobile networks. No precise GPS location or raw IP address is stored.</div>
+  <div class="visitor-map-layout">
+   <aside class="visitor-map-ranking"><div class="visitor-ranking-title"><span>⌖</span><div><strong>Top Locations</strong><small>Ranked by recorded visits</small></div></div><div class="visitor-map-locations" id="visitorMapLocations"></div></aside>
+   <div class="visitor-map-stage"><div class="map-region-label">EGYPT <span>•</span> VISITOR ORIGINS</div><div id="visitorMap" role="img" aria-label="Map showing approximate visitor locations"></div><div class="map-caption">✦ Approximate city / country locations</div></div>
+  </div>
+  <div class="visitor-map-foot"><span id="visitorMapStatus">Waiting for visitor location data…</span><span>No GPS or exact addresses collected</span></div>
+  <div class="sub" style="margin-top:10px">Locations depend on the data provided by visitors’ networks and may be affected by VPNs or mobile carriers.</div>
  </div>
  <div class="grid analytics-grid"><div class="panel"><div class="panel-head"><div><h2>Visitor trend</h2><div class="sub">Unique visitors per day · last 7 days</div></div><span class="pill">DAILY</span></div><div id="anTrend" class="trend-chart"></div></div><div class="panel"><div class="panel-head"><div><h2>Acquisition channels</h2><div class="sub">How visitors reached the website</div></div></div><div id="anSources" class="source-list"></div></div></div>
  <div class="grid analytics-grid"><div class="panel"><div class="panel-head"><div><h2>Most visited pages</h2><div class="sub">Based on page-view events</div></div></div><div id="anPages" class="top-content"></div></div><div class="panel"><div class="panel-head"><div><h2>Top content</h2><div class="sub">Most-opened posts</div></div></div><div id="anPosts" class="top-content"></div></div></div>
@@ -296,32 +315,36 @@ function renderVisitorMap(sessions){
  const grouped=new Map();
  sessions.forEach(e=>{
   const p=visitorMapPoint(e);if(!p)return;
-  const key=p.level==='City'?(p.label.toLowerCase()):('country:'+String(e.countryCode||p.label).toUpperCase());
+  const key=p.level==='City'?p.label.toLowerCase():'country:'+String(e.countryCode||p.label).toUpperCase();
   if(!grouped.has(key))grouped.set(key,{...p,count:0,visitors:new Set()});
   const item=grouped.get(key);item.count++;const id=e.sessionId||e.userId;if(id)item.visitors.add(id);
  });
  const rows=[...grouped.values()].sort((a,b)=>b.count-a.count);
  const cityCount=rows.filter(x=>x.level==='City').length,countryCount=rows.filter(x=>x.level==='Country').length;
  const totalVisitors=new Set(sessions.map(e=>e.sessionId||e.userId).filter(Boolean)).size;
- kpis.innerHTML='<span>'+totalVisitors.toLocaleString()+' visitors</span><span>'+cityCount+' mapped cities</span><span>'+countryCount+' country-level locations</span>';
- if(!window.L){status.textContent='Map library could not load. Check your internet connection.';listHost.innerHTML='<div class="empty">Map unavailable.</div>';return}
+ const mappedVisits=rows.reduce((sum,x)=>sum+x.count,0);
+ kpis.innerHTML='<span>'+totalVisitors.toLocaleString()+' visitors in period</span><span>'+cityCount+' city locations</span><span>'+countryCount+' country locations</span>';
+ if(!window.L){status.textContent='Map library could not load. Check your internet connection.';listHost.innerHTML='<div class="visitor-map-location"><div class="location-empty">Map unavailable — check your connection.</div></div>';return}
  if(!visitorMap){
-  visitorMap=L.map('visitorMap',{scrollWheelZoom:false,worldCopyJump:true}).setView([24,15],2);
+  visitorMap=L.map('visitorMap',{scrollWheelZoom:false,worldCopyJump:true}).setView([29.95,31.12],8);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(visitorMap);
   visitorMapLayer=L.layerGroup().addTo(visitorMap);
  }
  visitorMapLayer.clearLayers();
  rows.forEach(item=>{
-  const marker=L.circleMarker(item.coords,{radius:Math.min(18,6+Math.sqrt(item.count)*3),color:'#9b772f',weight:2,fillColor:'#d7b765',fillOpacity:.78});
-  marker.bindPopup('<strong>'+esc(item.label)+'</strong><br>'+item.count+' recorded visit(s)<br><small>'+item.level+'-level estimate</small>');
+  const marker=L.circleMarker(item.coords,{radius:Math.min(19,7+Math.sqrt(item.count)*3),color:'#f0d38a',weight:2,fillColor:'#d7a943',fillOpacity:.86});
+  marker.bindPopup('<strong>'+esc(item.label)+'</strong><br>'+item.count.toLocaleString()+' recorded visit(s)<br><small>Approximate '+item.level.toLowerCase()+' location</small>');
   marker.addTo(visitorMapLayer);
  });
- if(rows.length>1){const bounds=L.latLngBounds(rows.map(x=>x.coords));visitorMap.fitBounds(bounds.pad(.2),{maxZoom:5})}
- else if(rows.length===1)visitorMap.setView(rows[0].coords,5);
- else visitorMap.setView([24,15],2);
- status.textContent=rows.length?('Showing '+rows.length+' approximate location(s) from '+sessions.length+' session event(s).'):'No mappable location data in this reporting period yet.';
- listHost.innerHTML=rows.length?rows.slice(0,12).map(x=>'<div class="visitor-map-location"><div><strong>'+esc(x.label)+'</strong><small>'+x.level+'-level estimate</small></div><b>'+x.count+' visits</b></div>').join(''):'<div class="empty">Location pins will appear when visitors with supported city or country data are recorded.</div>';
- setTimeout(()=>visitorMap&&visitorMap.invalidateSize(),120);
+ if(rows.length>1){const bounds=L.latLngBounds(rows.map(x=>x.coords));visitorMap.fitBounds(bounds.pad(.18),{maxZoom:9})}
+ else if(rows.length===1)visitorMap.setView(rows[0].coords,9);
+ else visitorMap.setView([29.95,31.12],8);
+ status.textContent=rows.length?('Showing '+rows.length+' approximate location(s) · '+mappedVisits.toLocaleString()+' mapped session events.'):'No location data in this period yet. The map is centered on Greater Cairo until location-enabled sessions are recorded.';
+ listHost.innerHTML=rows.length?rows.slice(0,8).map((x,i)=>{
+  const share=mappedVisits?Math.round(x.count/mappedVisits*100):0;
+  return '<div class="visitor-map-location"><span class="rank">'+(i+1)+'</span><div><strong>'+esc(x.label)+'</strong><small>'+x.level+' estimate · '+share+'% of mapped visits</small><b>'+x.count.toLocaleString()+' visits</b></div></div>';
+ }).join(''):'<div class="visitor-map-location"><div class="location-empty">No visitor locations recorded for this period yet. No sample pins or invented counts are shown.</div></div>';
+ setTimeout(()=>visitorMap&&visitorMap.invalidateSize(),160);
 }
 function renderAnalytics(){
  const list=analyticsRangeEvents(),sessions=list.filter(e=>e.eventType==='session_start'),pageViews=list.filter(e=>e.eventType==='page_view'),postOpens=list.filter(e=>e.eventType==='post_open'),durations=list.filter(e=>e.eventType==='session_end'&&Number(e.durationMs)>0).map(e=>Number(e.durationMs));
