@@ -239,8 +239,10 @@ function renderVisitorComparison(){
  $('comparisonPercent').textContent=yesterday===0?(today>0?'+100%':'0%'):(delta>0?'+':'')+((delta/yesterday)*100).toFixed(1)+'%';
  $('comparisonDirection').textContent=delta>0?'▲ Up '+Math.abs(delta).toLocaleString()+' visitors vs yesterday':delta<0?'▼ Down '+Math.abs(delta).toLocaleString()+' visitors vs yesterday':'— No change vs yesterday';
  const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const key=egyptDayKey(d.getTime());days.push({key,label:new Intl.DateTimeFormat('en',{weekday:'short',timeZone:'Africa/Cairo'}).format(d),count:uniqueFor(key)})}
- const max=Math.max(1,...days.map(d=>d.count)),week=days.reduce((n,d)=>n+d.count,0),best=days.reduce((a,b)=>b.count>a.count?b:a,days[0]),quiet=days.reduce((a,b)=>b.count<a.count?b:a,days[0]);
+ const max=Math.max(1,...days.map(d=>d.count)),best=days.reduce((a,b)=>b.count>a.count?b:a,days[0]),quiet=days.reduce((a,b)=>b.count<a.count?b:a,days[0]);
+ const currentWeekSessions=sessions.filter(e=>eventTime(e)>=now-7*86400000);
  const previousWeekSessions=sessions.filter(e=>{const t=eventTime(e);return t>=now-14*86400000&&t<now-7*86400000});
+ const week=new Set(currentWeekSessions.map(e=>e.sessionId||e.userId).filter(Boolean)).size;
  const previousWeek=new Set(previousWeekSessions.map(e=>e.sessionId||e.userId).filter(Boolean)).size;
  const weekDelta=week-previousWeek;
  $('marketWeekVisitors').textContent=week.toLocaleString();$('marketWeekSessions').textContent=sessions.filter(e=>eventTime(e)>=now-7*86400000).length.toLocaleString();
@@ -255,11 +257,10 @@ function renderVisitorComparison(){
 }
 
 function renderAdvancedAnalytics(){
- const now=new Date(), days=[];
- for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const key=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);days.push({key,label:new Intl.DateTimeFormat('en',{weekday:'short',timeZone:'Africa/Cairo'}).format(d),count:new Set(devices.filter(x=>{const t=Number(x.lastSeen)||0;return t&&new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t))===key}).map(x=>x.deviceId||x.uid||x.id||x.lastSeen)).size});}
+ const now=new Date(), days=[], sessions=events.filter(e=>e.eventType==='session_start');
+ for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const key=egyptDayKey(d.getTime());const daily=sessions.filter(e=>egyptDayKey(e.createdAt)===key);days.push({key,label:new Intl.DateTimeFormat('en',{weekday:'short',timeZone:'Africa/Cairo'}).format(d),count:new Set(daily.map(e=>e.sessionId||e.userId).filter(Boolean)).size});}
  const max=Math.max(1,...days.map(x=>x.count));
  $('visitorTrend').innerHTML='<div class="trend-bars">'+days.map(d=>'<div class="trend-col"><strong>'+d.count+'</strong><div class="trend-track"><i style="height:'+Math.max(5,d.count/max*100)+'%"></i></div><small>'+d.label+'</small></div>').join('')+'</div>';
- const sessions=events.filter(e=>e.eventType==='session_start');
  const sources={};sessions.forEach(e=>{const k=e.trafficSource||'Direct / Unknown';sources[k]=(sources[k]||0)+1});
  const sourceRows=Object.entries(sources).sort((x,y)=>y[1]-x[1]).slice(0,7);
  $('trafficSources').innerHTML=sourceRows.length?sourceRows.map(([name,n])=>'<div class="source-row"><span>'+esc(name)+'</span><div><i style="width:'+Math.max(4,n/Math.max(1,sourceRows[0][1])*100)+'%"></i></div><b>'+n+'</b></div>').join(''):'<div class="empty">Traffic source data will appear as new sessions are recorded.</div>';
