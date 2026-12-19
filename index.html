@@ -976,7 +976,7 @@ function getPostImages(x) {
 }
 
 function getSortedPosts(mode = 'newest') {
-  const list = [...items];
+  const list = [...items].filter(x => (x.status || 'published') !== 'draft' && (!x.publishAt || Number(x.publishAt) <= Date.now()));
   list.sort((a, b) => {
     const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
     if (pinDiff !== 0) return pinDiff;
@@ -1749,7 +1749,7 @@ onAuthStateChanged(auth, user => {
 
 onSnapshot(collection(db, 'posts'), snapshot => {
   const newItems = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
-  items = newItems.filter(post => (post.status || 'published') !== 'draft' && (!post.publishAt || Number(post.publishAt) <= Date.now()));
+  items = newItems;
   loadText = '';
   render();
   if (modalPostId && !isPreviewMode) updateLikeButtonsUI(modalPostId);
