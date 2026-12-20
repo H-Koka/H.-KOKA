@@ -244,7 +244,50 @@ function renderDevices(){
 let analyticsRange='7d';
 function analyticsEventTime(e){return typeof e.createdAt==='number'?e.createdAt:(e.createdAt?.toMillis?.()||0)}
 function analyticsRangeEvents(){const now=Date.now(),span=analyticsRange==='24h'?86400000:analyticsRange==='7d'?7*86400000:analyticsRange==='30d'?30*86400000:Infinity;return events.filter(e=>{const t=analyticsEventTime(e);return t>0&&(span===Infinity||t>=now-span)})}
-function analyticsUnique(list){return new Set(list.map(e=>e.sessionId||e.userId).filter(Boolean)).size}
+function analyticsUnique(list){return new Set(list.map(e=>e.userId||e.visitorId||e.deviceId).filter(Boolean)).size}
+function renderAnalytics(){
+ const rangeEvents=analyticsRangeEvents();
+ const sessions=rangeEvents.filter(e=>e.eventType==='session_start');
+ const pageViews=rangeEvents.filter(e=>e.eventType==='page_view');
+ const postOpens=rangeEvents.filter(e=>e.eventType==='post_open');
+ const activeCutoff=Date.now()-120000;
+ const activeNow=presence.filter(x=>{const t=typeof x.lastSeen==='number'?x.lastSeen:(x.lastSeen?.toMillis?.()||0);return t>=activeCutoff}).length;
+ const sessionIds=new Set(sessions.map(e=>e.sessionId||e.userId).filter(Boolean));
+ const durationEvents=rangeEvents.filter(e=>e.eventType==='session_end'&&Number(e.durationMs)>0);
+ const avgMs=durationEvents.length?durationEvents.reduce((sum,e)=>sum+Number(e.durationMs),0)/durationEvents.length:0;
+ const formatDuration=ms=>{if(!ms)return '—';const total=Math.round(ms/1000),m=Math.floor(total/60),s=total%60;return m?m+'m '+s+'s':s+'s'};
+ $('anVisitors').textContent=analyticsUnique(sessions).toLocaleString();
+ $('anSessions').textContent=sessionIds.size.toLocaleString();
+ $('anPageViews').textContent=pageViews.length.toLocaleString();
+ $('anPostOpens').textContent=postOpens.length.toLocaleString();
+ $('anActive').textContent=activeNow.toLocaleString();
+ $('anDuration').textContent=formatDuration(avgMs);
+ $('analyticsUpdated').textContent='Updated '+new Intl.DateTimeFormat('en',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'}).format(new Date())+' · '+rangeEvents.length.toLocaleString()+' events';
+ document.querySelectorAll('[data-analytics-range]').forEach(b=>b.classList.toggle('active',b.dataset.analyticsRange===analyticsRange));
+ const dayKey=t=>t?new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t)):'';
+ const dayLabels=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dayLabels.push({key:dayKey(d.getTime()),label:new Intl.DateTimeFormat('en',{weekday:'short',timeZone:'Africa/Cairo'}).format(d)})}
+ const daily=dayLabels.map(d=>({...d,count:new Set(sessions.filter(e=>dayKey(analyticsEventTime(e))===d.key).map(e=>e.userId||e.sessionId).filter(Boolean)).size}));
+ const maxDaily=Math.max(1,...daily.map(d=>d.count));
+ $('anTrend').innerHTML='<div class="trend-bars">'+daily.map(d=>'<div class="trend-col"><strong>'+d.count+'</strong><div class="trend-track"><i style="height:'+Math.max(5,d.count/maxDaily*100)+'%"></i></div><small>'+esc(d.label)+'</small></div>').join('')+'</div>';
+ const renderRows=(host,items,empty,format)=>{const el=$(host);if(!el)return;el.innerHTML=items.length?items.map(format).join(''):'<div class="empty">'+empty+'</div>'};
+ const sources={};sessions.forEach(e=>{const k=e.trafficSource||'Direct / Unknown';sources[k]=(sources[k]||0)+1});
+ const sourceRows=Object.entries(sources).sort((a,b)=>b[1]-a[1]).slice(0,7),sourceMax=Math.max(1,...sourceRows.map(x=>x[1]));
+ renderRows('anSources',sourceRows,'Traffic source data will appear after new visits are recorded.',([name,n])=>'<div class="source-row"><span>'+esc(name)+'</span><div><i style="width:'+Math.max(4,n/sourceMax*100)+'%"></i></div><b>'+n+'</b></div>');
+ const pages={};pageViews.forEach(e=>{const name=e.page||'Page not specified';pages[name]=(pages[name]||0)+1});
+ const pageRows=Object.entries(pages).sort((a,b)=>b[1]-a[1]).slice(0,7);
+ renderRows('anPages',pageRows,'Page-view data will appear after visitors browse the website.',([name,n],i)=>'<div class="top-row"><b>'+(i+1)+'</b><span>'+esc(name)+'</span><strong>'+n+' views</strong></div>');
+ const postsCount={};postOpens.forEach(e=>{const key=e.postId||e.postTitle||'unknown';if(!postsCount[key])postsCount[key]={title:e.postTitle||posts.find(p=>p.id===key)?.title||'Untitled post',count:0};postsCount[key].count++});
+ const topPosts=Object.values(postsCount).sort((a,b)=>b.count-a.count).slice(0,7);
+ renderRows('anPosts',topPosts,'Post-open data will appear after visitors open archive posts.',(item,i)=>'<div class="top-row"><b>'+(i+1)+'</b><span>'+esc(item.title)+'</span><strong>'+item.count+' opens</strong></div>');
+ const deviceCounts={};devices.forEach(d=>{const name=d.deviceType||'Unknown';deviceCounts[name]=(deviceCounts[name]||0)+1});
+ const deviceRows=Object.entries(deviceCounts).sort((a,b)=>b[1]-a[1]);
+ renderRows('anDevices',deviceRows,'Device data will appear after visitors use the updated website.',([name,n])=>'<div class="source-row"><span>'+esc(name)+'</span><div><i style="width:'+Math.max(4,n/Math.max(1,deviceRows[0]?.[1]||1)*100)+'%"></i></div><b>'+n+'</b></div>');
+ const engagement=[['Page views',pageViews.length],['Post opens',postOpens.length],['Likes',rangeEvents.filter(e=>e.eventType==='like').length],['Category views',rangeEvents.filter(e=>e.eventType==='category_view').length],['Completed sessions',durationEvents.length]];
+ renderRows('anEngagement',engagement,'Engagement data will appear as visitors interact with the website.',([name,n])=>'<div class="top-row"><span>'+esc(name)+'</span><strong>'+n.toLocaleString()+'</strong></div>');
+ const labels={session_start:'Visit started',session_end:'Visit ended',page_view:'Page viewed',post_open:'Post opened',like:'Liked a post',unlike:'Removed a like',category_view:'Category viewed'};
+ const recent=[...rangeEvents].sort((a,b)=>analyticsEventTime(b)-analyticsEventTime(a)).slice(0,15);
+ $('anRecent').innerHTML=recent.length?recent.map(e=>'<tr><td>'+esc(safeDate(e.createdAt))+'</td><td>'+esc(labels[e.eventType]||e.eventType||'Activity')+'</td><td>'+esc(e.postTitle||e.page||e.category||'—')+'</td><td>'+esc(e.trafficSource||e.referrerHost||'—')+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">No events recorded in this reporting period.</td></tr>';
+}
 const visitorCityCoords={
  'cairo':[30.0444,31.2357],'giza':[29.987,31.2118],'alexandria':[31.2001,29.9187],
  '6th of october city':[29.9285,30.9188],'6th of october':[29.9285,30.9188],'october city':[29.9285,30.9188],
