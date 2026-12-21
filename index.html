@@ -1949,6 +1949,7 @@ onSnapshot(collection(db, 'postLikes'), snapshot => {
   likeDocs = snapshot.docs.map(d => d.data());
   rebuildLikeState();
   items.forEach(x => updateLikeButtonsUI(x.id));
+  if (admin) renderTopLikedPosts();
 }, error => {
   console.error('Could not load likes:', error);
 });
