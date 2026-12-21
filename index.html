@@ -173,6 +173,19 @@ main.in{flex:1}
 .member-photo-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .member-photo-thumb{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--card);flex-shrink:0}
 .post-views{font-size:12px;color:var(--muted);font-weight:700}
+.top-liked-panel{margin-top:28px}
+.top-liked-feature{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;background:var(--paper);margin:12px 0}
+.top-liked-crown{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border-radius:50%;background:#c8a65d22;color:var(--gold);font-size:25px}
+.top-liked-main{min-width:0;flex:1}
+.top-liked-main strong{display:block;color:var(--head);font-size:16px;overflow-wrap:anywhere}
+.top-liked-main small,.top-liked-row small{color:var(--muted);font-size:12px}
+.top-liked-count{font:800 23px/1 Fraunces,Georgia,serif;color:var(--head);white-space:nowrap}
+.top-liked-list{display:grid;gap:8px;margin-top:12px}
+.top-liked-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.top-liked-rank{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--muted);font-weight:800;font-size:12px;flex:0 0 26px}
+.top-liked-row-title{min-width:0;flex:1;overflow-wrap:anywhere;color:var(--ink);font-weight:700;font-size:13px}
+.top-liked-row-count{font-weight:800;color:var(--head);white-space:nowrap}
+@media(max-width:520px){.top-liked-feature{gap:10px;padding:12px}.top-liked-count{font-size:20px}.top-liked-row{gap:8px;padding:9px}}
 
 .stats{background:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;width:calc(100% - 96px);margin:-36px auto 0;padding:0;position:relative}.stats div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px;text-align:center;box-shadow:0 12px 28px #0e1c331a;color:var(--muted);font-size:13px}.stats .num{display:block;color:var(--head);font-size:26px}
 main>section{padding-top:44px}h2{display:flex;align-items:center;gap:16px;font-size:28px;margin:0 0 20px}h2:after{content:"";flex:1;height:1px;background:var(--line)}
@@ -477,6 +490,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
     <p><button type="submit" class="btn" id="saveBoardBtn">Save executive board</button></p>
     <div class="meta" id="boardAdminStatus" role="status"></div>
   </form>
+
+  <section class="panel top-liked-panel" id="topLikedPanel" aria-labelledby="topLikedHeading">
+    <div class="section-bar">
+      <h2 id="topLikedHeading" style="margin:0;flex:1">Most liked posts</h2>
+      <span class="meta" id="topLikedUpdated">Live</span>
+    </div>
+    <div id="topLikedContent" aria-live="polite">
+      <p class="meta">Waiting for post and like data…</p>
+    </div>
+  </section>
+
   <div class="section-bar" style="margin-top:34px"><h2 id="formTitle" style="margin:0;flex:1">Create a post</h2><a href="#home" class="btn alt back-home" data-i18n="backHome">Back to Home</a></div>
   <form class="panel" id="form"><div class="fields">
     <label>Title<input id="title" required maxlength="120"></label>
@@ -1298,8 +1322,45 @@ $('boardAdminForm').onsubmit = async e => {
   btn.disabled = false;
 };
 
+function renderTopLikedPosts() {
+  const host = $('topLikedContent');
+  if (!host) return;
+  const ranked = [...items].map(post => ({ post, likes: getLikesCount(post) }))
+    .sort((a, b) => b.likes - a.likes || (Number(b.post.created) || 0) - (Number(a.post.created) || 0));
+  const top = ranked[0];
+  if (!top) {
+    host.innerHTML = '<p class="meta">No published posts yet.</p>';
+    return;
+  }
+  const countLabel = currentLang === 'ar' ? 'إعجاب' : 'likes';
+  const titleLabel = currentLang === 'ar' ? 'أعلى منشور' : 'Top post';
+  const noLikes = currentLang === 'ar' ? 'لا توجد إعجابات حتى الآن' : 'No likes yet';
+  const listLabel = currentLang === 'ar' ? 'الترتيب' : 'Top 5 ranking';
+  host.innerHTML = `
+    <div class="top-liked-feature">
+      <div class="top-liked-crown" aria-hidden="true">♛</div>
+      <div class="top-liked-main">
+        <small>${titleLabel}</small>
+        <strong>${esc(top.post.title || '(Untitled post)')}</strong>
+        <small>${esc(top.post.category || '')}</small>
+      </div>
+      <div class="top-liked-count">${top.likes} <small>${countLabel}</small></div>
+    </div>
+    ${top.likes === 0 ? `<p class="meta">${noLikes}</p>` : ''}
+    <div class="meta" style="margin:14px 0 8px">${listLabel}</div>
+    <div class="top-liked-list">
+      ${ranked.slice(0, 5).map((entry, index) => `
+        <div class="top-liked-row">
+          <span class="top-liked-rank">${index + 1}</span>
+          <span class="top-liked-row-title">${esc(entry.post.title || '(Untitled post)')}</span>
+          <span class="top-liked-row-count">${entry.likes} ♥</span>
+        </div>`).join('')}
+    </div>`;
+}
+
 function render() {
   renderBoard();
+  renderTopLikedPosts();
   const all = getSortedPosts(sortMode);
   const achList = getSortedPosts('newest').filter(x => x.category === 'Achievement');
   const honourList = getSortedPosts('newest').filter(x => x.category === 'Honour');
