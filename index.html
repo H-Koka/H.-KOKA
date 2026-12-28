@@ -847,6 +847,85 @@ main>section:not(:first-child):before{content:"𓋹";top:25px;inset-inline-end:8
   .egypt-showcase{flex-basis:min(40vw,160px);width:min(40vw,160px)}
 }
 
+
+
+/* === Pharaoh Signature Layer · Premium visual polish === */
+:root{--su-gold-glow:rgba(200,166,93,.24);--su-gold-line:rgba(200,166,93,.62)}
+body{background-image:radial-gradient(ellipse at 8% 18%,rgba(200,166,93,.055),transparent 32%),radial-gradient(ellipse at 92% 48%,rgba(31,65,108,.055),transparent 34%)}
+.top{
+  border:1px solid rgba(200,166,93,.32);
+  border-bottom:4px solid var(--gold);
+  box-shadow:0 24px 70px rgba(7,17,33,.18),inset 0 1px rgba(255,255,255,.09);
+  background-size:160% 160%;
+  animation:suHeroAtmosphere 18s ease-in-out infinite alternate;
+}
+@keyframes suHeroAtmosphere{0%{background-position:0% 45%}100%{background-position:100% 55%}}
+.top:before{
+  content:"𓂀  𓆣  𓋹  𓇳";
+  position:absolute;z-index:1;inset-inline-end:26px;top:20px;
+  color:rgba(231,198,128,.13);font:700 25px/1 Georgia,serif;
+  letter-spacing:.28em;pointer-events:none;white-space:nowrap;
+  text-shadow:0 0 24px rgba(200,166,93,.12)
+}
+.top:after{border-color:rgba(231,198,128,.35);box-shadow:0 0 0 28px rgba(200,166,93,.055),0 0 0 58px rgba(200,166,93,.035),0 0 55px rgba(200,166,93,.08)}
+.hero-kicker{letter-spacing:.22em;text-shadow:0 0 18px rgba(200,166,93,.3)}
+.hero-kicker:after{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-heading-row h1{text-shadow:0 8px 30px rgba(0,0,0,.2)}
+.egypt-showcase{
+  border:1px solid rgba(231,198,128,.72);
+  box-shadow:0 20px 52px rgba(0,0,0,.34),0 0 0 5px rgba(200,166,93,.055),inset 0 1px rgba(255,255,255,.18);
+  transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s ease
+}
+.egypt-showcase:hover{transform:translateY(-5px) rotate(.35deg);box-shadow:0 28px 64px rgba(0,0,0,.4),0 0 0 7px rgba(200,166,93,.09),0 0 36px rgba(200,166,93,.16)}
+.egypt-showcase:after{content:"";position:absolute;inset:9px;border:1px solid rgba(231,198,128,.25);border-radius:13px;pointer-events:none;z-index:3}
+main.in>section{position:relative}
+main.in>section>h2{position:relative;display:inline-block;padding-bottom:13px}
+main.in>section>h2:after{
+  content:"";position:absolute;inset-inline-start:0;bottom:0;width:74%;height:2px;
+  background:linear-gradient(90deg,var(--gold),rgba(200,166,93,0));
+  box-shadow:0 0 13px rgba(200,166,93,.25)
+}
+main.in>section>h2:before{
+  content:"✦";position:absolute;inset-inline-end:-24px;top:0;
+  color:var(--gold);font:14px/1 Georgia,serif;opacity:.8
+}
+.journey-item,.member-card,.list .card,.gallery img,.panel{
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease
+}
+.journey-item,.member-card,.list .card,.panel{
+  box-shadow:0 8px 24px rgba(8,22,42,.045)
+}
+.journey-item:hover,.member-card:hover,.list .card:hover,.panel:hover{
+  transform:translateY(-5px);
+  border-color:rgba(200,166,93,.72);
+  box-shadow:0 18px 38px rgba(8,22,42,.12),0 0 0 1px rgba(200,166,93,.12)
+}
+.journey-item:after,.member-card:after,.list .card:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 20%,rgba(200,166,93,.075) 48%,transparent 72%);
+  opacity:0;transition:opacity .3s ease
+}
+.journey-item:hover:after,.member-card:hover:after,.list .card:hover:after{opacity:1}
+.btn,.auth-btn,.aside-action,.mobile-board-controls button{
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease
+}
+.btn:hover,.auth-btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(200,166,93,.2)}
+#creatorWatermark .creator-mark{box-shadow:0 0 0 3px rgba(200,166,93,.11),0 0 22px rgba(200,166,93,.18)}
+footer{position:relative;overflow:hidden}
+footer:before{content:"𓋹  ✦  𓂀  ✦  𓋹";display:block;color:var(--gold);opacity:.52;letter-spacing:.55em;font-size:13px;margin:0 auto 10px}
+@media(hover:none){
+  .journey-item:hover,.member-card:hover,.list .card:hover,.panel:hover,.egypt-showcase:hover{transform:none}
+}
+@media(max-width:600px){
+  .top{box-shadow:0 14px 38px rgba(7,17,33,.2)}
+  .top:before{font-size:17px;inset-inline-end:14px;top:14px;letter-spacing:.16em}
+  main.in>section>h2:before{inset-inline-end:-18px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .top{animation:none}
+  .journey-item,.member-card,.list .card,.panel,.egypt-showcase,.btn,.auth-btn{transition:none}
+  .egypt-showcase:before{animation:none}
+}
 </style>
 </head>
 <body>
