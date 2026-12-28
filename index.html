@@ -1838,7 +1838,7 @@ $('saveHeroGalleryBtn').addEventListener('click', async () => {
   const btn = $('saveHeroGalleryBtn'), status = $('heroGalleryAdminStatus');
   const cleaned = heroGallery.map((item, i) => {
     const src = String(item.src || '').trim();
-    if (src && !/^https?:\\/\\//i.test(src)) throw new Error(`رابط الصورة رقم ${i+1} لازم يبدأ بـ https://`);
+    if (src && !(src.toLowerCase().startsWith("https://") || src.toLowerCase().startsWith("http://"))) { status.textContent = `رابط الصورة رقم ${i+1} لازم يبدأ بـ https://`; showToast(status.textContent, "error"); return; }
     return { title:String(item.title || '').trim().slice(0,90), subtitle:String(item.subtitle || '').trim().slice(0,120), src, fit:item.fit === 'cover' ? 'cover' : 'contain', position:String(item.position || 'center').trim().slice(0,40) };
   });
   if (cleaned.some(x => !x.src)) { status.textContent = 'لازم تحط رابط صورة لكل شخصية.'; showToast(status.textContent, 'error'); return; }
