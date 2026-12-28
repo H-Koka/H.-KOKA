@@ -511,6 +511,45 @@ button:disabled{cursor:wait;opacity:.68}
 }
 @media(prefers-reduced-motion:reduce){.top:before,.top:after{animation:none!important}}
 
+
+/* ===== CINEMATIC CONTROL DECK / EXPERIENCE 3.0 ===== */
+:root{--su-glow:rgba(200,166,93,.22);--su-ease:cubic-bezier(.2,.8,.2,1)}
+body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),transparent 30%),radial-gradient(ellipse at 92% 38%,rgba(33,63,105,.08),transparent 34%)}
+.top{isolation:isolate;box-shadow:0 28px 70px rgba(9,20,38,.22),inset 0 1px #ffffff22}
+.top:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0b 48%,transparent 72%);transform:translateX(-100%);animation:suHeroSweep 9s ease-in-out infinite}
+@keyframes suHeroSweep{0%,62%{transform:translateX(-100%)}88%,100%{transform:translateX(100%)}}
+.top:after{border-color:#c8a65d66;box-shadow:0 0 0 28px #c8a65d0d,0 0 0 58px #c8a65d08,0 0 60px #c8a65d16}
+.card,.member-card,.journey-item,.stats div,.top-liked-feature{transition:transform .28s var(--su-ease),box-shadow .28s var(--su-ease),border-color .28s var(--su-ease)}
+.card:hover,.member-card:hover,.journey-item:hover{transform:translateY(-5px);box-shadow:0 22px 46px #0e1c3324}
+.btn,.chips button,.theme-switch,.menu-toggle{transition:transform .2s var(--su-ease),box-shadow .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px #c8a65d40}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c8a65d88;outline-offset:3px}
+#commandDeckTrigger{position:fixed;z-index:24;inset-inline-end:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid #c8a65d99;border-radius:999px;background:linear-gradient(135deg,#172e50,#091526);color:#f5dfad;font:800 12px Manrope,Arial,sans-serif;letter-spacing:.04em;box-shadow:0 12px 34px #07111f55;cursor:pointer}
+#commandDeckTrigger .deck-orb{width:9px;height:9px;border-radius:50%;background:#e6c477;box-shadow:0 0 0 5px #c8a65d20,0 0 16px #e6c477;animation:deckPulse 2s ease-in-out infinite}
+@keyframes deckPulse{50%{box-shadow:0 0 0 9px #c8a65d08,0 0 22px #e6c477}}
+#commandDeck{position:fixed;inset:0;z-index:90;display:grid;place-items:start center;padding: min(15vh,120px) 18px 24px;background:#07111dcc;backdrop-filter:blur(12px)}
+#commandDeck[hidden]{display:none}
+.deck-panel{width:min(620px,100%);overflow:hidden;border:1px solid #c8a65d88;border-radius:20px;background:linear-gradient(145deg,#172b49,#0b1628 72%);color:#f4f0e7;box-shadow:0 32px 100px #0009;animation:suDialogEnter .22s var(--su-ease) both}
+.deck-head{padding:22px 24px 16px;border-bottom:1px solid #ffffff1a}
+.deck-eyebrow{color:#d8bb7c;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.deck-head h2{margin:7px 0 4px;color:#fff;font:800 25px/1.2 Fraunces,Georgia,serif}
+.deck-head h2:after{display:none}
+.deck-head p{margin:0;color:#aebbd0;font-size:12px}
+.deck-search{width:calc(100% - 32px);margin:16px;padding:13px 15px;border:1px solid #ffffff28;border-radius:11px;background:#ffffff0d;color:#fff;font:inherit}
+.deck-search::placeholder{color:#aebbd0}
+.deck-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 18px}
+.deck-item{display:flex;align-items:center;gap:12px;min-height:58px;padding:11px 13px;border:1px solid #ffffff1b;border-radius:11px;background:#ffffff09;color:#f4f0e7;text-align:start;cursor:pointer;font:700 12px Manrope,Arial,sans-serif}
+.deck-item:hover{border-color:#c8a65d99;background:#c8a65d16;transform:translateY(-1px)}
+.deck-icon{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:9px;background:#c8a65d1c;color:#e6c477;font-size:16px}
+.deck-item small{display:block;color:#9eacc1;font-size:10px;font-weight:500;margin-top:2px}
+.deck-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid #ffffff17;color:#9eacc1;font-size:10px}
+.deck-foot kbd{padding:3px 6px;border:1px solid #ffffff35;border-radius:5px;color:#e6c477}
+.deck-empty{grid-column:1/-1;padding:18px;color:#aebbd0;text-align:center;font-size:13px}
+.su-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s var(--su-ease),transform .65s var(--su-ease)}
+.su-reveal.su-visible{opacity:1;transform:translateY(0)}
+@media(max-width:560px){#commandDeckTrigger{inset-inline-end:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:10px 13px}.deck-items{grid-template-columns:1fr}.deck-head{padding:18px 18px 12px}.deck-head h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.top:before,#commandDeckTrigger .deck-orb{animation:none}.su-reveal{opacity:1;transform:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -2385,6 +2424,52 @@ setInterval(() => { if (!location.hash.startsWith('#post=')) render(); }, 30000)
     }
   });
   update();
+})();
+
+
+// Command Deck: keyboard-first navigation without native form submission.
+(() => {
+  const deck = $('commandDeck');
+  const trigger = $('commandDeckTrigger');
+  const search = $('deckSearch');
+  const items = $('deckItems');
+  if (!deck || !trigger || !search || !items) return;
+  const open = () => { deck.hidden = false; search.value = ''; filter(''); search.focus(); };
+  const close = () => { deck.hidden = true; trigger.focus(); };
+  const filter = value => {
+    const q = value.trim().toLowerCase();
+    let shown = 0;
+    items.querySelectorAll('[data-command]').forEach(button => {
+      const match = button.textContent.toLowerCase().includes(q);
+      button.hidden = !match;
+      if (match) shown++;
+    });
+    let empty = items.querySelector('.deck-empty');
+    if (!shown && !empty) { empty = document.createElement('div'); empty.className = 'deck-empty'; empty.textContent = 'No matching command.'; items.append(empty); }
+    if (shown && empty) empty.remove();
+  };
+  trigger.addEventListener('click', open);
+  search.addEventListener('input', () => filter(search.value));
+  deck.addEventListener('click', event => { if (event.target === deck) close(); });
+  deck.addEventListener('click', event => {
+    const button = event.target.closest('[data-command]');
+    if (!button) return;
+    const command = button.dataset.command;
+    close();
+    if (['home','activities','achievements','board','gallery'].includes(command)) location.hash = command;
+    else if (command === 'search') { location.hash = 'home'; $('searchBox').focus(); $('searchBox').scrollIntoView({behavior:'smooth',block:'center'}); }
+    else if (command === 'theme') $('themeSwitch').click();
+    else if (command === 'top') window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+  document.addEventListener('keydown', event => {
+    const typing = event.target && (event.target.matches('input,textarea,select') || event.target.isContentEditable);
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); deck.hidden ? open() : close(); }
+    else if (event.key === 'Escape' && !deck.hidden) close();
+  });
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('su-visible'); observer.unobserve(entry.target); } });
+  }, {threshold:.08,rootMargin:'0px 0px -35px 0px'}) : null;
+  if (observer) document.querySelectorAll('main>section,.journey-item,.member-card,.top-liked-panel').forEach(el => { el.classList.add('su-reveal'); observer.observe(el); });
 })();
 
 applyLang(currentLang);
