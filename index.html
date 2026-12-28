@@ -2439,6 +2439,42 @@ html[dir="rtl"] main > section > h2:after{
   main > section > h2:before{box-shadow:none}
 }
 
+
+/* PHARAONIC CARD BACKDROP — subtle engraved texture, no layout or role changes */
+.member-card,.journey-item,.list .card,.panel{
+  background-image:
+    radial-gradient(circle at 100% 0%,rgba(200,166,93,.095),transparent 34%),
+    radial-gradient(circle at 0% 100%,rgba(200,166,93,.055),transparent 30%),
+    repeating-linear-gradient(135deg,transparent 0 23px,rgba(200,166,93,.018) 24px,transparent 25px);
+}
+.member-card{
+  background-color:var(--card);
+}
+.journey-item,.list .card,.panel{
+  background-color:var(--card);
+}
+.member-card:after,.journey-item:after,.list .card:after,.panel:after{
+  content:"𓋹  ·  𓇳";
+  position:absolute;
+  inset-inline-end:14px;
+  bottom:9px;
+  color:rgba(200,166,93,.13);
+  font:14px/1 Georgia,serif;
+  letter-spacing:.18em;
+  pointer-events:none;
+  user-select:none;
+}
+@media(max-width:600px){
+  .member-card:after,.journey-item:after,.list .card:after,.panel:after{
+    font-size:12px;
+    inset-inline-end:10px;
+    bottom:7px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .member-card,.journey-item,.list .card,.panel{background-attachment:scroll}
+}
+
 </style>
 </head>
 <body>
