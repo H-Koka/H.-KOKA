@@ -575,25 +575,28 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 .hero-heading-row h1{flex:1;min-width:0;margin:0;font-size:clamp(38px,5.4vw,68px);line-height:1.08}
 .egypt-showcase{position:relative;flex:0 0 min(42%,390px);height:250px;overflow:hidden;border:1px solid rgba(216,182,111,.48);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(5,16,30,.72));box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12)}
 .egypt-showcase:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(238,211,151,.12) 48%,transparent 70%);transform:translateX(-100%);animation:legendSweep 7s ease-in-out infinite}
-.egypt-scene{position:absolute;inset:0;display:grid;place-items:center;margin:0;opacity:0;animation:legendShow 28s infinite}
-.egypt-scene:nth-child(1){animation-delay:0s}.egypt-scene:nth-child(2){animation-delay:-4s}.egypt-scene:nth-child(3){animation-delay:-8s}.egypt-scene:nth-child(4){animation-delay:-12s}.egypt-scene:nth-child(5){animation-delay:-16s}.egypt-scene:nth-child(6){animation-delay:-20s}.egypt-scene:nth-child(7){animation-delay:-24s}
-.egypt-scene img{width:100%;height:100%;object-fit:cover;object-position:center;padding:0;background:#101b2b}
-.egypt-scene:nth-child(1) img{object-position:center 54%}
-.egypt-scene:nth-child(2) img{width:auto;max-width:100%;object-fit:contain;object-position:center 12%;padding:8px 16px 42px;background:radial-gradient(ellipse at center,rgba(216,182,111,.18),transparent 72%)}
-.egypt-scene:nth-child(3) img{object-position:center 38%}
-.egypt-scene:nth-child(4) img{object-position:center 18%}
-.egypt-scene:nth-child(5) img{object-fit:contain;padding:12px 18px 42px;background:radial-gradient(ellipse at center,rgba(216,182,111,.18),transparent 72%)}
-.egypt-scene:nth-child(6) img{object-position:center 28%}
-.egypt-scene:nth-child(7) img{object-fit:cover;object-position:center 30%;padding:0;background:#241a18}
-.egypt-scene figcaption{position:absolute;bottom:12px;left:8px;right:8px;text-align:center;color:#f7e7c3;font:800 14px/1.2 Manrope,Arial,sans-serif;text-shadow:0 2px 12px #000;letter-spacing:.04em}
+.egypt-scene{position:absolute;inset:0;display:grid;place-items:center;margin:0;opacity:0;animation:legendShow 40s infinite}
+ .egypt-scene:nth-child(1){animation-delay:0s}.egypt-scene:nth-child(2){animation-delay:-4s}.egypt-scene:nth-child(3){animation-delay:-8s}.egypt-scene:nth-child(4){animation-delay:-12s}.egypt-scene:nth-child(5){animation-delay:-16s}.egypt-scene:nth-child(6){animation-delay:-20s}.egypt-scene:nth-child(7){animation-delay:-24s}.egypt-scene:nth-child(8){animation-delay:-28s}.egypt-scene:nth-child(9){animation-delay:-32s}.egypt-scene:nth-child(10){animation-delay:-36s}
+ .egypt-scene img{width:100%;height:100%;object-fit:cover;object-position:center;padding:0;background:#101b2b}
+ .egypt-scene:nth-child(1) img{object-position:center 54%}
+ .egypt-scene:nth-child(2) img{object-position:center 30%}
+ .egypt-scene:nth-child(3) img{object-position:center 38%}
+ .egypt-scene:nth-child(4) img{object-position:center 30%}
+ .egypt-scene:nth-child(5) img{object-position:center 35%}
+ .egypt-scene:nth-child(6) img{object-position:center 35%}
+ .egypt-scene:nth-child(7) img{object-position:center 35%}
+ .egypt-scene:nth-child(8) img{object-position:center 32%}
+ .egypt-scene:nth-child(9) img{object-position:center 30%}
+ .egypt-scene:nth-child(10) img{object-position:center 30%}
+ .egypt-scene figcaption{position:absolute;bottom:12px;left:8px;right:8px;text-align:center;color:#f7e7c3;font:800 14px/1.2 Manrope,Arial,sans-serif;text-shadow:0 2px 12px #000;letter-spacing:.04em}
 .egypt-scene figcaption small{display:block;margin-top:4px;color:#d8b66f;font:700 9px/1.2 Manrope,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .egypt-progress{position:absolute;z-index:3;bottom:0;left:0;right:0;height:3px;background:#d8b66f30;overflow:hidden}
-.egypt-progress:after{content:"";display:block;height:100%;width:14.285%;background:#e5c780;box-shadow:0 0 10px #e5c780;animation:legendProgress 28s linear infinite}
+.egypt-progress:after{content:"";display:block;height:100%;width:10%;background:#e5c780;box-shadow:0 0 10px #e5c780;animation:legendProgress 40s linear infinite}
 @keyframes legendShow{0%,1%{opacity:0;transform:translateY(10px) scale(.985)}2%,10%{opacity:1;transform:translateY(0) scale(1)}11%,100%{opacity:0;transform:translateY(-7px) scale(1.01)}}
 @keyframes legendProgress{to{transform:translateX(400%)}}
 @keyframes legendSweep{0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
-@media(max-width:760px){.hero-heading-row{gap:16px}.hero-heading-row h1{font-size:clamp(30px,6vw,46px)}.egypt-showcase{flex-basis:42%;height:210px;border-radius:16px}.egypt-scene img{padding:0}.egypt-scene:nth-child(2) img,.egypt-scene:nth-child(5) img{padding:8px 8px 38px}.egypt-scene figcaption{font-size:12px;bottom:10px}}
-@media(max-width:520px){.top{padding:34px 20px 64px}.hero-heading-row{align-items:center;gap:10px}.hero-heading-row h1{font-size:clamp(25px,7vw,34px);flex:1}.egypt-showcase{flex-basis:43%;height:174px;border-radius:13px}.egypt-scene img{padding:0}.egypt-scene:nth-child(2) img,.egypt-scene:nth-child(5) img{padding:6px 5px 36px}.egypt-scene figcaption{font-size:10px}.egypt-scene figcaption small{font-size:7px}}
+@media(max-width:760px){.hero-heading-row{gap:16px}.hero-heading-row h1{font-size:clamp(30px,6vw,46px)}.egypt-showcase{flex-basis:42%;height:210px;border-radius:16px}.egypt-scene img{padding:0}.egypt-scene figcaption{font-size:12px;bottom:10px}}
+@media(max-width:520px){.top{padding:34px 20px 64px}.hero-heading-row{align-items:center;gap:10px}.hero-heading-row h1{font-size:clamp(25px,7vw,34px);flex:1}.egypt-showcase{flex-basis:43%;height:174px;border-radius:13px}.egypt-scene img{padding:0}.egypt-scene figcaption{font-size:10px}.egypt-scene figcaption small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.egypt-scene,.egypt-progress:after,.egypt-showcase:before{animation:none}.egypt-scene:first-child{opacity:1}.egypt-scene:not(:first-child){opacity:0}}
 
 </style>
@@ -677,8 +680,20 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
         <figcaption>Ramesses II <small>The Great Pharaoh</small></figcaption>
       </figure>
       <figure class="egypt-scene">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Bust_of_Cleopatra_VII_-_Altes_Museum_-_Berlin_-_Germany_2017.jpg" alt="Marble bust of Cleopatra VII" loading="lazy" decoding="async">
-        <figcaption>Cleopatra VII <small>Queen of Egypt</small></figcaption>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Magdi_Yacoub_(cropped).JPG?width=1000" alt="Professor Sir Magdi Yacoub" loading="lazy" decoding="async">
+        <figcaption>Dr. Magdi Yacoub <small>Cardiac Surgeon · Egypt</small></figcaption>
+      </figure>
+      <figure class="egypt-scene">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hany_Elnazer.jpg?width=1000" alt="Dr. Hany El-Nazer" loading="lazy" decoding="async">
+        <figcaption>Dr. Hany El-Nazer <small>Medicine &amp; Research · Egypt</small></figcaption>
+      </figure>
+      <figure class="egypt-scene">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ahmed_Zewail_(2010)_(cropped).jpg?width=1000" alt="Dr. Ahmed Zewail" loading="lazy" decoding="async">
+        <figcaption>Ahmed Zewail <small>Nobel Laureate · Chemistry</small></figcaption>
+      </figure>
+      <figure class="egypt-scene">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2023_m._pasaulio_šiuolaikinės_penkiakovės_čempionatas_20230826_161544_Ahmed_Elgendy.jpg?width=1000" alt="Olympic champion Ahmed El-Gendy" loading="lazy" decoding="async">
+        <figcaption>Ahmed El-Gendy <small>Olympic Champion · Modern Pentathlon</small></figcaption>
       </figure>
       <div class="egypt-progress" aria-hidden="true"></div>
     </div>
