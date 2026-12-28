@@ -373,6 +373,8 @@ html{scroll-padding-top:88px}
 body{background:radial-gradient(ellipse at 12% 0%,rgba(215,182,111,.09),transparent 30%),var(--paper);letter-spacing:-.012em}
 .topbar{min-height:76px;padding:12px clamp(16px,4vw,64px);background:rgba(8,22,41,.94);border-bottom:1px solid rgba(215,182,111,.42);box-shadow:0 8px 30px rgba(4,12,24,.12);backdrop-filter:blur(18px)}
 .topbar b{font-size:clamp(15px,1.4vw,19px);letter-spacing:-.025em}
+.dashboard-shortcut{text-decoration:none;white-space:nowrap;color:var(--gold);border-color:rgba(215,182,111,.5)}
+.dashboard-shortcut:hover{background:rgba(215,182,111,.14);border-color:var(--gold)}
 .menu-toggle{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.08)}
 .theme-switch{padding:6px 10px;border-radius:14px}
 aside{width:292px;padding:30px 22px 24px;background:radial-gradient(circle at 10% 0%,rgba(215,182,111,.13),transparent 32%),linear-gradient(165deg,#102744,#071326 72%);border-inline-end:1px solid rgba(215,182,111,.48)}
@@ -2413,6 +2415,7 @@ main.in>section>h2:after{background:linear-gradient(90deg,#c8a65d55,var(--line) 
   <span class="creator-mark" aria-hidden="true">HK</span>
   <span class="creator-copy"><span class="creator-label">Designed &amp; Developed by</span><span class="creator-name">H. Koka</span></span>
 </a>
+  <a class="theme-switch dashboard-shortcut" id="adminDashboardShortcut" href="./admin-dashboard.html" data-i18n="adminDashboard" hidden>Admin Dashboard</a>
   <button type="button" class="theme-switch" id="langBtn" aria-label="Switch language">Language: EN</button>
   <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
     <span class="theme-label" id="themeLabel">Light</span>
@@ -4069,6 +4072,7 @@ onAuthStateChanged(auth, user => {
 
   $('admin').hidden = true;
   $('adminLink').hidden = !admin;
+  $('adminDashboardShortcut').hidden = !admin;
   $('loginOpenBtn').hidden = admin;
   $('logoutBtn').hidden = !admin;
   if (admin) renderBoardAdminForm();
