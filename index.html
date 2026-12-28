@@ -441,6 +441,52 @@ footer{margin-top:70px;padding:42px 24px;background:linear-gradient(125deg,#0714
 }
 @media(prefers-reduced-motion:reduce){.journey-item,.member-card,.card,.btn{transition:none!important}}
 
+
+/* ===== CINEMATIC EDITION · 28 DEC 2026 ===== */
+:root{--gold:#dfbf79;--gold-hi:#f5e4b8}
+body{background-image:radial-gradient(ellipse at 88% 18%,rgba(215,182,111,.075),transparent 26%),radial-gradient(ellipse at 5% 48%,rgba(55,103,158,.055),transparent 28%),linear-gradient(180deg,transparent,var(--paper))}
+.topbar{position:sticky;isolation:isolate}
+.topbar:after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7;pointer-events:none}
+.top{overflow:hidden;isolation:isolate}
+.top:before{animation:suGridDrift 28s linear infinite}
+@keyframes suGridDrift{from{background-position:0 0,0 0}to{background-position:42px 42px,-42px -42px}}
+.top:after{animation:suHeroOrbit 18s ease-in-out infinite alternate}
+@keyframes suHeroOrbit{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-18px,-12px,0) rotate(9deg)}}
+.hero-kicker{box-shadow:inset 0 1px rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.12)}
+.top h1{text-wrap:balance;text-shadow:0 8px 36px rgba(0,0,0,.18)}
+.stats div{position:relative;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
+.stats div:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(215,182,111,.12),transparent 70%);transform:translateX(-120%);transition:transform .65s}
+.stats div:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 22px 50px rgba(9,22,41,.14)}
+.stats div:hover:after{transform:translateX(120%)}
+.card{position:relative;isolation:isolate;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s}
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid transparent;background:linear-gradient(130deg,rgba(215,182,111,.34),transparent 28%,transparent 72%,rgba(215,182,111,.18)) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;pointer-events:none;transition:opacity .25s}
+.card:hover:after{opacity:1}
+.card-media{background:linear-gradient(135deg,#0b172b,#1c3554)}
+.card-media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,12,24,.22),transparent 48%);pointer-events:none}
+.body{min-width:0}
+.card-actions .like-btn{min-height:38px;padding-inline:16px}
+.like-btn{touch-action:manipulation;user-select:none}
+.like-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.like-btn.liked{box-shadow:0 5px 18px rgba(200,166,93,.28)}
+.view-video-wrap{contain:layout paint}
+dialog#viewModal{overscroll-behavior:contain;scrollbar-gutter:stable}
+dialog#viewModal .view-body{background:linear-gradient(180deg,var(--card),var(--paper))}
+dialog#viewModal .view-top{position:sticky;top:0;z-index:3;padding:4px 0;background:linear-gradient(var(--card) 75%,transparent)}
+.view-video-wrap{contain:content}
+.view-video-wrap iframe,.view-video-wrap video{touch-action:pan-y}
+button:disabled{cursor:wait;opacity:.68}
+@media(max-width:760px){
+  dialog#viewModal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border-inline:0;padding:0}
+  dialog#viewModal .view-img{max-height:34dvh}
+  dialog#viewModal .view-body{padding:14px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+  dialog#viewModal .view-body h3{font-size:22px}
+  dialog#viewModal .view-video-wrap{width:100%;margin:4px 0 14px;border-width:3px}
+  dialog#viewModal .view-footer{align-items:flex-start}
+  dialog#viewModal .post-nav{width:100%;justify-content:space-between}
+  dialog#viewModal .post-nav button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){.top:before,.top:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -2106,6 +2152,39 @@ $('form').onreset = () => {
   $('save').textContent = 'Publish post';
   $('status').textContent = '';
 };
+
+// Capture critical media actions before any surrounding card/form handler can navigate.
+document.addEventListener('click', e => {
+  const likeButton = e.target.closest?.('[data-like]');
+  if (likeButton) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    toggleLike(likeButton.dataset.like);
+    return;
+  }
+
+  const videoLink = e.target.closest?.('#viewVideo');
+  if (videoLink) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const url = modalVideos[modalVideoIdx];
+    const embed = getEmbedVideoUrl(url);
+    if (embed) {
+      playVideoAtIndex(modalVideoIdx, true);
+    } else if (url) {
+      const opened = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!opened) showToast(currentLang === 'ar' ? 'اسمح بفتح الفيديو في علامة تبويب جديدة' : 'Allow the video to open in a new tab', 'error');
+    }
+    return;
+  }
+
+  const opener = e.target.closest?.('[data-open]');
+  if (opener && !e.target.closest('button,a,[data-like]')) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openItem(opener.dataset.open, Number(opener.dataset.idx || 0));
+  }
+}, true);
 
 document.addEventListener('click', async e => {
   const clearMemberPhoto = e.target.closest('[data-clear-board-photo]');
