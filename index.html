@@ -1964,6 +1964,29 @@ footer:before {
   .stats > div,.btn:after,.alt:after,#creatorWatermark { transition:none!important; }
 }
 
+
+/* Royal experience pack: subtle particles, seals, cursor and transitions */
+@keyframes suGoldDrift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-22px,0)}100%{transform:translate3d(-12px,14px,0)}}
+.royal-particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 12% 22%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 76% 18%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 42% 72%,#d8b76b 0 1.2px,transparent 2px),radial-gradient(circle at 88% 82%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 22% 88%,#d8b76b 0 1px,transparent 2px);background-size:230px 210px,310px 280px,270px 240px,360px 300px,290px 260px;animation:suGoldDrift 24s ease-in-out infinite alternate}
+main.in>section h2:before{content:"𓂀";display:inline-grid;place-items:center;color:var(--gold);font:20px/1 Georgia,serif;text-shadow:0 0 12px #c8a65d66;flex:0 0 auto}
+.royal-page-transition main.in>section:not(.off){animation:suPageEnter .34s cubic-bezier(.2,.8,.2,1) both}
+#suRoyalCursor{position:fixed;left:0;top:0;width:18px;height:18px;border:1px solid #d8b76b;border-radius:50%;pointer-events:none;z-index:99990;transform:translate(-50%,-50%);opacity:0;box-shadow:0 0 13px #c8a65d66;transition:width .16s,height .16s,opacity .2s}
+#suRoyalCursor:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#d8b76b}
+body.su-cursor-active #suRoyalCursor{opacity:.8}
+body.su-cursor-active:has(a:hover,button:hover,[data-open]:hover) #suRoyalCursor{width:28px;height:28px}
+#suSoundToggle{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid #c8a65d;background:linear-gradient(145deg,#14294a,#081323);color:#e7c77e;box-shadow:0 8px 22px #0004;cursor:pointer;font-size:17px}
+#suSoundToggle[aria-pressed="true"]{background:linear-gradient(145deg,#c8a65d,#f2dfa8);color:#142238}
+#suGalleryLightbox{max-width:min(94vw,1100px);width:94vw;max-height:92vh;padding:12px;background:#091426;border:1px solid #c8a65d;overflow:hidden}
+#suGalleryLightbox::backdrop{background:#030914e8;backdrop-filter:blur(9px)}
+.su-lightbox-frame{height:min(76vh,780px);display:grid;place-items:center;position:relative}
+#suGalleryImage{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.su-lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px 2px;color:#f2dfb0}
+.su-lightbox-bar button{border:1px solid #c8a65d;background:#14294a;color:#f2dfb0;border-radius:999px;padding:7px 13px;cursor:pointer}
+#photos.gallery img{cursor:zoom-in;transition:transform .25s,filter .25s}
+#photos.gallery img:hover{transform:translateY(-4px) scale(1.015);filter:brightness(1.08)}
+@media(pointer:coarse),(max-width:700px){#suRoyalCursor{display:none}}
+@media(prefers-reduced-motion:reduce){.royal-particles{animation:none}#suRoyalCursor{display:none}.royal-page-transition main.in>section:not(.off){animation:none}}
+
 /* Royal website loading screen */
 @keyframes suLoaderHalo{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes suLoaderPulse{0%,100%{transform:scale(.96);opacity:.72}50%{transform:scale(1.04);opacity:1}}
@@ -2243,6 +2266,15 @@ body.su-loading{overflow:hidden}
 </footer>
 
 <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+
+
+<div class="royal-particles" aria-hidden="true"></div>
+<div id="suRoyalCursor" aria-hidden="true"></div>
+<button type="button" id="suSoundToggle" aria-label="Enable sound effects" aria-pressed="false" title="Sound effects off">♪</button>
+<dialog id="suGalleryLightbox" aria-label="Photo gallery viewer">
+  <div class="su-lightbox-frame"><img id="suGalleryImage" alt=""></div>
+  <div class="su-lightbox-bar"><button type="button" id="suGalleryPrev" aria-label="Previous image">←</button><span id="suGalleryCaption">Photo</span><button type="button" id="suGalleryNext" aria-label="Next image">→</button><button type="button" id="suGalleryClose" aria-label="Close gallery">✕</button></div>
+</dialog>
 
 <!-- Login Modal -->
 <dialog id="loginModal">
@@ -4079,6 +4111,80 @@ route();
     targets.forEach(function(el){ observer.observe(el); });
   } catch (error) {
     /* Visual enhancement must never interrupt the main site. */
+  }
+})();
+</script>
+
+
+<script>
+/* Royal interactions: intentionally lightweight and opt-in where appropriate. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cursor = document.getElementById('suRoyalCursor');
+  if (cursor && matchMedia('(pointer:fine)').matches && !reduce) {
+    document.body.classList.add('su-cursor-active');
+    let raf = 0, x = 0, y = 0;
+    addEventListener('mousemove', e => { x=e.clientX; y=e.clientY; if(!raf) raf=requestAnimationFrame(()=>{cursor.style.left=x+'px';cursor.style.top=y+'px';raf=0;}); }, {passive:true});
+    addEventListener('mouseleave',()=>cursor.style.opacity='0');
+    addEventListener('mouseenter',()=>cursor.style.opacity='');
+  }
+  const soundButton = document.getElementById('suSoundToggle');
+  let soundOn = localStorage.getItem('su-sound') === 'on';
+  const paintSound = () => {
+    soundButton.setAttribute('aria-pressed',String(soundOn));
+    soundButton.textContent = soundOn ? '♫' : '♪';
+    soundButton.title = soundOn ? 'Sound effects on' : 'Sound effects off';
+    soundButton.setAttribute('aria-label',soundOn ? 'Disable sound effects' : 'Enable sound effects');
+  };
+  const chime = () => {
+    if (!soundOn) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type='sine'; osc.frequency.setValueAtTime(660,ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+.09);
+      gain.gain.setValueAtTime(.0001,ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.015);
+      gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.16);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+.17);
+      osc.onended=()=>ctx.close();
+    } catch (_) {}
+  };
+  paintSound();
+  soundButton?.addEventListener('click',()=>{soundOn=!soundOn;localStorage.setItem('su-sound',soundOn?'on':'off');paintSound();if(soundOn)chime();});
+  document.addEventListener('click',e=>{if(soundOn && e.target.closest('button,.btn,nav a'))chime();},{capture:true});
+  const gallery = Array.from(document.querySelectorAll('#photos img'));
+  const lightbox = document.getElementById('suGalleryLightbox');
+  const image = document.getElementById('suGalleryImage');
+  const caption = document.getElementById('suGalleryCaption');
+  let galleryItems=[], galleryIndex=0;
+  const showPhoto = index => {
+    if(!galleryItems.length)return;
+    galleryIndex=(index+galleryItems.length)%galleryItems.length;
+    const item=galleryItems[galleryIndex]; image.src=item.src; image.alt=item.alt||'Gallery photo';
+    caption.textContent=(item.alt||'Gallery photo')+' · '+(galleryIndex+1)+' / '+galleryItems.length;
+    document.getElementById('suGalleryPrev').disabled=galleryItems.length<2;
+    document.getElementById('suGalleryNext').disabled=galleryItems.length<2;
+  };
+  document.addEventListener('click',e=>{
+    const photo=e.target.closest('#photos img');
+    if(!photo || !lightbox)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    galleryItems=Array.from(document.querySelectorAll('#photos img')).map(img=>({src:img.currentSrc||img.src,alt:img.alt}));
+    galleryIndex=galleryItems.indexOf(galleryItems.find(item=>item.src===(photo.currentSrc||photo.src)));
+    showPhoto(Math.max(0,galleryIndex));
+    if(!lightbox.open)lightbox.showModal();
+  },true);
+  document.getElementById('suGalleryPrev')?.addEventListener('click',()=>showPhoto(galleryIndex-1));
+  document.getElementById('suGalleryNext')?.addEventListener('click',()=>showPhoto(galleryIndex+1));
+  const closeGallery=()=>{if(lightbox.open)lightbox.close();image.removeAttribute('src');};
+  document.getElementById('suGalleryClose')?.addEventListener('click',closeGallery);
+  lightbox?.addEventListener('click',e=>{if(e.target===lightbox)closeGallery();});
+  lightbox?.addEventListener('close',()=>image.removeAttribute('src'));
+  lightbox?.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();showPhoto(galleryIndex+1);}if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(galleryIndex-1);}});
+  if(!reduce){
+    document.addEventListener('click',e=>{if(e.target.closest('nav a,.back-home')){document.body.classList.remove('royal-page-transition');void document.body.offsetWidth;document.body.classList.add('royal-page-transition');}});
   }
 })();
 </script>
