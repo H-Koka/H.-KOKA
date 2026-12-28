@@ -576,7 +576,11 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 .egypt-showcase:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(238,211,151,.12) 48%,transparent 70%);transform:translateX(-100%);animation:legendSweep 7s ease-in-out infinite}
 .egypt-scene{position:absolute;inset:0;display:grid;place-items:center;margin:0;opacity:0;animation:legendShow 20s infinite}
 .egypt-scene:nth-child(1){animation-delay:0s}.egypt-scene:nth-child(2){animation-delay:-5s}.egypt-scene:nth-child(3){animation-delay:-10s}.egypt-scene:nth-child(4){animation-delay:-15s}
-.egypt-scene img{width:100%;height:100%;object-fit:contain;padding:12px 12px 42px;background:radial-gradient(ellipse at center,rgba(216,182,111,.12),transparent 70%)}
+.egypt-scene img{width:100%;height:100%;object-fit:cover;object-position:center;padding:0;background:#101b2b}
+.egypt-scene:nth-child(1) img{object-position:center 54%}
+.egypt-scene:nth-child(2) img{object-fit:contain;padding:10px 12px 42px;background:radial-gradient(ellipse at center,rgba(216,182,111,.12),transparent 70%)}
+.egypt-scene:nth-child(3) img{object-position:center 38%}
+.egypt-scene:nth-child(4) img{object-position:center 24%}
 .egypt-scene figcaption{position:absolute;bottom:12px;left:8px;right:8px;text-align:center;color:#f7e7c3;font:800 14px/1.2 Manrope,Arial,sans-serif;text-shadow:0 2px 12px #000;letter-spacing:.04em}
 .egypt-scene figcaption small{display:block;margin-top:4px;color:#d8b66f;font:700 9px/1.2 Manrope,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .egypt-progress{position:absolute;z-index:3;bottom:0;left:0;right:0;height:3px;background:#d8b66f30;overflow:hidden}
@@ -584,8 +588,8 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 @keyframes legendShow{0%,3%{opacity:0;transform:translateY(10px) scale(.985)}7%,21%{opacity:1;transform:translateY(0) scale(1)}25%,100%{opacity:0;transform:translateY(-7px) scale(1.01)}}
 @keyframes legendProgress{to{transform:translateX(400%)}}
 @keyframes legendSweep{0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
-@media(max-width:760px){.hero-heading-row{gap:16px}.hero-heading-row h1{font-size:clamp(30px,6vw,46px)}.egypt-showcase{flex-basis:42%;height:210px;border-radius:16px}.egypt-scene img{padding:8px 8px 38px}.egypt-scene figcaption{font-size:12px;bottom:10px}}
-@media(max-width:520px){.top{padding:34px 20px 64px}.hero-heading-row{align-items:center;gap:10px}.hero-heading-row h1{font-size:clamp(25px,7vw,34px);flex:1}.egypt-showcase{flex-basis:43%;height:174px;border-radius:13px}.egypt-scene img{padding:6px 5px 36px}.egypt-scene figcaption{font-size:10px}.egypt-scene figcaption small{font-size:7px}}
+@media(max-width:760px){.hero-heading-row{gap:16px}.hero-heading-row h1{font-size:clamp(30px,6vw,46px)}.egypt-showcase{flex-basis:42%;height:210px;border-radius:16px}.egypt-scene img{padding:0}.egypt-scene:nth-child(2) img{padding:8px 8px 38px}.egypt-scene figcaption{font-size:12px;bottom:10px}}
+@media(max-width:520px){.top{padding:34px 20px 64px}.hero-heading-row{align-items:center;gap:10px}.hero-heading-row h1{font-size:clamp(25px,7vw,34px);flex:1}.egypt-showcase{flex-basis:43%;height:174px;border-radius:13px}.egypt-scene img{padding:0}.egypt-scene:nth-child(2) img{padding:6px 5px 36px}.egypt-scene figcaption{font-size:10px}.egypt-scene figcaption small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.egypt-scene,.egypt-progress:after,.egypt-showcase:before{animation:none}.egypt-scene:first-child{opacity:1}.egypt-scene:not(:first-child){opacity:0}}
 
 </style>
@@ -653,7 +657,7 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
         <figcaption>Queen Nefertiti <small>Ancient Egypt</small></figcaption>
       </figure>
       <figure class="egypt-scene">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mo_Salah_2018_%28cropped%29.jpg?width=700" alt="Mohamed Salah" loading="lazy" decoding="async">
+        <img src="https://cdn1.rousingthekop.com/uploads/4/2025/04/GettyImages-2209677919-1024x683.jpg" alt="Mohamed Salah" loading="lazy" decoding="async">
         <figcaption>Mohamed Salah <small>Liverpool FC</small></figcaption>
       </figure>
       <figure class="egypt-scene">
