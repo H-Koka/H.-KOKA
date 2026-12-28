@@ -1158,13 +1158,6 @@ footer:after{content:"";display:block;width:min(240px,60%);height:1px;margin:16p
     <p><button type="submit" class="btn" id="saveBoardBtn">Save executive board</button></p>
     <div class="meta" id="boardAdminStatus" role="status"></div>
   </form>
-  <section class="panel hero-gallery-admin" aria-labelledby="heroGalleryAdminTitle">
-    <div class="section-bar"><h2 id="heroGalleryAdminTitle" style="margin:0;flex:1">Hero photos · إدارة صور الواجهة</h2></div>
-    <p class="section-intro">غيّر صور الشخصيات من هنا. الصق رابط صورة مباشر (ينتهي غالبًا بـ JPG أو PNG أو WEBP)، وشوف المعاينة قبل الحفظ. التعديلات بتظهر للزوار تلقائيًا.</p>
-    <div id="heroGalleryAdminFields" class="hero-gallery-admin-list"></div>
-    <p><button type="button" class="btn" id="saveHeroGalleryBtn">Save hero photos · حفظ الصور</button></p>
-    <div class="meta" id="heroGalleryAdminStatus" role="status"></div>
-  </section>
 
   <section class="panel top-liked-panel" id="topLikedPanel" aria-labelledby="topLikedHeading">
     <div class="section-bar">
@@ -1535,7 +1528,7 @@ let unsubscribeBoard = onSnapshot(doc(db, 'siteContent', 'executiveBoard'), snap
     boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
   }
   renderBoard();
-  if (admin) { renderBoardAdminForm(); renderHeroGalleryAdmin(); }
+  if (admin) { renderBoardAdminForm(); }
 }, err => console.warn('Could not load Executive Board:', err));
 let unsubscribeWebsiteSettings = onSnapshot(doc(db, 'siteContent', 'websiteSettings'), snap => {
  const settings=snap.exists()?snap.data():{};
@@ -1993,66 +1986,6 @@ function applyHeroGallery() {
     }
   });
 }
-function renderHeroGalleryAdmin() {
-  const host = $('heroGalleryAdminFields');
-  if (!host) return;
-  host.innerHTML = heroGallery.map((item, i) => `
-    <article class="hero-gallery-admin-item">
-      <div class="hero-gallery-admin-preview"><img id="heroPreview${i}" src="${esc(item.src || '')}" alt="Preview: ${esc(item.title)}" onerror="this.dataset.failed='1'" onload="this.dataset.failed='0'"></div>
-      <div class="hero-gallery-admin-controls">
-        <strong>${i+1}. ${esc(item.title || HERO_GALLERY_DEFAULTS[i].title)}</strong>
-        <label>Image URL / رابط الصورة<input type="url" data-hero="${i}" data-field="src" value="${esc(item.src || '')}" placeholder="https://example.com/photo.jpg"></label>
-        <div class="fields">
-          <label>Title<input data-hero="${i}" data-field="title" maxlength="90" value="${esc(item.title || '')}"></label>
-          <label>Subtitle<input data-hero="${i}" data-field="subtitle" maxlength="120" value="${esc(item.subtitle || '')}"></label>
-          <label>Image fit<select data-hero="${i}" data-field="fit"><option value="contain" ${item.fit === 'contain' ? 'selected' : ''}>Contain · show full photo</option><option value="cover" ${item.fit === 'cover' ? 'selected' : ''}>Cover · fill frame</option></select></label>
-          <label>Image position<input data-hero="${i}" data-field="position" value="${esc(item.position || 'center')}" placeholder="center / center 35%"></label>
-        </div>
-      </div>
-    </article>`).join('');
-}
-$('heroGalleryAdminFields').addEventListener('input', e => {
-  const input = e.target.closest('[data-hero]');
-  if (!input || !admin) return;
-  const i = Number(input.dataset.hero), field = input.dataset.field;
-  if (!heroGallery[i]) return;
-  heroGallery[i][field] = input.value.trim();
-  if (field === 'src') {
-    const preview = $('heroPreview' + i);
-    if (preview) preview.src = input.value.trim();
-  }
-});
-$('heroGalleryAdminFields').addEventListener('change', e => {
-  const input = e.target.closest('[data-hero]');
-  if (!input || !admin) return;
-  const i = Number(input.dataset.hero);
-  heroGallery[i][input.dataset.field] = input.value.trim();
-  if (input.dataset.field !== 'src') return;
-  const preview = $('heroPreview' + i);
-  if (preview) preview.src = input.value.trim();
-});
-$('saveHeroGalleryBtn').addEventListener('click', async () => {
-  if (!admin) return;
-  const btn = $('saveHeroGalleryBtn'), status = $('heroGalleryAdminStatus');
-  const cleaned = heroGallery.map((item, i) => {
-    const src = String(item.src || '').trim();
-    if (src && !(src.toLowerCase().startsWith("https://") || src.toLowerCase().startsWith("http://"))) { status.textContent = `رابط الصورة رقم ${i+1} لازم يبدأ بـ https://`; showToast(status.textContent, "error"); return; }
-    return { title:String(item.title || '').trim().slice(0,90), subtitle:String(item.subtitle || '').trim().slice(0,120), src, fit:item.fit === 'cover' ? 'cover' : 'contain', position:String(item.position || 'center').trim().slice(0,40) };
-  });
-  if (cleaned.some(x => !x.src)) { status.textContent = 'لازم تحط رابط صورة لكل شخصية.'; showToast(status.textContent, 'error'); return; }
-  btn.disabled = true; status.textContent = 'Saving…';
-  try {
-    await setDoc(doc(db, 'siteContent', 'heroGallery'), { images:cleaned, updatedAt:Date.now() });
-    heroGallery = cleaned; applyHeroGallery();
-    status.textContent = 'تم حفظ صور الواجهة بنجاح.';
-    showToast('تم حفظ صور الواجهة وظهرت للزوار');
-  } catch (err) {
-    console.error('Hero gallery save failed:', err);
-    status.textContent = 'فشل الحفظ. راجع صلاحيات Firestore لمستند siteContent/heroGallery.';
-    showToast('تعذر حفظ صور الواجهة', 'error');
-  }
-  btn.disabled = false;
-});
 onSnapshot(doc(db, 'siteContent', 'heroGallery'), snapshot => {
   if (snapshot.exists() && Array.isArray(snapshot.data().images) && snapshot.data().images.length === HERO_GALLERY_DEFAULTS.length) {
     heroGallery = snapshot.data().images.map((item, i) => ({...HERO_GALLERY_DEFAULTS[i], ...item}));
@@ -2061,7 +1994,6 @@ onSnapshot(doc(db, 'siteContent', 'heroGallery'), snapshot => {
   }
   heroGalleryReady = true;
   applyHeroGallery();
-  if (admin) renderHeroGalleryAdmin();
 }, err => console.error('Could not load hero gallery:', err));
 
 function renderBoardAdminForm() {
