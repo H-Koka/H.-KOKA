@@ -1033,6 +1033,74 @@ footer:after{content:"";display:block;width:min(240px,60%);height:1px;margin:16p
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* Signature finish — quiet gold details, clearer focus and smoother browsing */
+:root{
+  --signature-gold:#dfc17f;
+  --signature-glow:rgba(200,166,93,.18);
+}
+.topbar{
+  box-shadow:0 8px 24px rgba(5,13,25,.16);
+  backdrop-filter:blur(14px);
+}
+.topbar b{letter-spacing:.015em;text-shadow:0 0 18px rgba(230,198,129,.16)}
+nav a[aria-current="page"]{
+  color:var(--signature-gold);
+  background:linear-gradient(90deg,rgba(200,166,93,.16),rgba(200,166,93,.035));
+  box-shadow:inset 2px 0 0 var(--gold);
+}
+html[dir="rtl"] nav a[aria-current="page"]{box-shadow:inset -2px 0 0 var(--gold)}
+main.in>section>h2{
+  text-wrap:balance;
+  letter-spacing:.01em;
+}
+main.in>section>h2:after{
+  background:linear-gradient(90deg,var(--line),rgba(200,166,93,.55),transparent);
+}
+.journey-item,.member-card,.list .card,.panel{
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.journey-item:hover{
+  transform:translateY(-3px);
+  border-color:rgba(200,166,93,.72);
+  box-shadow:0 14px 30px rgba(8,22,42,.10);
+}
+.search-input:focus-visible,.sort-select:focus-visible,
+input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+button:focus-visible,a:focus-visible,.btn:focus-visible{
+  outline:2px solid var(--signature-gold);
+  outline-offset:3px;
+}
+.btn,.menu-toggle,.theme-switch,.mobile-board-controls button{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.gallery img{transition:transform .35s ease,box-shadow .35s ease}
+.gallery img:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 34px rgba(8,22,42,.2),0 0 0 1px rgba(200,166,93,.42);
+}
+#backToTop{
+  box-shadow:0 8px 24px rgba(5,13,25,.22),0 0 0 1px rgba(200,166,93,.2);
+}
+#creatorWatermark{
+  border-color:rgba(223,193,127,.65);
+  letter-spacing:.025em;
+}
+@media(max-width:600px){
+  .topbar{box-shadow:0 5px 18px rgba(5,13,25,.2)}
+  main.in>section>h2{gap:10px;font-size:25px}
+  .journey-item:hover,.gallery img:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-item,.member-card,.list .card,.panel,.gallery img{transition:none!important}
+  .gallery img:hover,.journey-item:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
