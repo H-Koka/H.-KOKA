@@ -91,8 +91,8 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .num,ht
 /* Top Toolbar (Always Visible) */
 .topbar{display:flex;position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#14294a,#0a1426);color:#fff;padding:12px 24px;border-bottom:3px solid var(--gold);align-items:center;justify-content:space-between;gap:12px}
 .topbar b{font:800 19px/1.2 Fraunces,Georgia,serif;color:var(--gold)}
-.brand-sphinx{width:48px;height:42px;flex:0 0 48px;object-fit:cover;object-position:center;border:1.5px solid var(--gold);border-radius:9px;box-shadow:0 3px 12px #0005;background:#14294a;}
-@media(max-width:520px){.topbar{padding:9px 10px;gap:7px}.topbar>div:first-child{gap:8px!important}.topbar b{font-size:14px}.brand-sphinx{width:38px;height:36px;flex-basis:38px}#creatorWatermark{gap:5px}#creatorWatermark .creator-label{display:none}}
+.brand-portraits{display:flex;align-items:center;gap:5px;flex:0 0 auto}.brand-sphinx{width:42px;height:42px;flex:0 0 42px;object-fit:cover;object-position:center;border:1.5px solid var(--gold);border-radius:9px;box-shadow:0 3px 12px #0005;background:#14294a;transition:transform .18s ease,border-radius .18s ease}.brand-sphinx:hover{transform:translateY(-3px) scale(1.06);border-radius:50%}
+@media(max-width:520px){.topbar{padding:9px 10px;gap:7px}.topbar>div:first-child{gap:8px!important}.topbar b{font-size:14px}.brand-portraits{gap:3px}.brand-sphinx{width:30px;height:34px;flex-basis:30px;border-radius:7px}#creatorWatermark{gap:5px}#creatorWatermark .creator-label{display:none}}
 .menu-toggle{background:#ffffff14;border:1px solid #ffffff2e;color:var(--gold);width:42px;height:42px;border-radius:10px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s}
 .menu-toggle:hover{background:#ffffff24;border-color:var(--gold)}
 .menu-toggle svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;fill:none}
@@ -602,7 +602,12 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <b data-i18n="brand">5th District Student Union</b>
-    <img class="brand-sphinx" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_great_Sphinx_and_Pyramids_01.jpg?width=240" alt="Great Sphinx with the Pyramids of Giza in the background" loading="eager" decoding="async">
+    <span class="brand-portraits" aria-label="Egyptian and national icons">
+      <img class="brand-sphinx" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_great_Sphinx_and_Pyramids_01.jpg?width=240" alt="Great Sphinx with the Pyramids of Giza in the background" title="The Great Sphinx and the Pyramids" loading="eager" decoding="async">
+      <img class="brand-sphinx" src="https://commons.wikimedia.org/wiki/Special:FilePath/Nefertiti_Bust_Neues_Museum_Berlin.jpg?width=180" alt="Bust of Queen Nefertiti" title="Queen Nefertiti" loading="lazy" decoding="async">
+      <img class="brand-sphinx" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mo_Salah_2018_%28cropped%29.jpg?width=180" alt="Mohamed Salah in Liverpool training" title="Mohamed Salah" loading="lazy" decoding="async">
+      <img class="brand-sphinx" src="https://commons.wikimedia.org/wiki/Special:FilePath/Official_Portrait_-_Anwar_Sadat.jpg?width=180" alt="Official portrait of Anwar El-Sadat" title="Anwar El-Sadat" loading="lazy" decoding="async">
+    </span>
   </div>
   <a id="creatorWatermark" href="https://www.instagram.com/7ussien_koka/" target="_blank" rel="noopener noreferrer" aria-label="Designed and developed by H. Koka">
   <span class="creator-mark" aria-hidden="true">HK</span>
