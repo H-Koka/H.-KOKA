@@ -998,25 +998,35 @@ footer:after{content:"";display:block;width:min(240px,60%);height:1px;margin:16p
 @media(prefers-reduced-motion:reduce){.egypt-showcase:before,.top:before,.legacy-ribbon-track{animation:none!important}}
 
 
-/* Clean portrait treatment: remove prominent protruding borders */
-.egypt-showcase{
-  border:0!important;
-  outline:0!important;
-  outline-offset:0!important;
-  box-shadow:0 16px 38px rgba(0,0,0,.24)!important;
-  border-radius:18px;
-  overflow:hidden;
-}
-.egypt-showcase:after{display:none!important}
+/* Refined royal frame: gold detail stays inside the photo edges */
+.egypt-showcase,
 .executive-showcase{
-  border:0!important;
+  box-sizing:border-box;
+  border:1px solid rgba(218,184,111,.9)!important;
   outline:0!important;
   outline-offset:0!important;
-  box-shadow:0 16px 38px rgba(0,0,0,.28)!important;
   border-radius:18px;
   overflow:hidden;
+  box-shadow:0 16px 38px rgba(0,0,0,.25)!important;
 }
-.executive-showcase .executive-scene:before,
+.egypt-showcase:after{
+  display:block!important;
+  inset:5px!important;
+  border:1px solid rgba(231,201,130,.58)!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+.executive-showcase .executive-scene:before{
+  display:block!important;
+  content:""!important;
+  position:absolute;
+  z-index:2;
+  inset:6px;
+  border:1px solid rgba(231,201,130,.68);
+  border-radius:11px;
+  box-shadow:none;
+  pointer-events:none;
+}
 .executive-showcase .executive-scene:after{display:none!important}
 .executive-showcase .executive-scene img{
   border:0!important;
