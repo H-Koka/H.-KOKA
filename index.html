@@ -2268,6 +2268,72 @@ main.in > #admin {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* FINAL EDITORIAL FINISH — cinematic hero, Pharaonic signature, story-led cards, transitions, footer */
+.top{isolation:isolate;min-height:390px;padding:64px 52px 70px;border-radius:22px;border:1px solid #c8a65d36;box-shadow:0 26px 70px #07132626}
+.top:before{content:"";position:absolute;inset:14px;border:1px solid #c8a65d35;border-radius:15px;pointer-events:none;z-index:-1}
+.top:after{width:390px;height:390px;inset-inline-end:-80px;bottom:-150px;border-color:#d6b66b66;box-shadow:0 0 0 22px #c8a65d0b,0 0 0 52px #c8a65d08,0 0 70px #c8a65d12;animation:heroOrbit 18s linear infinite}
+.hero-cinematic-mark{position:absolute;inset-inline-end:38px;top:34px;display:flex;align-items:center;gap:12px;color:#e2c77f;opacity:.72;pointer-events:none}
+.hero-eye{font-size:28px;line-height:1;text-shadow:0 0 22px #d7b96a66}
+.hero-mark-line{width:42px;height:1px;background:linear-gradient(90deg,#d7b96a,transparent)}
+.hero-mark-caption{font-size:9px;font-weight:800;letter-spacing:.2em}
+.hero-heading-row{position:relative;z-index:1}
+.top h1{max-width:680px;letter-spacing:-.045em;text-wrap:balance;text-shadow:0 8px 32px #0005}
+.top p{position:relative;z-index:1;max-width:560px}
+.hero-actions{position:relative;z-index:1}
+.hero-actions .btn{box-shadow:0 8px 24px #0002}
+.hero-actions .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0003}
+@keyframes heroOrbit{to{transform:rotate(360deg)}}
+.legacy-ribbon{border-top:1px solid #c8a65d35;border-bottom:1px solid #c8a65d35;background:linear-gradient(90deg,#101f36,#172d4b,#101f36)}
+/* Editorial storytelling: one lead story, then a measured alternating rhythm. */
+#posts>.card:first-child{min-height:270px;border-radius:18px;border-color:#c8a65d70;box-shadow:0 18px 42px #0e1c3318}
+#posts>.card:first-child .card-media{width:42%;min-height:270px}
+#posts>.card:first-child .body{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+#posts>.card:first-child .body h3{font-size:clamp(24px,3vw,34px);line-height:1.12}
+#posts>.card:nth-child(3n+2){margin-inline-start:clamp(0px,5vw,58px)}
+#posts>.card:nth-child(3n+3){margin-inline-end:clamp(0px,5vw,58px)}
+#posts>.card .card-media{overflow:hidden}
+#posts>.card .card-media img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s}
+#posts>.card:hover .card-media img{transform:scale(1.045);filter:saturate(1.08)}
+/* A quiet Pharaonic seal ties the archive together without crowding each card. */
+#posts>.card:after{content:"𓋹";align-self:flex-end;margin:0 16px 14px 0;color:#c8a65d;opacity:.28;font-size:18px;line-height:1}
+html[dir=rtl] #posts>.card:after{margin:0 0 14px 16px}
+main.in>section{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+main.in>section.su-reveal{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.journey-item,.member-card,.top-liked-panel{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .28s}
+.journey-item:hover{transform:translateY(-5px);box-shadow:0 18px 38px #0e1c3315;border-color:#c8a65d80}
+#siteFooter{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 24px 26px;text-align:center;background:linear-gradient(115deg,#0b172b,#172e4e 58%,#0b172b);color:#e7eaf0;border-top:3px solid var(--gold)}
+#siteFooter:before{content:"𓂀";position:absolute;inset-inline-start:5%;top:-30px;font-size:130px;line-height:1;color:#c8a65d;opacity:.055;pointer-events:none}
+#siteFooter:after{content:"𓋹";position:absolute;inset-inline-end:6%;bottom:-45px;font-size:150px;line-height:1;color:#c8a65d;opacity:.06;pointer-events:none}
+.footer-signature{display:flex;align-items:center;justify-content:center;gap:14px;width:min(520px,100%);color:#d8bd79}
+.footer-seal{font-size:20px;opacity:.85}
+.footer-rule{height:1px;flex:1;max-width:150px;background:linear-gradient(90deg,transparent,#c8a65d99,transparent)}
+.footer-caption{font-size:9px;font-weight:800;letter-spacing:.2em;white-space:nowrap}
+@media(max-width:700px){
+ .top{width:calc(100% - 24px);margin-top:14px;min-height:0;padding:48px 24px 42px;border-radius:17px}
+ .top:before{inset:8px}
+ .top:after{width:250px;height:250px;inset-inline-end:-100px;bottom:-105px}
+ .hero-cinematic-mark{inset-inline-end:22px;top:18px;gap:7px}
+ .hero-eye{font-size:20px}.hero-mark-line{width:22px}.hero-mark-caption{font-size:7px;letter-spacing:.12em}
+ #posts>.card:first-child{min-height:0}
+ #posts>.card:first-child .card-media{width:38%;min-height:190px}
+ #posts>.card:first-child .body{padding:18px}
+ #posts>.card:first-child .body h3{font-size:21px}
+ #posts>.card:nth-child(3n+2),#posts>.card:nth-child(3n+3){margin-inline:0}
+ #posts>.card:after{display:none}
+ #siteFooter{padding:28px 16px 22px}
+ .footer-caption{font-size:7px;letter-spacing:.13em}
+}
+@media(max-width:460px){
+ #posts>.card:first-child{display:block}
+ #posts>.card:first-child .card-media{width:100%;height:190px;min-height:190px}
+ #posts>.card:first-child .body{padding:17px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .top:after{animation:none}
+ .top,.top:after,.hero-actions .btn,.journey-item,.member-card,#posts>.card .card-media img{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -2355,6 +2421,7 @@ main.in > #admin {
 </aside>
 
 <div class="top">
+  <div class="hero-cinematic-mark" aria-hidden="true"><span class="hero-eye">𓂀</span><span class="hero-mark-line"></span><span class="hero-mark-caption">EST. 2026 · STUDENT LEADERSHIP</span></div>
   <div class="hero-kicker" data-i18n="heroKicker">Student leadership · 2026—2027</div>
   <div class="hero-heading-row">
     <h1 id="heroTitle">5th District<br><span style="color:#c8a65d">Students union</span></h1>
@@ -2519,7 +2586,7 @@ main.in > #admin {
 </section>
 </main>
 <footer id="siteFooter" data-i18n="footerText">5th District Student Union, Fifth District Schools. Leadership, creativity, impact.<div id="siteSocialLinks" class="site-social-links"></div>
-
+  <div class="footer-signature" aria-hidden="true"><span class="footer-seal">𓋹</span><span class="footer-rule"></span><span class="footer-caption">LEAD WITH PURPOSE · LEAVE A LEGACY</span><span class="footer-seal">𓂀</span></div>
 </footer>
 
 <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
