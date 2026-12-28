@@ -600,6 +600,26 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 @media(max-width:520px){.top{padding:34px 20px 64px}.hero-heading-row{align-items:center;gap:10px}.hero-heading-row h1{font-size:clamp(25px,7vw,34px);flex:1}.egypt-showcase{flex-basis:43%;height:174px;border-radius:13px}.egypt-scene img{padding:0}.egypt-scene figcaption{font-size:10px}.egypt-scene figcaption small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.egypt-scene,.egypt-progress:after,.egypt-showcase:before{animation:none}.egypt-scene:first-child{opacity:1}.egypt-scene:not(:first-child){opacity:0}}
 
+
+/* Premium Egyptian night-sky polish */
+.top{isolation:isolate}
+.top:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.42;background-image:radial-gradient(circle at 12% 22%,#f0d28b 0 1px,transparent 2px),radial-gradient(circle at 72% 18%,#f0d28b 0 1px,transparent 2px),radial-gradient(circle at 44% 76%,#f0d28b 0 1px,transparent 2px),radial-gradient(circle at 88% 62%,#f0d28b 0 1px,transparent 2px),radial-gradient(circle at 28% 88%,#f0d28b 0 1px,transparent 2px);background-size:190px 170px,240px 210px,280px 230px,220px 190px,310px 260px;animation:suStarDrift 26s linear infinite}
+.top>*{position:relative;z-index:1}
+@keyframes suStarDrift{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:35px -55px,-45px 40px,55px 30px,-30px -45px,40px 55px}}
+.egypt-showcase{outline:1px solid #e7c98222;outline-offset:5px;transition:box-shadow .35s ease,transform .35s ease}
+.egypt-showcase:hover{transform:translateY(-3px);box-shadow:0 22px 52px #0007,0 0 28px #d8b66f25,inset 0 1px #ffffff22}
+.section-bar{position:relative}
+.section-bar:after{content:"";height:1px;flex:1;min-width:18px;max-width:110px;margin-inline-start:14px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.65}
+.journey-item,.member-card,.card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
+.journey-item:hover,.member-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 34px #0e1c331c}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px #0e1c3322}
+.btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0e1c3320}
+#siteFooter{position:relative;overflow:hidden}
+#siteFooter:before{content:"✦  ✧  ✦";display:block;color:var(--gold);letter-spacing:.9em;font-size:12px;opacity:.75;margin-bottom:12px}
+@media(hover:none){.egypt-showcase:hover,.journey-item:hover,.member-card:hover,.card:hover,.btn:hover{transform:none;box-shadow:initial}}
+@media(prefers-reduced-motion:reduce){.top:before{animation:none}.egypt-showcase,.journey-item,.member-card,.card,.btn{transition:none}}
+
 </style>
 </head>
 <body>
