@@ -2913,7 +2913,7 @@ const BOARD_DEFAULTS = [
     roleEn: `Rapporteur ${i+1}`, roleAr: `مقرر ${i+1}`,
     name: '', photo: '', descriptionEn: 'Coordinates the committee’s activities and initiatives.', descriptionAr: 'ينسق أنشطة اللجنة ومبادراتها.'
   })),
-  { roleEn: 'New Position', roleAr: 'منصب جديد', name: '', photo: '', descriptionEn: '', descriptionAr: '' }
+  { roleEn: 'School Principal / General Supervisor', roleAr: 'مدير المدرسة / المشرف العام', name: '', photo: '', descriptionEn: 'Provides overall school supervision and leadership.', descriptionAr: 'يتولى الإشراف العام والقيادة المدرسية.' }
 ];
 let boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
 let postViewCounts = new Map();
@@ -3065,6 +3065,12 @@ let unsubscribeBoard = onSnapshot(doc(db, 'siteContent', 'executiveBoard'), snap
     ];
   } else {
     boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
+  }
+  if (boardMembers[8]) {
+    boardMembers[8].roleEn = 'School Principal / General Supervisor';
+    boardMembers[8].roleAr = 'مدير المدرسة / المشرف العام';
+    boardMembers[8].descriptionEn = 'Provides overall school supervision and leadership.';
+    boardMembers[8].descriptionAr = 'يتولى الإشراف العام والقيادة المدرسية.';
   }
   renderBoard();
   if (admin) { renderBoardAdminForm(); }
@@ -3503,7 +3509,7 @@ function getBoardMemberLabel(i) {
   if (i === 0) return 'Top Lead (Above Secretary & Assistant)';
   if (i === 1) return 'Secretary';
   if (i === 2) return 'Assistant Secretary';
-  if (i === 8) return 'Top row (beside the Lead)';
+  if (i === 8) return 'School Principal / General Supervisor';
   return `Rapporteur ${i - 2}`;
 }
 
