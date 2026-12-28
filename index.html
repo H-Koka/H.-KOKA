@@ -1042,8 +1042,8 @@ footer:after{content:"";display:block;width:min(240px,60%);height:1px;margin:16p
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg/1280px-The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg" alt="The Great Sphinx with the Pyramids of Giza behind it" loading="eager" decoding="async">
         <figcaption>The Great Sphinx <small>Giza · Egypt</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:The_Great_Sphinx_of_Giza,_Cairo,_Egypt.jpg" target="_blank" rel="noopener noreferrer">Photo: CivArmy · CC BY 4.0</a></figcaption>
       </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mo_Salah_2018_%28cropped%29.jpg/960px-Mo_Salah_2018_%28cropped%29.jpg")'>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mo_Salah_2018_%28cropped%29.jpg/960px-Mo_Salah_2018_%28cropped%29.jpg" alt="Mohamed Salah in Liverpool training kit" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/af/af8011368791dfa0addeea6c7a0705f9/Mo_Salah_2018.jpg/960px-Mo_Salah_2018.jpg'">
+      <figure class="egypt-scene" style='--scene-bg:url("https://upload.wikimedia.org/wikipedia/commons/thumb/af/af8011368791dfa0addeea6c7a0705f9/Mo_Salah_2018.jpg/960px-Mo_Salah_2018.jpg")'>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/af/af8011368791dfa0addeea6c7a0705f9/Mo_Salah_2018.jpg/960px-Mo_Salah_2018.jpg" alt="Mohamed Salah in Liverpool training kit" loading="eager" decoding="async" onerror="this.onerror=null;this.style.display='none'">
         <figcaption>Mohamed Salah <small>Liverpool FC · The Egyptian King</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Mo_Salah_2018.jpg" target="_blank" rel="noopener noreferrer">Photo: Kevin Walsh · CC BY 2.0</a></figcaption>
       </figure>
       <figure class="egypt-scene" style='--scene-bg:url("https://www.nobelprize.org/uploads/2024/04/1978-pea-al-sadat-official-portrait_Insta-1080x10801-1.jpg")'>
@@ -1967,7 +1967,7 @@ function getBoardMemberLabel(i) {
   return `Rapporteur ${i - 2}`;
 }
 
-const SALAH_IMAGE_FALLBACK = "https://upload.wikimedia.org/wikipedia/commons/thumb/af/af8011368791dfa0addeea6c7a0705f9/Mo_Salah_2018.jpg/960px-Mo_Salah_2018.jpg";
+const SALAH_IMAGE_FALLBACK = "";
 
 function applyHeroGallery() {
   document.querySelectorAll('.egypt-scene').forEach((figure, i) => {
@@ -1975,7 +1975,7 @@ function applyHeroGallery() {
     if (!item) return;
     const img = figure.querySelector('img');
     const caption = figure.querySelector('figcaption');
-    if (img && i === 1) { img.onerror = () => { img.onerror = null; img.src = SALAH_IMAGE_FALLBACK; }; }
+    if (img && i === 1) { img.onerror = () => { img.onerror = null; img.style.display = 'none'; figure.classList.add('image-unavailable'); }; img.onload = () => { img.style.display = ''; figure.classList.remove('image-unavailable'); }; }
     if (img && item.src) {
       img.src = item.src;
       img.style.objectFit = item.fit || 'contain';
