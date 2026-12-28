@@ -652,7 +652,7 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
       </svg>
     </div>
     <span class="egypt-spark one"></span><span class="egypt-spark two"></span><span class="egypt-spark three"></span>
-    <div class="egypt-caption">EGYPT · LEGACY · LEADERSHIP<span>From Pharaohs to Modern Icons</span></div>
+    <div class="egypt-caption">EGYPT · LEGACY · LEADERSHIP<span id="egyptLegendName">The Great Sphinx</span></div>
   </div>
   <div class="hero-kicker" data-i18n="heroKicker">Student leadership · 2026—2027</div>
   <h1 id="heroTitle">5th District<br><span style="color:#c8a65d">Students union</span></h1>
@@ -2529,6 +2529,20 @@ setInterval(() => { if (!location.hash.startsWith('#post=')) render(); }, 30000)
   if (observer) document.querySelectorAll('main>section,.journey-item,.member-card,.top-liked-panel').forEach(el => { el.classList.add('su-reveal'); observer.observe(el); });
 })();
 
+// Quietly cycle the Egyptian and modern icons featured in the hero.
+(() => {
+  const label = $('egyptLegendName');
+  if (!label || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const legends = ['The Great Sphinx','Queen Nefertiti','Mohamed Salah','Anwar El-Sadat'];
+  let index = 0;
+  setInterval(() => {
+    index = (index + 1) % legends.length;
+    label.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(5px)'}],{duration:220,fill:'forwards'}).onfinish = () => {
+      label.textContent = legends[index];
+      label.animate([{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,fill:'forwards'});
+    };
+  }, 3200);
+})();
 applyLang(currentLang);
 updateSizeMeter();
 route();
