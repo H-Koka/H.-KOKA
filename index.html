@@ -561,20 +561,25 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 #creatorWatermark .creator-name{font:800 11px/1.2 Manrope,Arial,sans-serif;letter-spacing:.08em;color:var(--gold,#c8a65d)}
 
 
-/* Cinematic astrolabe hero visual */
+/* Egyptian Legends hero showcase */
 .top{isolation:isolate}
-.top>*:not(.hero-astrolabe){position:relative;z-index:1}
-.hero-astrolabe{position:absolute;z-index:0;inset-inline-end:clamp(18px,7vw,92px);top:50%;width:clamp(190px,27vw,350px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;opacity:.82;filter:drop-shadow(0 0 28px rgba(215,182,111,.12))}
-.astrolabe-core{position:absolute;left:50%;top:50%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c9,#d8b66f 34%,#8b6935 72%);box-shadow:0 0 24px #d8b66f88,0 0 70px #d8b66f38}
-.astrolabe-ring{position:absolute;inset:12%;border:1px solid rgba(240,220,169,.48);border-radius:50%;box-shadow:inset 0 0 24px rgba(215,182,111,.055),0 0 24px rgba(215,182,111,.08)}
-.astrolabe-ring.ring-one{transform:rotateX(68deg) rotateZ(-24deg);animation:astrolabeSpin 24s linear infinite}
-.astrolabe-ring.ring-two{inset:4%;transform:rotateY(66deg) rotateZ(32deg);border-color:rgba(240,220,169,.3);animation:astrolabeSpin 32s linear infinite reverse}
-.astrolabe-ring.ring-three{inset:22%;transform:rotateX(72deg) rotateZ(62deg);border-style:dashed;animation:astrolabeSpin 38s linear infinite}
-.astrolabe-satellite{position:absolute;width:9px;height:9px;border-radius:50%;background:#f3d99a;box-shadow:0 0 15px 4px #d8b66f66}
-.satellite-one{left:13%;top:34%}.satellite-two{right:11%;top:62%;width:6px;height:6px}.satellite-three{left:53%;top:7%;width:5px;height:5px}
-@keyframes astrolabeSpin{to{rotate:360deg}}
-@media(max-width:760px){.hero-astrolabe{inset-inline-end:-48px;top:27%;width:210px;opacity:.28}.top h1,.top p,.hero-actions,.hero-kicker{max-width:100%}}
-@media(prefers-reduced-motion:reduce){.astrolabe-ring{animation:none}}
+.top>*:not(.egypt-showcase){position:relative;z-index:2}
+.egypt-showcase{position:absolute;z-index:1;inset-inline-end:clamp(16px,5vw,64px);top:50%;transform:translateY(-50%);width:clamp(230px,34vw,390px);height:300px;pointer-events:none;display:grid;place-items:center;perspective:900px}
+.egypt-showcase:before{content:"";position:absolute;width:88%;height:58%;bottom:8%;border-radius:50%;background:radial-gradient(ellipse,#d8b66f35,transparent 68%);filter:blur(12px);animation:egyptGlow 5s ease-in-out infinite}
+.egypt-horizon{position:absolute;inset:8% 0 0;opacity:.62;background:linear-gradient(180deg,transparent 45%,#d8b66f16 100%);clip-path:polygon(0 100%,0 72%,15% 72%,27% 32%,39% 72%,49% 72%,62% 18%,76% 72%,100% 72%,100% 100%)}
+.egypt-sun{position:absolute;top:9%;left:50%;width:92px;height:92px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#ffe8ad 0 15%,#d8b66f66 48%,transparent 72%);filter:blur(1px);animation:egyptSun 7s ease-in-out infinite}
+.egypt-figure{position:absolute;inset:4% 4% 0;display:grid;place-items:center;transform-style:preserve-3d;animation:egyptFloat 6s ease-in-out infinite}
+.egypt-figure svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 20px #0008)}
+.egypt-caption{position:absolute;bottom:0;inset-inline:0;text-align:center;color:#f3d99a;font:800 10px/1.4 Manrope,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 12px #000;opacity:.9}
+.egypt-caption span{display:block;font-size:19px;letter-spacing:.08em;color:#fff1cf;margin-top:3px}
+.egypt-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe7ad;box-shadow:0 0 12px 3px #d8b66f99;animation:egyptSpark 4s ease-in-out infinite}
+.egypt-spark.one{left:12%;top:31%}.egypt-spark.two{right:13%;top:42%;animation-delay:-1.4s}.egypt-spark.three{left:29%;top:12%;animation-delay:-2.6s}
+@keyframes egyptFloat{0%,100%{transform:translateY(5px) rotateY(-5deg)}50%{transform:translateY(-9px) rotateY(5deg)}}
+@keyframes egyptGlow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes egyptSun{0%,100%{opacity:.6;transform:translateX(-50%) scale(.9)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
+@keyframes egyptSpark{0%,100%{opacity:.15;transform:translateY(8px) scale(.6)}50%{opacity:1;transform:translateY(-9px) scale(1.25)}}
+@media(max-width:760px){.egypt-showcase{inset-inline-end:-24px;top:30%;width:220px;height:210px;opacity:.32}.egypt-caption{font-size:8px}.egypt-caption span{font-size:14px}.top h1,.top p,.hero-actions,.hero-kicker{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.egypt-figure,.egypt-sun,.egypt-showcase:before,.egypt-spark{animation:none}}
 
 </style>
 </head>
@@ -628,14 +633,26 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 
 <div class="page">
 <div class="in top">
-  <div class="hero-astrolabe" aria-hidden="true">
-    <span class="astrolabe-core"></span>
-    <span class="astrolabe-ring ring-one"></span>
-    <span class="astrolabe-ring ring-two"></span>
-    <span class="astrolabe-ring ring-three"></span>
-    <span class="astrolabe-satellite satellite-one"></span>
-    <span class="astrolabe-satellite satellite-two"></span>
-    <span class="astrolabe-satellite satellite-three"></span>
+  <div class="egypt-showcase" aria-hidden="true">
+    <div class="egypt-horizon"></div><div class="egypt-sun"></div>
+    <div class="egypt-figure">
+      <svg viewBox="0 0 360 300" role="presentation">
+        <defs><linearGradient id="egyptGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c4"/><stop offset=".48" stop-color="#d8b66f"/><stop offset="1" stop-color="#79552b"/></linearGradient></defs>
+        <path d="M28 260 L94 120 L160 260 Z M165 260 L250 82 L335 260 Z" fill="#d8b66f" opacity=".24" stroke="url(#egyptGold)" stroke-width="2"/>
+        <path d="M0 264 Q180 246 360 264" fill="none" stroke="#d8b66f" stroke-width="2" opacity=".6"/>
+        <g fill="url(#egyptGold)" stroke="#f5dfad" stroke-width="1.4">
+          <path d="M103 255 Q112 225 145 216 L157 191 L151 166 Q133 153 137 126 Q141 100 167 94 L189 104 L205 96 L226 110 L221 144 L207 163 L210 189 L235 207 Q250 219 254 255 Z"/>
+          <path d="M145 130 Q121 112 137 81 L158 58 L197 62 L222 87 L211 112 L192 101 L178 112 L162 101 Z"/>
+          <path d="M157 61 L151 35 L169 48 L181 25 L190 49 L208 35 L201 65 Z"/>
+          <path d="M164 139 Q183 128 204 140" fill="none" stroke="#72512b" stroke-width="3"/>
+          <path d="M151 171 Q180 183 214 168" fill="none" stroke="#72512b" stroke-width="3"/>
+          <path d="M175 191 L175 245 M197 190 L203 245" fill="none" stroke="#72512b" stroke-width="4"/>
+        </g>
+        <g fill="none" stroke="#f4d99d" stroke-width="2" opacity=".7"><path d="M70 215h22m-11-11v22M280 180h24m-12-12v24"/><circle cx="76" cy="87" r="9"/><path d="M270 65l8 8-8 8-8-8z"/></g>
+      </svg>
+    </div>
+    <span class="egypt-spark one"></span><span class="egypt-spark two"></span><span class="egypt-spark three"></span>
+    <div class="egypt-caption">EGYPT · LEGACY · LEADERSHIP<span>From Pharaohs to Modern Icons</span></div>
   </div>
   <div class="hero-kicker" data-i18n="heroKicker">Student leadership · 2026—2027</div>
   <h1 id="heroTitle">5th District<br><span style="color:#c8a65d">Students union</span></h1>
