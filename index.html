@@ -550,6 +550,16 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 @media(max-width:560px){#commandDeckTrigger{inset-inline-end:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:10px 13px}.deck-items{grid-template-columns:1fr}.deck-head{padding:18px 18px 12px}.deck-head h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.top:before,#commandDeckTrigger .deck-orb{animation:none}.su-reveal{opacity:1;transform:none;transition:none}}
 
+
+/* Creator signature watermark */
+#siteFooter{position:relative;display:flex;flex-direction:column;align-items:center;gap:13px;padding-bottom:24px}
+#creatorWatermark{display:inline-flex;align-items:center;gap:11px;margin-top:10px;padding:9px 15px;border:1px solid #c8a65d45;border-radius:999px;background:linear-gradient(110deg,#c8a65d12,#ffffff05);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+#creatorWatermark:hover{transform:translateY(-2px);border-color:#c8a65d99;background:#c8a65d18}
+#creatorWatermark .creator-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1px solid #c8a65d99;color:var(--gold,#c8a65d);font:900 9px/1 Manrope,Arial,sans-serif;letter-spacing:-.06em;box-shadow:0 0 16px #c8a65d22}
+#creatorWatermark .creator-copy{display:flex;flex-direction:column;gap:2px;text-align:start}
+#creatorWatermark .creator-label{font:700 8px/1.2 Manrope,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;opacity:.65}
+#creatorWatermark .creator-name{font:800 11px/1.2 Manrope,Arial,sans-serif;letter-spacing:.08em;color:var(--gold,#c8a65d)}
+
 </style>
 </head>
 <body>
@@ -753,7 +763,12 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
   </ul>
 </section>
 </main>
-<footer id="siteFooter" data-i18n="footerText">5th District Student Union, Fifth District Schools. Leadership, creativity, impact.<div id="siteSocialLinks" class="site-social-links"></div></footer>
+<footer id="siteFooter" data-i18n="footerText">5th District Student Union, Fifth District Schools. Leadership, creativity, impact.<div id="siteSocialLinks" class="site-social-links"></div>
+<a id="creatorWatermark" href="https://github.com/H-Koka" target="_blank" rel="noopener noreferrer" aria-label="Designed and developed by H. Koka">
+  <span class="creator-mark" aria-hidden="true">HK</span>
+  <span class="creator-copy"><span class="creator-label">Designed &amp; Developed by</span><span class="creator-name">H. Koka</span></span>
+</a>
+</footer>
 </div>
 
 <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
