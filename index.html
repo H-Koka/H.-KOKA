@@ -2378,6 +2378,31 @@ main.in>section>h2:after{background:linear-gradient(90deg,#c8a65d55,var(--line) 
 @media(max-width:520px){main.in>section>h2:before{flex-basis:29px;width:29px;height:29px;font-size:15px}main.in>section>h2{gap:10px}}
 @media(prefers-reduced-motion:reduce){.su-loader-emblem:after,.su-loader-orbit:after,.su-loader-rule:after{animation:none!important}main.in>section>h2:before{transition:none!important}}
 
+
+/* Executive photo box — slightly smaller, always perfectly square */
+.top .hero-heading-row > .executive-showcase{
+  flex:0 0 min(36%,340px)!important;
+  width:min(36%,340px)!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+}
+@media(max-width:760px){
+  .top .hero-heading-row > .executive-showcase{
+    flex-basis:38%!important;
+    width:38%!important;
+    height:auto!important;
+    aspect-ratio:1 / 1!important;
+  }
+}
+@media(max-width:520px){
+  .top .hero-heading-row > .executive-showcase{
+    flex-basis:39%!important;
+    width:39%!important;
+    height:auto!important;
+    aspect-ratio:1 / 1!important;
+  }
+}
+
 </style>
 </head>
 <body>
