@@ -2259,6 +2259,15 @@ main.in>section{padding-top:12px}
   .su-reveal,[data-royal-reveal]{opacity:1;transform:none;transition:none}
 }
 
+
+/* Keep the retired embedded admin panel out of the public page in every route/state. */
+#admin,
+#admin[hidden],
+main.in > #admin {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 </style>
 </head>
 <body>
