@@ -1970,8 +1970,7 @@ footer:before {
 .royal-particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 12% 22%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 76% 18%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 42% 72%,#d8b76b 0 1.2px,transparent 2px),radial-gradient(circle at 88% 82%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 22% 88%,#d8b76b 0 1px,transparent 2px);background-size:230px 210px,310px 280px,270px 240px,360px 300px,290px 260px;animation:suGoldDrift 24s ease-in-out infinite alternate}
 main.in>section h2:before{content:"𓂀";display:inline-grid;place-items:center;color:var(--gold);font:20px/1 Georgia,serif;text-shadow:0 0 12px #c8a65d66;flex:0 0 auto}
 .royal-page-transition main.in>section:not(.off){animation:suPageEnter .34s cubic-bezier(.2,.8,.2,1) both}
-#suSoundToggle{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid #c8a65d;background:linear-gradient(145deg,#14294a,#081323);color:#e7c77e;box-shadow:0 8px 22px #0004;cursor:pointer;font-size:17px}
-#suSoundToggle[aria-pressed="true"]{background:linear-gradient(145deg,#c8a65d,#f2dfa8);color:#142238}
+
 #suGalleryLightbox{max-width:min(94vw,1100px);width:94vw;max-height:92vh;padding:12px;background:#091426;border:1px solid #c8a65d;overflow:hidden}
 #suGalleryLightbox::backdrop{background:#030914e8;backdrop-filter:blur(9px)}
 .su-lightbox-frame{height:min(76vh,780px);display:grid;place-items:center;position:relative}
@@ -2264,7 +2263,7 @@ body.su-loading{overflow:hidden}
 
 
 <div class="royal-particles" aria-hidden="true"></div>
-<button type="button" id="suSoundToggle" aria-label="Enable sound effects" aria-pressed="false" title="Sound effects off">♪</button>
+
 <dialog id="suGalleryLightbox" aria-label="Photo gallery viewer">
   <div class="su-lightbox-frame"><img id="suGalleryImage" alt=""></div>
   <div class="su-lightbox-bar"><button type="button" id="suGalleryPrev" aria-label="Previous image">←</button><span id="suGalleryCaption">Photo</span><button type="button" id="suGalleryNext" aria-label="Next image">→</button><button type="button" id="suGalleryClose" aria-label="Close gallery">✕</button></div>
@@ -4122,32 +4121,6 @@ route();
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
-  const soundButton = document.getElementById('suSoundToggle');
-  let soundOn = localStorage.getItem('su-sound') === 'on';
-  const paintSound = () => {
-    soundButton.setAttribute('aria-pressed',String(soundOn));
-    soundButton.textContent = soundOn ? '♫' : '♪';
-    soundButton.title = soundOn ? 'Sound effects on' : 'Sound effects off';
-    soundButton.setAttribute('aria-label',soundOn ? 'Disable sound effects' : 'Enable sound effects');
-  };
-  const chime = () => {
-    if (!soundOn) return;
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      const ctx = new Ctx(), osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type='sine'; osc.frequency.setValueAtTime(660,ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+.09);
-      gain.gain.setValueAtTime(.0001,ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.015);
-      gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.16);
-      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+.17);
-      osc.onended=()=>ctx.close();
-    } catch (_) {}
-  };
-  paintSound();
-  soundButton?.addEventListener('click',()=>{soundOn=!soundOn;localStorage.setItem('su-sound',soundOn?'on':'off');paintSound();if(soundOn)chime();});
-  document.addEventListener('click',e=>{if(soundOn && e.target.closest('button,.btn,nav a'))chime();},{capture:true});
   const gallery = Array.from(document.querySelectorAll('#photos img'));
   const lightbox = document.getElementById('suGalleryLightbox');
   const image = document.getElementById('suGalleryImage');
