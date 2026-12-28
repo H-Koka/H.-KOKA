@@ -2608,6 +2608,46 @@ main.in>section:before{
   #photos.gallery img{transition:none!important}
 }
 
+
+/* ROYAL DEPTH & LIGHTING — identity-preserving refinement */
+.card .body{
+  background-image:radial-gradient(ellipse at 100% 0,rgba(200,166,93,.085),transparent 42%);
+}
+.member-card{
+  background-image:
+    radial-gradient(ellipse at 50% 0,rgba(200,166,93,.13),transparent 54%),
+    linear-gradient(145deg,rgba(200,166,93,.035),transparent 62%)!important;
+  box-shadow:inset 0 0 0 1px rgba(200,166,93,.16),inset 0 1px 0 rgba(255,255,255,.22),0 14px 34px rgba(8,22,42,.09);
+}
+.journey-item,.panel{
+  background-image:
+    radial-gradient(ellipse at 100% 0,rgba(200,166,93,.09),transparent 48%),
+    linear-gradient(145deg,rgba(200,166,93,.025),transparent 65%);
+  box-shadow:inset 0 0 0 1px rgba(200,166,93,.14),0 12px 28px rgba(8,22,42,.065);
+}
+.top-liked-feature,.top-liked-row{
+  box-shadow:inset 0 0 0 1px rgba(200,166,93,.10),0 8px 22px rgba(8,22,42,.045);
+}
+.card:focus-within,.member-card:focus-within,.journey-item:focus-within,.panel:focus-within{
+  outline:2px solid rgba(200,166,93,.48);
+  outline-offset:2px;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .member-card,
+  :root:not([data-theme=light]) .journey-item,
+  :root:not([data-theme=light]) .panel{
+    box-shadow:inset 0 0 0 1px rgba(216,182,111,.13),inset 0 1px 0 rgba(255,255,255,.025),0 16px 36px rgba(0,0,0,.22);
+  }
+}
+:root[data-theme=dark] .member-card,
+:root[data-theme=dark] .journey-item,
+:root[data-theme=dark] .panel{
+  box-shadow:inset 0 0 0 1px rgba(216,182,111,.13),inset 0 1px 0 rgba(255,255,255,.025),0 16px 36px rgba(0,0,0,.22);
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.member-card,.journey-item,.panel{transition:none!important}
+}
+
 </style>
 </head>
 <body>
