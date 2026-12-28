@@ -413,6 +413,7 @@ h2:after{background:linear-gradient(90deg,var(--gold),transparent);opacity:.55}
 .gallery img{border-radius:16px}
 .panel,.modal,.dialog{border-radius:20px}
 footer{margin-top:70px;padding:42px 24px;background:linear-gradient(125deg,#071426,#102947);color:#d5deec;border-top:1px solid rgba(215,182,111,.4)}
+@media(max-width:600px){#creatorWatermark{gap:6px;margin-inline:4px;padding:5px 7px}#creatorWatermark .creator-mark{width:23px;height:23px}#creatorWatermark .creator-label{font-size:6px;letter-spacing:.1em}#creatorWatermark .creator-name{font-size:9px}}
 @media(max-width:760px){
  .topbar{min-height:66px;padding:10px 14px;gap:8px}
  .topbar b{max-width:48vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -553,7 +554,7 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 
 /* Creator signature watermark */
 #siteFooter{position:relative;display:flex;flex-direction:column;align-items:center;gap:13px;padding-bottom:24px}
-#creatorWatermark{display:inline-flex;align-items:center;gap:11px;margin-top:10px;padding:9px 15px;border:1px solid #c8a65d45;border-radius:999px;background:linear-gradient(110deg,#c8a65d12,#ffffff05);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+#creatorWatermark{display:inline-flex;align-items:center;gap:9px;margin:0 12px 0 auto;padding:6px 11px;border:1px solid #c8a65d55;border-radius:999px;background:linear-gradient(110deg,#c8a65d18,#ffffff08);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s,background .2s;white-space:nowrap;flex-shrink:0}
 #creatorWatermark:hover{transform:translateY(-2px);border-color:#c8a65d99;background:#c8a65d18}
 #creatorWatermark .creator-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1px solid #c8a65d99;color:var(--gold,#c8a65d);font:900 9px/1 Manrope,Arial,sans-serif;letter-spacing:-.06em;box-shadow:0 0 16px #c8a65d22}
 #creatorWatermark .creator-copy{display:flex;flex-direction:column;gap:2px;text-align:start}
@@ -594,6 +595,10 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
     </button>
     <b data-i18n="brand">5th District Student Union</b>
   </div>
+  <a id="creatorWatermark" href="https://github.com/H-Koka" target="_blank" rel="noopener noreferrer" aria-label="Designed and developed by H. Koka">
+  <span class="creator-mark" aria-hidden="true">HK</span>
+  <span class="creator-copy"><span class="creator-label">Designed &amp; Developed by</span><span class="creator-name">H. Koka</span></span>
+</a>
   <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
     <span class="theme-label" id="themeLabel">Light</span>
     <span class="theme-switch-track">
@@ -806,10 +811,7 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 </section>
 </main>
 <footer id="siteFooter" data-i18n="footerText">5th District Student Union, Fifth District Schools. Leadership, creativity, impact.<div id="siteSocialLinks" class="site-social-links"></div>
-<a id="creatorWatermark" href="https://github.com/H-Koka" target="_blank" rel="noopener noreferrer" aria-label="Designed and developed by H. Koka">
-  <span class="creator-mark" aria-hidden="true">HK</span>
-  <span class="creator-copy"><span class="creator-label">Designed &amp; Developed by</span><span class="creator-name">H. Koka</span></span>
-</a>
+
 </footer>
 </div>
 
