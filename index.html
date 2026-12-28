@@ -560,6 +560,22 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 #creatorWatermark .creator-label{font:700 8px/1.2 Manrope,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;opacity:.65}
 #creatorWatermark .creator-name{font:800 11px/1.2 Manrope,Arial,sans-serif;letter-spacing:.08em;color:var(--gold,#c8a65d)}
 
+
+/* Cinematic astrolabe hero visual */
+.top{isolation:isolate}
+.top>*:not(.hero-astrolabe){position:relative;z-index:1}
+.hero-astrolabe{position:absolute;z-index:0;inset-inline-end:clamp(18px,7vw,92px);top:50%;width:clamp(190px,27vw,350px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;opacity:.82;filter:drop-shadow(0 0 28px rgba(215,182,111,.12))}
+.astrolabe-core{position:absolute;left:50%;top:50%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c9,#d8b66f 34%,#8b6935 72%);box-shadow:0 0 24px #d8b66f88,0 0 70px #d8b66f38}
+.astrolabe-ring{position:absolute;inset:12%;border:1px solid rgba(240,220,169,.48);border-radius:50%;box-shadow:inset 0 0 24px rgba(215,182,111,.055),0 0 24px rgba(215,182,111,.08)}
+.astrolabe-ring.ring-one{transform:rotateX(68deg) rotateZ(-24deg);animation:astrolabeSpin 24s linear infinite}
+.astrolabe-ring.ring-two{inset:4%;transform:rotateY(66deg) rotateZ(32deg);border-color:rgba(240,220,169,.3);animation:astrolabeSpin 32s linear infinite reverse}
+.astrolabe-ring.ring-three{inset:22%;transform:rotateX(72deg) rotateZ(62deg);border-style:dashed;animation:astrolabeSpin 38s linear infinite}
+.astrolabe-satellite{position:absolute;width:9px;height:9px;border-radius:50%;background:#f3d99a;box-shadow:0 0 15px 4px #d8b66f66}
+.satellite-one{left:13%;top:34%}.satellite-two{right:11%;top:62%;width:6px;height:6px}.satellite-three{left:53%;top:7%;width:5px;height:5px}
+@keyframes astrolabeSpin{to{rotate:360deg}}
+@media(max-width:760px){.hero-astrolabe{inset-inline-end:-48px;top:27%;width:210px;opacity:.28}.top h1,.top p,.hero-actions,.hero-kicker{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.astrolabe-ring{animation:none}}
+
 </style>
 </head>
 <body>
@@ -612,6 +628,15 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 
 <div class="page">
 <div class="in top">
+  <div class="hero-astrolabe" aria-hidden="true">
+    <span class="astrolabe-core"></span>
+    <span class="astrolabe-ring ring-one"></span>
+    <span class="astrolabe-ring ring-two"></span>
+    <span class="astrolabe-ring ring-three"></span>
+    <span class="astrolabe-satellite satellite-one"></span>
+    <span class="astrolabe-satellite satellite-two"></span>
+    <span class="astrolabe-satellite satellite-three"></span>
+  </div>
   <div class="hero-kicker" data-i18n="heroKicker">Student leadership · 2026—2027</div>
   <h1 id="heroTitle">5th District<br><span style="color:#c8a65d">Students union</span></h1>
   <p data-i18n="heroDesc">Fifth District Schools, Secondary Stage. An independent media archive documenting our initiatives, celebrating student leadership and preserving the work of our Executive Board.</p>
