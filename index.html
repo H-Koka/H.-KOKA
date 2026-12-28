@@ -620,6 +620,29 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 @media(hover:none){.egypt-showcase:hover,.journey-item:hover,.member-card:hover,.card:hover,.btn:hover{transform:none;box-shadow:initial}}
 @media(prefers-reduced-motion:reduce){.top:before{animation:none}.egypt-showcase,.journey-item,.member-card,.card,.btn{transition:none}}
 
+
+/* Grand legacy treatment */
+.legacy-ribbon{max-width:976px;width:calc(100% - 48px);margin:14px auto 0;overflow:hidden;position:relative;border-block:1px solid #c8a65d55;background:linear-gradient(90deg,transparent,#c8a65d12 18%,#c8a65d12 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.legacy-ribbon-track{width:max-content;display:flex;align-items:center;gap:26px;padding:11px 0;animation:legacyMarquee 32s linear infinite;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.24em}
+.legacy-ribbon-track i{font-style:normal;color:var(--gold);font-size:13px}
+@keyframes legacyMarquee{to{transform:translateX(-50%)}}
+.stats div{position:relative;overflow:hidden;isolation:isolate;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.stats div:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 50% -30%,#c8a65d26,transparent 65%);opacity:.7}
+.stats div:after{content:"";position:absolute;top:0;inset-inline-start:-80%;width:55%;height:2px;background:linear-gradient(90deg,transparent,#e7cc8e,transparent);animation:statGleam 6s ease-in-out infinite}
+.stats div:nth-child(2):after{animation-delay:1.5s}.stats div:nth-child(3):after{animation-delay:3s}.stats div:nth-child(4):after{animation-delay:4.5s}
+.stats div:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 36px #0e1c3325}
+.stats .num{font-variant-numeric:tabular-nums;text-shadow:0 0 24px #c8a65d25}
+@keyframes statGleam{0%,55%{inset-inline-start:-80%}85%,100%{inset-inline-start:130%}}
+.top .hero-kicker{padding:7px 12px;border:1px solid #c8a65d55;border-radius:999px;background:#c8a65d12;box-shadow:0 0 24px #c8a65d13}
+.top .hero-kicker:after{content:"";width:6px;height:6px;border-radius:50%;background:#e6c77e;box-shadow:0 0 12px #e6c77e;animation:heroSignal 2s ease-in-out infinite}
+@keyframes heroSignal{50%{opacity:.35;box-shadow:0 0 2px #e6c77e}}
+.egypt-showcase{border:1px solid #e4c47b99;box-shadow:0 18px 44px #0005,0 0 0 1px #e4c47b22,0 0 34px #d8b66f18,inset 0 1px #ffffff22}
+.egypt-showcase:after{content:"";position:absolute;z-index:2;inset:7px;border:1px solid #e7c98255;border-radius:13px;pointer-events:none}
+main>section{position:relative}
+main>section:not(:first-child):before{content:"✧";position:absolute;top:26px;inset-inline-end:2px;color:var(--gold);font-size:15px;opacity:.55}
+@media(max-width:600px){.legacy-ribbon{width:calc(100% - 28px)}.legacy-ribbon-track{gap:17px;font-size:9px;letter-spacing:.16em}.stats{gap:8px;width:calc(100% - 28px)}.stats div{padding:12px 7px}.stats .num{font-size:22px}.egypt-showcase:after{inset:5px}}
+@media(prefers-reduced-motion:reduce){.legacy-ribbon-track,.stats div:after,.top .hero-kicker:after{animation:none}.stats div{transition:none}}
+
 </style>
 </head>
 <body>
@@ -719,6 +742,13 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
   <div class="hero-actions">
     <a class="btn" href="#achievements" data-i18n="heroCta1">Explore achievements</a>
     <a class="btn alt" href="#gallery" data-i18n="heroCta2">View the media archive</a>
+  </div>
+</div>
+
+<div class="legacy-ribbon" aria-label="Student Union values">
+  <div class="legacy-ribbon-track" aria-hidden="true">
+    <span>LEADERSHIP</span><i>✦</i><span>CREATIVITY</span><i>✦</i><span>AMBITION</span><i>✦</i><span>COMMUNITY</span><i>✦</i><span>IMPACT</span><i>✦</i>
+    <span>LEADERSHIP</span><i>✦</i><span>CREATIVITY</span><i>✦</i><span>AMBITION</span><i>✦</i><span>COMMUNITY</span><i>✦</i><span>IMPACT</span><i>✦</i>
   </div>
 </div>
 
