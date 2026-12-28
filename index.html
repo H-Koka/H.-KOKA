@@ -4321,9 +4321,11 @@ function route() {
   }
 
   let v = rawHash.slice(1);
+  // Never navigate away from the public site as a side effect of a hash/scroll state.
+  // The standalone dashboard is opened only by an explicit authenticated admin action.
   if (v === 'admin') {
-    location.replace('./admin-dashboard.html');
-    return;
+    history.replaceState(null, '', location.pathname + location.search + '#home');
+    v = 'home';
   }
   if (!['activities', 'achievements', 'honour', 'gallery', 'journey', 'board'].includes(v)) v = 'home';
 
