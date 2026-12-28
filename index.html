@@ -601,6 +601,18 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 @media(prefers-reduced-motion:reduce){.egypt-scene,.egypt-progress:after,.egypt-showcase:before{animation:none}.egypt-scene:first-child{opacity:1}.egypt-scene:not(:first-child){opacity:0}}
 
 
+
+.hero-gallery-admin{margin:26px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.hero-gallery-admin-list{display:grid;gap:14px}
+.hero-gallery-admin-item{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.hero-gallery-admin-preview{height:150px;border-radius:10px;overflow:hidden;background:#101a29;border:1px solid #c8a65d66;display:grid;place-items:center}
+.hero-gallery-admin-preview img{width:100%;height:100%;object-fit:contain}
+.hero-gallery-admin-controls{min-width:0;display:grid;gap:10px}
+.hero-gallery-admin-controls .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-gallery-admin-controls label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.hero-gallery-admin-controls input,.hero-gallery-admin-controls select{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+@media(max-width:620px){.hero-gallery-admin-item{grid-template-columns:1fr}.hero-gallery-admin-preview{height:190px}.hero-gallery-admin-controls .fields{grid-template-columns:1fr}}
+
 /* Premium Egyptian night-sky polish */
 .top{isolation:isolate}
 .top:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.42;background-image:radial-gradient(circle at 12% 22%,#f0d28b 0 1px,transparent 2px),radial-gradient(circle at 72% 18%,#f0d28b 0 1px,transparent 2px),radial-gradient(circle at 44% 76%,#f0d28b 0 1px,transparent 2px),radial-gradient(circle at 88% 62%,#f0d28b 0 1px,transparent 2px),radial-gradient(circle at 28% 88%,#f0d28b 0 1px,transparent 2px);background-size:190px 170px,240px 210px,280px 230px,220px 190px,310px 260px;animation:suStarDrift 26s linear infinite}
@@ -976,6 +988,13 @@ main>section:not(:first-child):before{content:"𓋹";top:25px;inset-inline-end:8
     <p><button type="submit" class="btn" id="saveBoardBtn">Save executive board</button></p>
     <div class="meta" id="boardAdminStatus" role="status"></div>
   </form>
+  <section class="panel hero-gallery-admin" aria-labelledby="heroGalleryAdminTitle">
+    <div class="section-bar"><h2 id="heroGalleryAdminTitle" style="margin:0;flex:1">Hero photos · إدارة صور الواجهة</h2></div>
+    <p class="section-intro">غيّر صور الشخصيات من هنا. الصق رابط صورة مباشر (ينتهي غالبًا بـ JPG أو PNG أو WEBP)، وشوف المعاينة قبل الحفظ. التعديلات بتظهر للزوار تلقائيًا.</p>
+    <div id="heroGalleryAdminFields" class="hero-gallery-admin-list"></div>
+    <p><button type="button" class="btn" id="saveHeroGalleryBtn">Save hero photos · حفظ الصور</button></p>
+    <div class="meta" id="heroGalleryAdminStatus" role="status"></div>
+  </section>
 
   <section class="panel top-liked-panel" id="topLikedPanel" aria-labelledby="topLikedHeading">
     <div class="section-bar">
@@ -1171,6 +1190,19 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 let items = [], editing = null, filter = 'All', query = '', sortMode = 'newest', admin = false, wasAdmin = false, loadText = 'Loading posts…';
 let currentImages = [], currentVideos = [];
+const HERO_GALLERY_DEFAULTS = [
+  { title:"The Great Sphinx", subtitle:"Giza · Egypt", src:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg/1280px-The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg", fit:"cover", position:"center 48%" },
+  { title:"Mohamed Salah", subtitle:"Liverpool FC · The Egyptian King", src:"https://live.staticflickr.com/1795/29044867267_6b5220e9b9_o.jpg", fit:"cover", position:"center 35%" },
+  { title:"Anwar El-Sadat", subtitle:"President of Egypt · 1973", src:"https://www.nobelprize.org/uploads/2024/04/1978-pea-al-sadat-official-portrait_Insta-1080x10801-1.jpg", fit:"contain", position:"center" },
+  { title:"Tutankhamun", subtitle:"The Boy King · 18th Dynasty", src:"https://smarthistory.org/wp-content/uploads/2021/12/tut.jpg", fit:"contain", position:"center" },
+  { title:"Ramesses II", subtitle:"The Great Pharaoh", src:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Statue_of_Ramesses_II.jpg/960px-Statue_of_Ramesses_II.jpg", fit:"contain", position:"center" },
+  { title:"Dr. Magdi Yacoub", subtitle:"Cardiac Surgeon · Egypt", src:"https://upload.wikimedia.org/wikipedia/commons/0/0f/Magdi_Yacoub_%28cropped%29.JPG", fit:"contain", position:"center" },
+  { title:"Dr. Hany El-Nazer", subtitle:"Medicine & Research · Egypt", src:"https://www.alyaum.com/uploads/images/2024/02/23/2255233.jpg", fit:"contain", position:"center" },
+  { title:"Ahmed Zewail", subtitle:"Nobel Laureate · Chemistry", src:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Ahmed_Zewail_%282010%29.jpg/960px-Ahmed_Zewail_%282010%29.jpg", fit:"contain", position:"center" },
+  { title:"Ahmed El-Gendy", subtitle:"Olympic Champion · Modern Pentathlon", src:"https://static.srpcdigital.com/2024-08/745168.jpeg", fit:"contain", position:"center" }
+];
+let heroGallery = HERO_GALLERY_DEFAULTS.map(x => ({...x}));
+let heroGalleryReady = false;
 const BOARD_DEFAULTS = [
   { roleEn: 'Board Advisor / Lead', roleAr: 'المشرف / مسؤول المكتب', name: '', photo: '', descriptionEn: 'Oversees the Executive Board and guides its strategic direction.', descriptionAr: 'يشرف على المكتب التنفيذي ويوجه مساره العام.' },
   { roleEn: 'Secretary', roleAr: 'الأمين', name: '', photo: '', descriptionEn: 'Leads the Executive Board and coordinates its work.', descriptionAr: 'يقود المكتب التنفيذي وينسق أعماله.' },
@@ -1333,7 +1365,7 @@ let unsubscribeBoard = onSnapshot(doc(db, 'siteContent', 'executiveBoard'), snap
     boardMembers = BOARD_DEFAULTS.map(x => ({...x}));
   }
   renderBoard();
-  if (admin) renderBoardAdminForm();
+  if (admin) { renderBoardAdminForm(); renderHeroGalleryAdmin(); }
 }, err => console.warn('Could not load Executive Board:', err));
 let unsubscribeWebsiteSettings = onSnapshot(doc(db, 'siteContent', 'websiteSettings'), snap => {
  const settings=snap.exists()?snap.data():{};
@@ -1743,6 +1775,96 @@ function getBoardMemberLabel(i) {
   if (i === 8) return 'Top row (beside the Lead)';
   return `Rapporteur ${i - 2}`;
 }
+
+function applyHeroGallery() {
+  document.querySelectorAll('.egypt-scene').forEach((figure, i) => {
+    const item = heroGallery[i] || HERO_GALLERY_DEFAULTS[i];
+    if (!item) return;
+    const img = figure.querySelector('img');
+    const caption = figure.querySelector('figcaption');
+    if (img && item.src) {
+      img.src = item.src;
+      img.style.objectFit = item.fit || 'contain';
+      img.style.objectPosition = item.position || 'center';
+      figure.style.setProperty('--scene-bg', `url("${item.src.replace(/["\\\\]/g, '')}")`);
+    }
+    if (caption) {
+      const credit = caption.querySelector('.photo-credit');
+      caption.innerHTML = `${esc(item.title || HERO_GALLERY_DEFAULTS[i].title)} <small>${esc(item.subtitle || '')}</small>`;
+      if (credit) caption.appendChild(credit);
+    }
+  });
+}
+function renderHeroGalleryAdmin() {
+  const host = $('heroGalleryAdminFields');
+  if (!host) return;
+  host.innerHTML = heroGallery.map((item, i) => `
+    <article class="hero-gallery-admin-item">
+      <div class="hero-gallery-admin-preview"><img id="heroPreview${i}" src="${esc(item.src || '')}" alt="Preview: ${esc(item.title)}" onerror="this.dataset.failed='1'" onload="this.dataset.failed='0'"></div>
+      <div class="hero-gallery-admin-controls">
+        <strong>${i+1}. ${esc(item.title || HERO_GALLERY_DEFAULTS[i].title)}</strong>
+        <label>Image URL / رابط الصورة<input type="url" data-hero="${i}" data-field="src" value="${esc(item.src || '')}" placeholder="https://example.com/photo.jpg"></label>
+        <div class="fields">
+          <label>Title<input data-hero="${i}" data-field="title" maxlength="90" value="${esc(item.title || '')}"></label>
+          <label>Subtitle<input data-hero="${i}" data-field="subtitle" maxlength="120" value="${esc(item.subtitle || '')}"></label>
+          <label>Image fit<select data-hero="${i}" data-field="fit"><option value="contain" ${item.fit === 'contain' ? 'selected' : ''}>Contain · show full photo</option><option value="cover" ${item.fit === 'cover' ? 'selected' : ''}>Cover · fill frame</option></select></label>
+          <label>Image position<input data-hero="${i}" data-field="position" value="${esc(item.position || 'center')}" placeholder="center / center 35%"></label>
+        </div>
+      </div>
+    </article>`).join('');
+}
+$('heroGalleryAdminFields').addEventListener('input', e => {
+  const input = e.target.closest('[data-hero]');
+  if (!input || !admin) return;
+  const i = Number(input.dataset.hero), field = input.dataset.field;
+  if (!heroGallery[i]) return;
+  heroGallery[i][field] = input.value.trim();
+  if (field === 'src') {
+    const preview = $('heroPreview' + i);
+    if (preview) preview.src = input.value.trim();
+  }
+});
+$('heroGalleryAdminFields').addEventListener('change', e => {
+  const input = e.target.closest('[data-hero]');
+  if (!input || !admin) return;
+  const i = Number(input.dataset.hero);
+  heroGallery[i][input.dataset.field] = input.value.trim();
+  if (input.dataset.field !== 'src') return;
+  const preview = $('heroPreview' + i);
+  if (preview) preview.src = input.value.trim();
+});
+$('saveHeroGalleryBtn').addEventListener('click', async () => {
+  if (!admin) return;
+  const btn = $('saveHeroGalleryBtn'), status = $('heroGalleryAdminStatus');
+  const cleaned = heroGallery.map((item, i) => {
+    const src = String(item.src || '').trim();
+    if (src && !/^https?:\\/\\//i.test(src)) throw new Error(`رابط الصورة رقم ${i+1} لازم يبدأ بـ https://`);
+    return { title:String(item.title || '').trim().slice(0,90), subtitle:String(item.subtitle || '').trim().slice(0,120), src, fit:item.fit === 'cover' ? 'cover' : 'contain', position:String(item.position || 'center').trim().slice(0,40) };
+  });
+  if (cleaned.some(x => !x.src)) { status.textContent = 'لازم تحط رابط صورة لكل شخصية.'; showToast(status.textContent, 'error'); return; }
+  btn.disabled = true; status.textContent = 'Saving…';
+  try {
+    await setDoc(doc(db, 'siteContent', 'heroGallery'), { images:cleaned, updatedAt:Date.now() });
+    heroGallery = cleaned; applyHeroGallery();
+    status.textContent = 'تم حفظ صور الواجهة بنجاح.';
+    showToast('تم حفظ صور الواجهة وظهرت للزوار');
+  } catch (err) {
+    console.error('Hero gallery save failed:', err);
+    status.textContent = 'فشل الحفظ. راجع صلاحيات Firestore لمستند siteContent/heroGallery.';
+    showToast('تعذر حفظ صور الواجهة', 'error');
+  }
+  btn.disabled = false;
+});
+onSnapshot(doc(db, 'siteContent', 'heroGallery'), snapshot => {
+  if (snapshot.exists() && Array.isArray(snapshot.data().images) && snapshot.data().images.length === HERO_GALLERY_DEFAULTS.length) {
+    heroGallery = snapshot.data().images.map((item, i) => ({...HERO_GALLERY_DEFAULTS[i], ...item}));
+  } else if (!heroGalleryReady) {
+    heroGallery = HERO_GALLERY_DEFAULTS.map(x => ({...x}));
+  }
+  heroGalleryReady = true;
+  applyHeroGallery();
+  if (admin) renderHeroGalleryAdmin();
+}, err => console.error('Could not load hero gallery:', err));
 
 function renderBoardAdminForm() {
   const host = $('boardAdminFields');
