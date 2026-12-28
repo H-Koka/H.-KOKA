@@ -1964,9 +1964,68 @@ footer:before {
   .stats > div,.btn:after,.alt:after,#creatorWatermark { transition:none!important; }
 }
 
+/* Royal website loading screen */
+@keyframes suLoaderHalo{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes suLoaderPulse{0%,100%{transform:scale(.96);opacity:.72}50%{transform:scale(1.04);opacity:1}}
+@keyframes suLoaderShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes suLoaderDot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-6px);opacity:1}}
+#suLoadingScreen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#203b61 0%,#101f36 42%,#081323 100%);color:#f5ead0;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#suLoadingScreen:before,#suLoadingScreen:after{content:"";position:absolute;width:min(82vw,680px);aspect-ratio:1;border:1px solid #c8a65d30;border-radius:50%;pointer-events:none}
+#suLoadingScreen:after{width:min(66vw,540px);border-style:dashed;border-color:#c8a65d25}
+#suLoadingScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.su-loader-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px;gap:13px}
+.su-loader-emblem{position:relative;width:142px;height:142px;display:grid;place-items:center;margin-bottom:10px}
+.su-loader-emblem:before,.su-loader-emblem:after{content:"";position:absolute;inset:5px;border:1px solid #c8a65d9c;border-radius:50%;box-shadow:0 0 24px #c8a65d20,inset 0 0 22px #c8a65d12}
+.su-loader-emblem:after{inset:-5px;border-color:#c8a65d55;border-style:dashed;animation:suLoaderHalo 18s linear infinite}
+.su-loader-scarab{font-size:70px;line-height:1;color:#e2c47b;text-shadow:0 0 24px #c8a65d80;animation:suLoaderPulse 2.4s ease-in-out infinite}
+.su-loader-corners{position:absolute;inset:0;color:#d7b96f;font-size:17px;display:flex;align-items:center;justify-content:space-between}
+.su-loader-title{margin:0;color:#f2dfb0;font:800 clamp(21px,4vw,30px)/1.2 Fraunces,Georgia,serif;letter-spacing:.09em;text-transform:uppercase}
+.su-loader-subtitle{margin:0;color:#c7d1df;font:600 11px/1.5 Manrope,Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase}
+.su-loader-rule{width:min(220px,60vw);height:2px;margin-top:12px;border-radius:9px;background:linear-gradient(90deg,transparent,#c8a65d,#f5e2ad,#c8a65d,transparent);background-size:200% 100%;animation:suLoaderShimmer 2s linear infinite}
+.su-loader-dots{display:flex;gap:7px;margin-top:4px}
+.su-loader-dots i{width:5px;height:5px;border-radius:50%;background:#e6c879;animation:suLoaderDot 1.05s ease-in-out infinite}
+.su-loader-dots i:nth-child(2){animation-delay:.14s}.su-loader-dots i:nth-child(3){animation-delay:.28s}
+body.su-loading{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#suLoadingScreen,.su-loader-emblem:after,.su-loader-scarab,.su-loader-rule,.su-loader-dots i{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
+<div id="suLoadingScreen" role="status" aria-live="polite" aria-label="Loading the Student Union website">
+  <div class="su-loader-content">
+    <div class="su-loader-emblem" aria-hidden="true">
+      <div class="su-loader-corners"><span>𓋹</span><span>𓆣</span></div>
+      <span class="su-loader-scarab">𓂀</span>
+    </div>
+    <p class="su-loader-title">5th District</p>
+    <p class="su-loader-subtitle">Student Union · Executive Board</p>
+    <div class="su-loader-rule" aria-hidden="true"></div>
+    <div class="su-loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</div>
+<script>
+(() => {
+  const screen = document.getElementById('suLoadingScreen');
+  if (!screen) return;
+  document.body.classList.add('su-loading');
+  let finished = false;
+  const startedAt = Date.now();
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    const remaining = Math.max(0, 1050 - (Date.now() - startedAt));
+    setTimeout(() => {
+      screen.classList.add('is-hidden');
+      document.body.classList.remove('su-loading');
+      setTimeout(() => screen.remove(), 650);
+    }, remaining);
+  };
+  if (document.readyState === 'complete') finish();
+  else window.addEventListener('load', finish, { once:true });
+  // Fail open if a remote asset stalls, so the site can never remain covered.
+  setTimeout(finish, 12000);
+})();
+</script>
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
 
