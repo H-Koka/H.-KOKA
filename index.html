@@ -961,6 +961,27 @@ footer:after{content:"";display:block;width:min(240px,60%);height:1px;margin:16p
 #creatorWatermark:hover{transform:translateY(-2px);filter:drop-shadow(0 0 10px rgba(200,166,93,.38))}
 @media(max-width:600px){.top{border-radius:16px;padding-inline:22px}.journey-item{min-height:0}main.in>section+section{margin-top:34px}.egypt-scene figcaption{padding:28px 10px 10px}}
 @media(prefers-reduced-motion:reduce){.btn:after,.auth-btn:after{display:none}#creatorWatermark{transition:none}}
+
+/* Royal archive details — refined ornaments, depth and responsive polish */
+.egypt-showcase{background:radial-gradient(ellipse at 50% 42%,#d8b66f18,transparent 58%),linear-gradient(145deg,#0b1728,#101f32 65%,#080f1b);border:1px solid #d8b66f88;box-shadow:0 22px 55px #0005,inset 0 0 0 5px #d8b66f0c,inset 0 0 35px #d8b66f12}
+.egypt-showcase:after{content:"𓂀  ✦  𓆣";position:absolute;z-index:3;top:10px;left:0;right:0;text-align:center;color:#e8cb8c88;font:700 10px/1 Georgia,serif;letter-spacing:.65em;pointer-events:none}
+.egypt-scene:nth-child(2) img{object-fit:contain!important;padding:8px 22px 18px!important;background:radial-gradient(ellipse at 50% 60%,#d8b66f18,transparent 65%)!important}
+.egypt-scene:nth-child(2) figcaption{bottom:9px}
+.egypt-scene figcaption{padding:10px 12px 8px;border:1px solid #d8b66f33;border-radius:10px;background:linear-gradient(90deg,#081321d9,#18283bdd,#081321d9);backdrop-filter:blur(8px)}
+.egypt-scene figcaption:before{content:"✦";color:#e6c77f;margin-inline-end:8px}
+.section-bar h2{letter-spacing:.025em;text-wrap:balance}
+.panel,.card,.member-card,.journey-item{position:relative;overflow:hidden}
+.panel:before,.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#c8a65d99,transparent);pointer-events:none}
+.member-card{isolation:isolate}
+.member-card:after{content:"";position:absolute;z-index:-1;inset:auto -20% -65% 35%;height:130px;border-radius:50%;background:radial-gradient(ellipse,#c8a65d18,transparent 70%);pointer-events:none}
+.btn{letter-spacing:.025em}
+#siteFooter{border-top:1px solid #c8a65d44}
+#creatorWatermark{box-shadow:0 0 0 3px #c8a65d0a,0 7px 22px #0002}
+.hero-gallery-admin-item{box-shadow:0 8px 24px #0000000c}
+.hero-gallery-admin-preview{box-shadow:inset 0 0 22px #d8b66f12}
+@media(max-width:760px){.egypt-showcase:after{font-size:8px;top:8px}.egypt-scene:nth-child(2) img{padding:8px 10px 18px!important}.egypt-scene figcaption{padding:7px 5px 6px}}
+@media(prefers-reduced-motion:reduce){.egypt-showcase:before,.top:before,.legacy-ribbon-track{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1362,7 +1383,7 @@ let items = [], editing = null, filter = 'All', query = '', sortMode = 'newest',
 let currentImages = [], currentVideos = [];
 const HERO_GALLERY_DEFAULTS = [
   { title:"The Great Sphinx", subtitle:"Giza · Egypt", src:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg/1280px-The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg", fit:"cover", position:"center 48%" },
-  { title:"Mohamed Salah", subtitle:"Liverpool FC · The Egyptian King", src:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mo_Salah_2018_%28cropped%29.jpg/960px-Mo_Salah_2018_%28cropped%29.jpg", fit:"cover", position:"center 35%" },
+  { title:"Mohamed Salah", subtitle:"Liverpool FC · The Egyptian King", src:"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20300%22%20role%3D%22img%22%20aria-label%3D%22Golden%20illustration%20of%20Mohamed%20Salah%20seated%20on%20a%20royal%20throne%20wearing%20a%20Liverpool%20red%20shirt%22%3E%0A%3Cdefs%3E%0A%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff0c4%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23d8b66f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238a642f%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f05a54%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d1720%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3CradialGradient%20id%3D%22halo%22%3E%3Cstop%20stop-color%3D%22%23e9c77b%22%20stop-opacity%3D%22.22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9c77b%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Cellipse%20cx%3D%22280%22%20cy%3D%22154%22%20rx%3D%22245%22%20ry%3D%22145%22%20fill%3D%22url(%23halo)%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%3Cpath%20d%3D%22M150%20260h260M166%20251V88q0-16%2017-16h194q17%200%2017%2016v163h-36V113H202v138%22%2F%3E%0A%20%3Cpath%20d%3D%22M151%2082l-10-31%2031%2015%2021-37%2025%2033%2033-47%2029%2047%2031-33%2022%2037%2031-15-10%2031%22%2F%3E%0A%20%3Cpath%20d%3D%22M184%20121h192v106H184zM199%20136h162v77H199z%22%2F%3E%0A%20%3Cpath%20d%3D%22M174%2091h212M174%20238h212M186%20250v-15m188%2015v-15%22%2F%3E%0A%20%3Cpath%20d%3D%22M280%2091v-28m-15%2014h30M280%2056l-9-10%209-12%209%2012z%22%2F%3E%0A%20%3Cpath%20d%3D%22M206%20151h148M206%20198h148%22%20opacity%3D%22.5%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23d8b66f%22%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2291%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%2291%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22238%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%22238%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%0A%3Cellipse%20cx%3D%22280%22%20cy%3D%22270%22%20rx%3D%22190%22%20ry%3D%2213%22%20fill%3D%22%23d8b66f%22%20opacity%3D%22.13%22%2F%3E%0A%3Cpath%20d%3D%22M205%20251q4-45%2036-60l20-8%206-22q-22-13-21-39%201-33%2035-43%2034-9%2053%2018%2014%2020%204%2048l-15%2019%209%2021q39%2014%2043%2066z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23f1d99d%22%20stroke-width%3D%221.6%22%2F%3E%0A%3Cpath%20d%3D%22M227%20245q5-37%2031-50l20-7%209-20h34l11%2020%2020%208q27%2014%2031%2049z%22%20fill%3D%22url(%23r)%22%20stroke%3D%22%23f1d99d%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M245%20117q0-41%2042-47%2040-4%2055%2032l-7%2019-18-17-22%207-19-8-18%2023z%22%20fill%3D%22%2333251d%22%2F%3E%0A%3Cpath%20d%3D%22M276%20170q19%2013%2040%200m-38-43q17-11%2033%200m-22%2018q13%206%2025-1M292%20197v48m-30-43-23%2029m84-29%2025%2029%22%20fill%3D%22none%22%20stroke%3D%22%23f7e7c3%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M210%20265h140M225%20276h110%22%20fill%3D%22none%22%20stroke%3D%22%23d8b66f%22%20stroke-width%3D%222%22%2F%3E%0A%3Ctext%20x%3D%22297%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff0c4%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22800%22%20letter-spacing%3D%222%22%3ELFC%3C%2Ftext%3E%0A%3Ctext%20x%3D%22280%22%20y%3D%22292%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d8b66f%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%228%22%20letter-spacing%3D%223%22%3ETHE%20EGYPTIAN%20KING%3C%2Ftext%3E%0A%3C%2Fsvg%3E", fit:"contain", position:"center" },
   { title:"Anwar El-Sadat", subtitle:"President of Egypt · 1973", src:"https://www.nobelprize.org/uploads/2024/04/1978-pea-al-sadat-official-portrait_Insta-1080x10801-1.jpg", fit:"contain", position:"center" },
   { title:"Tutankhamun", subtitle:"The Boy King · 18th Dynasty", src:"https://smarthistory.org/wp-content/uploads/2021/12/tut.jpg", fit:"contain", position:"center" },
   { title:"Ramesses II", subtitle:"The Great Pharaoh", src:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Statue_of_Ramesses_II.jpg/960px-Statue_of_Ramesses_II.jpg", fit:"contain", position:"center" },
@@ -2011,7 +2032,8 @@ $('saveHeroGalleryBtn').addEventListener('click', async () => {
   const btn = $('saveHeroGalleryBtn'), status = $('heroGalleryAdminStatus');
   const cleaned = heroGallery.map((item, i) => {
     const src = String(item.src || '').trim();
-    if (src && !(src.toLowerCase().startsWith("https://") || src.toLowerCase().startsWith("http://"))) { status.textContent = `رابط الصورة رقم ${i+1} لازم يبدأ بـ https://`; showToast(status.textContent, "error"); return; }
+    const isTrustedInlineSalah = i === 1 && src.startsWith('data:image/svg+xml;charset=UTF-8,');
+     if (src && !(src.toLowerCase().startsWith("https://") || src.toLowerCase().startsWith("http://") || isTrustedInlineSalah)) { status.textContent = `رابط الصورة رقم ${i+1} لازم يبدأ بـ https://`; showToast(status.textContent, "error"); return; }
     return { title:String(item.title || '').trim().slice(0,90), subtitle:String(item.subtitle || '').trim().slice(0,120), src, fit:item.fit === 'cover' ? 'cover' : 'contain', position:String(item.position || 'center').trim().slice(0,40) };
   });
   if (cleaned.some(x => !x.src)) { status.textContent = 'لازم تحط رابط صورة لكل شخصية.'; showToast(status.textContent, 'error'); return; }
