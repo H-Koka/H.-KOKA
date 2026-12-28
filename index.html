@@ -3717,7 +3717,7 @@ onAuthStateChanged(auth, user => {
     postViewCounts = new Map();
   }
 
-  $('admin').hidden = !admin;
+  $('admin').hidden = !(admin && location.hash === '#admin');
   $('adminLink').hidden = !admin;
   $('loginOpenBtn').hidden = admin;
   $('logoutBtn').hidden = !admin;
@@ -3973,6 +3973,10 @@ function route() {
   let v = rawHash.slice(1);
   if (v === 'admin' && !admin) v = 'home';
   if (!['activities', 'achievements', 'honour', 'gallery', 'admin', 'journey', 'board'].includes(v)) v = 'home';
+
+  // The admin dashboard must never remain in the document flow on public routes.
+  const adminSection = $('admin');
+  if (adminSection) adminSection.hidden = !(admin && v === 'admin');
 
   const isHome = v === 'home';
   document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', !isHome));
