@@ -562,20 +562,26 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 #creatorWatermark .creator-name{font:800 11px/1.2 Manrope,Arial,sans-serif;letter-spacing:.08em;color:var(--gold,#c8a65d)}
 
 
-/* Egyptian Legends portrait gallery */
+/* Animated gold-etched illustrated legends */
 .top{isolation:isolate}
 .top>*:not(.egypt-showcase){position:relative;z-index:2}
-.egypt-showcase{position:relative;z-index:2;width:100%;height:auto;margin:42px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:1000px}
-.egypt-person{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(216,182,111,.42);border-radius:18px;background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(7,20,38,.72));box-shadow:0 14px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
-.egypt-person:hover{transform:translateY(-7px);border-color:rgba(242,211,143,.9);box-shadow:0 22px 42px rgba(0,0,0,.32),0 0 28px rgba(216,182,111,.13)}
-.egypt-person img{display:block;width:100%;height:clamp(150px,18vw,225px);object-fit:cover;object-position:center 28%;filter:sepia(.22) saturate(.82) contrast(1.06);transition:filter .4s ease,transform .55s ease}
-.egypt-person:hover img{filter:sepia(.08) saturate(.98) contrast(1.08);transform:scale(1.045)}
-.egypt-person:after{content:"";position:absolute;inset:0 0 54px;pointer-events:none;background:linear-gradient(180deg,rgba(8,20,36,.02) 48%,rgba(8,20,36,.38) 100%),linear-gradient(125deg,rgba(216,182,111,.12),transparent 46%);mix-blend-mode:screen}
-.egypt-person figcaption{position:relative;z-index:1;padding:13px 12px 12px;text-align:center;color:#f7e7c3;font:800 clamp(12px,1.2vw,15px)/1.3 Manrope,Arial,sans-serif;letter-spacing:.055em;text-shadow:0 2px 12px #000}
-.egypt-person figcaption small{display:block;margin-top:5px;color:#d8b66f99;font:600 9px/1.4 Manrope,Arial,sans-serif;letter-spacing:.08em}
-.egypt-person figcaption small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:760px){.egypt-showcase{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}.egypt-person img{height:clamp(145px,42vw,210px)}.egypt-person figcaption{padding:11px 8px}.egypt-person figcaption small{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.egypt-person,.egypt-person img{transition:none}}
+.egypt-showcase{position:relative;z-index:2;width:min(100%,760px);height:clamp(270px,36vw,390px);margin:34px auto 0;overflow:hidden;border:1px solid rgba(216,182,111,.42);border-radius:24px;background:radial-gradient(ellipse at 50% 38%,rgba(216,182,111,.16),transparent 58%),linear-gradient(145deg,rgba(255,255,255,.075),rgba(5,16,30,.72));box-shadow:0 20px 54px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12)}
+.egypt-showcase:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(238,211,151,.08) 48%,transparent 70%);transform:translateX(-100%);animation:legendSweep 7s ease-in-out infinite}
+.egypt-scene{position:absolute;inset:10px 12px 38px;display:grid;place-items:center;opacity:0;animation:legendShow 20s infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.24))}
+.egypt-scene:nth-child(1){animation-delay:0s}.egypt-scene:nth-child(2){animation-delay:-5s}.egypt-scene:nth-child(3){animation-delay:-10s}.egypt-scene:nth-child(4){animation-delay:-15s}
+.egypt-scene svg{height:100%;width:100%;max-width:590px;overflow:visible}
+.egypt-scene figcaption{position:absolute;bottom:-30px;left:0;right:0;text-align:center;color:#f7e7c3;font:800 clamp(14px,1.7vw,19px)/1.2 Manrope,Arial,sans-serif;letter-spacing:.08em;text-shadow:0 2px 14px #000}
+.egypt-scene figcaption small{display:block;margin-top:5px;color:#d8b66f;font:700 9px/1.2 Manrope,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.egypt-scene .gold-line{fill:none;stroke:#e4c57f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.egypt-scene .gold-fill{fill:url(#legendGold)}
+.egypt-scene .soft-gold{fill:#d8b66f;opacity:.22}
+.egypt-progress{position:absolute;bottom:15px;left:18%;right:18%;height:2px;background:#d8b66f30;border-radius:4px;overflow:hidden}
+.egypt-progress:after{content:"";display:block;height:100%;width:25%;background:#e5c780;box-shadow:0 0 10px #e5c780;animation:legendProgress 20s linear infinite}
+@keyframes legendShow{0%,3%{opacity:0;transform:translateY(10px) scale(.985)}7%,21%{opacity:1;transform:translateY(0) scale(1)}25%,100%{opacity:0;transform:translateY(-7px) scale(1.01)}}
+@keyframes legendProgress{to{transform:translateX(400%)}}
+@keyframes legendSweep{0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@media(max-width:760px){.egypt-showcase{height:280px;margin-top:28px;border-radius:18px}.egypt-scene{inset:8px 8px 34px}.egypt-scene figcaption{bottom:-26px}.egypt-progress{left:16%;right:16%}}
+@media(prefers-reduced-motion:reduce){.egypt-scene,.egypt-progress:after,.egypt-showcase:before{animation:none}.egypt-scene:first-child{opacity:1}.egypt-scene:not(:first-child){opacity:0}}
 
 
 </style>
@@ -620,31 +626,54 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
       <a href="#board" data-i18n="navBoard">Executive board</a>
       <a href="#achievements" data-i18n="navAch">Achievements</a>
       <a href="#activities" data-i18n="navAct">Activities</a>
-      <a href="#gallery" data-i18n="navGal">Media gallery</a>
-      <a href="#admin" id="adminLink" hidden data-i18n="navAdmin">Admin</a>
-    </nav>
-  </div>
-  <div class="auth-box">
-    <button type="button" class="auth-btn" id="langBtn">Language: EN</button>
-    <a href="https://h-koka.github.io/H.-KOKA/admin-dashboard.html" class="auth-btn" style="text-decoration:none;display:block" data-i18n="adminDashboard">Admin Dashboard</a>
-    <button type="button" class="auth-btn" id="loginOpenBtn" data-i18n="ownerLogin">Owner Login</button>
-    <button type="button" class="auth-btn" id="logoutBtn" hidden data-i18n="signOut">Sign Out (Admin)</button>
-  </div>
-</aside>
-
-<div class="page">
-<div class="in top">
-  <div class="egypt-showcase" aria-label="Egyptian icons and modern Egyptian leadership">
-    <figure class="egypt-person">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sphinx_and_pyramids_of_Giza_panorama.jpg?width=1600" alt="The Great Sphinx of Giza with the pyramids of Khafre and Cheops behind it" loading="lazy" decoding="async">
-      <figcaption>The Great Sphinx<small>PHOTO · <a href="https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_(أبو_الهول).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></small></figcaption>
+      <a href="#gallery" d<div class="egypt-showcase" aria-label="A rotating gallery of illustrated Egyptian icons and Mohamed Salah">
+    <figure class="egypt-scene">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Golden illustration of the Great Sphinx with the pyramids behind it">
+        <defs><linearGradient id="legendGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c4"/><stop offset=".52" stop-color="#d8b66f"/><stop offset="1" stop-color="#8a642f"/></linearGradient><radialGradient id="legendSky"><stop stop-color="#d8b66f" stop-opacity=".3"/><stop offset="1" stop-color="#d8b66f" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="280" cy="160" rx="235" ry="125" fill="url(#legendSky)"/>
+        <path class="soft-gold" d="M225 238 305 55 390 238Z M330 238 418 83 505 238Z"/>
+        <path class="gold-line" d="m225 238 80-183 85 183m-60 0 88-155 87 155"/>
+        <path class="gold-line" d="M32 248Q280 228 528 248"/>
+        <path class="gold-fill" d="M65 245q22-25 65-31l25-17 3-27q-30-18-24-54 5-34 40-42l18-25 23 29q35 15 31 54l-12 38 17 35q41 11 58 40z"/>
+        <path class="gold-line" d="m164 119 21-38 27 6 20 28m-64 39q27 14 55-1m-53 29q26 10 50-2m-25 27v39m-18-166-5-27 23 16 12-35 16 34 22-15-8 35"/>
+        <circle cx="102" cy="70" r="3" fill="#f4d99d"/><circle cx="468" cy="48" r="2.5" fill="#f4d99d"/>
+      </svg>
+      <figcaption>The Great Sphinx<small>Giza · Egypt</small></figcaption>
     </figure>
-    <figure class="egypt-person">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Nefertiti_Bust_Neues_Museum_Berlin.jpg" alt="The painted bust of Queen Nefertiti" loading="lazy" decoding="async">
-      <figcaption>Queen Nefertiti<small>PHOTO · <a href="https://commons.wikimedia.org/wiki/File:Nefertiti_Bust_Neues_Museum_Berlin.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></small></figcaption>
+    <figure class="egypt-scene">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Gold line-art illustration inspired by Queen Nefertiti">
+        <ellipse cx="280" cy="155" rx="155" ry="125" fill="#d8b66f" opacity=".08"/>
+        <path class="gold-line" d="M190 252q8-53 48-66l16-15-7-28q-23-18-18-51 4-30 34-39l8-32 18 30 30-14 10 22 4 91-21 28 20 27q43 20 49 47z"/>
+        <path class="gold-fill" d="M220 102 205 45l69-28 78 35-12 105-20-22-8-78-48 9-25 69-18-6z"/>
+        <path class="gold-line" d="M231 113q20-15 40 0m24 0q19-14 38 0m-64 32q18 9 38 0m-18 15v26m-35 42q34 17 70 0M178 263h205M170 85h28m-14-14v28m195 22h24m-12-12v24"/>
+      </svg>
+      <figcaption>Queen Nefertiti<small>Elegance · Ancient Egypt</small></figcaption>
     </figure>
-    <figure class="egypt-person">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mohamed_Salah_Argentina_v_Egypt_7_July_2026-191.jpg?width=1200" alt="Mohamed Salah during Argentina v Egypt at the 2026 FIFA World Cup" loading="lazy" decoding="async">
+    <figure class="egypt-scene">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Stylized golden illustration of Mohamed Salah seated on a royal throne in a Liverpool red football shirt">
+        <defs><linearGradient id="liverpoolRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f05a54"/><stop offset="1" stop-color="#8d1720"/></linearGradient></defs>
+        <ellipse cx="280" cy="265" rx="195" ry="18" fill="#d8b66f" opacity=".12"/>
+        <path class="gold-fill" d="M160 253V93q0-17 17-17h206q17 0 17 17v160h-37V117H197v136z"/>
+        <path class="gold-line" d="M150 254h260M174 75l-10-29 32 15 22-39 25 34 35-47 31 47 26-34 20 39 30-15-10 29M177 115h206v112H177zM192 132h176v79H192z"/>
+        <path class="gold-fill" d="M205 251q4-45 36-60l20-8 6-22q-22-13-21-39 1-33 35-43 34-9 53 18 14 20 4 48l-15 19 9 21q39 14 43 66z"/>
+        <path fill="url(#liverpoolRed)" stroke="#f1d99d" stroke-width="2" d="M227 245q5-37 31-50l20-7 9-20h34l11 20 20 8q27 14 31 49z"/>
+        <path class="gold-line" d="M276 170q19 13 40 0m-38-43q17-11 33 0m-22 18q13 6 25-1M292 197v48m-30-43-23 29m84-29 25 29M210 265h140M225 276h110"/>
+        <path fill="#33251d" d="M245 117q0-41 42-47 40-4 55 32l-7 19-18-17-22 7-19-8-18 23z"/>
+        <text x="297" y="236" text-anchor="middle" fill="#fff0c4" font-size="10" font-weight="800" letter-spacing="2">LFC</text>
+      </svg>
+      <figcaption>Mohamed Salah<small>The King · Liverpool FC</small></figcaption>
+    </figure>
+    <figure class="egypt-scene">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Gold engraved-style illustration of President Anwar El-Sadat">
+        <ellipse cx="280" cy="155" rx="155" ry="128" fill="#d8b66f" opacity=".08"/>
+        <path class="gold-line" d="M164 260q8-70 61-86l30-11 4-24q-25-19-20-56 5-38 42-47 38-8 61 22 14 21 4 53l-15 28 5 25 33 12q47 18 55 84z"/>
+        <path class="gold-fill" d="M224 108q-1-64 57-75 54-5 71 49l-15 29-13-36-35-10-31 14-18 39z"/>
+        <path class="gold-line" d="M251 124q18-10 35 0m27 0q17-10 33 0m-55 25q18 7 35 0m-22 14v18m-34 17q27 18 61 0m-74 35h88m-127 28h170M186 55h-24m12-12v24m222 30h24m-12-12v24"/>
+      </svg>
+      <figcaption>Anwar El-Sadat<small>President · Egypt</small></figcaption>
+    </figure>
+    <div class="egypt-progress" aria-hidden="true"></div>
+  </div>coding="async">
       <figcaption>Mohamed Salah<small>PHOTO · BRYAN BERLIN / WIKIPORTRAITS · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small></figcaption>
     </figure>
     <figure class="egypt-person">
@@ -2524,7 +2553,7 @@ setInterval(() => { if (!location.hash.startsWith('#post=')) render(); }, 30000)
   if (observer) document.querySelectorAll('main>section,.journey-item,.member-card,.top-liked-panel').forEach(el => { el.classList.add('su-reveal'); observer.observe(el); });
 })();
 
-// Individual portrait cards replace the former rotating illustration.
+// Four illustrated legends rotate in sequence through CSS.
 applyLang(currentLang);
 updateSizeMeter();
 route();
