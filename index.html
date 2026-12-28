@@ -3328,10 +3328,13 @@ function renderExecutiveShowcase() {
     host.innerHTML = '<div class="egypt-scene executive-scene"><div class="showcase-initials">5D</div><figcaption>Executive Board<small>2026–2027</small></figcaption></div>' + progress;
     return;
   }
-  // Showcase sequence: member #9 first, then #1, #2, and onward.
-  const orderedMembers = members.length >= 9
-    ? [members[8], ...members.slice(0, 8), ...members.slice(9)]
-    : members;
+  // Shuffle the showcase on each render without changing the saved board order.
+  // Keep each member's photo, name and role together as one item.
+  const orderedMembers = [...members];
+  for (let i = orderedMembers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [orderedMembers[i], orderedMembers[j]] = [orderedMembers[j], orderedMembers[i]];
+  }
   const duration = Math.max(12, orderedMembers.length * 4);
   host.innerHTML = orderedMembers.map((m, i) => {
     const name = m.name || (currentLang === 'ar' ? 'عضو المكتب' : 'Board Member');
