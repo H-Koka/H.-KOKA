@@ -575,6 +575,10 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 .hero-heading-row h1{flex:1;min-width:0;margin:0;font-size:clamp(38px,5.4vw,68px);line-height:1.08}
 .egypt-showcase{position:relative;flex:0 0 min(42%,390px);height:250px;overflow:hidden;border:1px solid rgba(216,182,111,.48);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(5,16,30,.72));box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12)}
 .egypt-showcase:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(238,211,151,.12) 48%,transparent 70%);transform:translateX(-100%);animation:legendSweep 7s ease-in-out infinite}
+.executive-showcase .executive-scene{animation-name:legendShow;animation-timing-function:linear;animation-iteration-count:infinite}
+.executive-showcase .executive-scene img{width:100%;height:100%;object-fit:cover;object-position:center 30%;padding:0;background:linear-gradient(135deg,#101b2b,#1b2b43)}
+.executive-showcase .executive-scene figcaption{bottom:10px}
+.showcase-initials{width:100%;height:100%;display:grid;place-items:center;color:#e6c77f;font:800 clamp(42px,8vw,76px)/1 Fraunces,Georgia,serif;letter-spacing:.08em;background:radial-gradient(circle at 50% 35%,#c8a65d35,transparent 52%),linear-gradient(135deg,#101b2b,#1b2b43)}
 .egypt-scene{position:absolute;inset:0;display:grid;place-items:center;margin:0;opacity:0;animation:legendShow 36s infinite}
  .egypt-scene:nth-child(1){animation-delay:0s}.egypt-scene:nth-child(2){animation-delay:-4s}.egypt-scene:nth-child(3){animation-delay:-8s}.egypt-scene:nth-child(4){animation-delay:-12s}.egypt-scene:nth-child(5){animation-delay:-16s}.egypt-scene:nth-child(6){animation-delay:-20s}.egypt-scene:nth-child(7){animation-delay:-24s}.egypt-scene:nth-child(8){animation-delay:-28s}.egypt-scene:nth-child(9){animation-delay:-32s}
  .egypt-scene img{width:100%;height:100%;object-fit:contain;object-position:center;padding:0;background:linear-gradient(135deg,#101b2b,#1b2b43)}
@@ -1037,43 +1041,7 @@ footer:after{content:"";display:block;width:min(240px,60%);height:1px;margin:16p
   <div class="hero-kicker" data-i18n="heroKicker">Student leadership · 2026—2027</div>
   <div class="hero-heading-row">
     <h1 id="heroTitle">5th District<br><span style="color:#c8a65d">Students union</span></h1>
-    <div class="egypt-showcase" aria-label="Rotating photographs of Egyptian and national icons">
-      <figure class="egypt-scene" style='--scene-bg:url("https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg/1280px-The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg")'>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg/1280px-The_Great_Sphinx_of_Giza%2C_Cairo%2C_Egypt.jpg" alt="The Great Sphinx with the Pyramids of Giza behind it" loading="eager" decoding="async">
-        <figcaption>The Great Sphinx <small>Giza · Egypt</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:The_Great_Sphinx_of_Giza,_Cairo,_Egypt.jpg" target="_blank" rel="noopener noreferrer">Photo: CivArmy · CC BY 4.0</a></figcaption>
-      </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://upload.wikimedia.org/wikipedia/commons/thumb/af/af8011368791dfa0addeea6c7a0705f9/Mo_Salah_2018.jpg/960px-Mo_Salah_2018.jpg")'>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/af/af8011368791dfa0addeea6c7a0705f9/Mo_Salah_2018.jpg/960px-Mo_Salah_2018.jpg" alt="Mohamed Salah in Liverpool training kit" loading="eager" decoding="async" onerror="this.onerror=null;this.style.display='none'">
-        <figcaption>Mohamed Salah <small>Liverpool FC · The Egyptian King</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Mo_Salah_2018.jpg" target="_blank" rel="noopener noreferrer">Photo: Kevin Walsh · CC BY 2.0</a></figcaption>
-      </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://www.nobelprize.org/uploads/2024/04/1978-pea-al-sadat-official-portrait_Insta-1080x10801-1.jpg")'>
-        <img src="https://www.nobelprize.org/uploads/2024/04/1978-pea-al-sadat-official-portrait_Insta-1080x10801-1.jpg" alt="Official portrait of President Anwar El-Sadat" loading="lazy" decoding="async">
-        <figcaption>Anwar El-Sadat <small>President of Egypt · 1973</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Anwar_Sadat,_1973.jpg" target="_blank" rel="noopener noreferrer">Photo: Wikimedia Commons · Public domain</a></figcaption>
-      </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://smarthistory.org/wp-content/uploads/2021/12/tut.jpg")'>
-        <img src="https://smarthistory.org/wp-content/uploads/2021/12/tut.jpg" alt="Golden funerary mask of Tutankhamun" loading="lazy" decoding="async">
-        <figcaption>Tutankhamun <small>The Boy King · 18th Dynasty</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:The_golden_mask_of_Pharaoh_Tutankhamun.jpg" target="_blank" rel="noopener noreferrer">Photo: Egyptiankeng · CC BY-SA 4.0</a></figcaption>
-      </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Statue_of_Ramesses_II.jpg/960px-Statue_of_Ramesses_II.jpg")'>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Statue_of_Ramesses_II.jpg/960px-Statue_of_Ramesses_II.jpg" alt="Statue of Pharaoh Ramesses II" loading="lazy" decoding="async">
-        <figcaption>Ramesses II <small>The Great Pharaoh</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Statue_of_Ramesses_II.jpg" target="_blank" rel="noopener noreferrer">Photo: Wikimedia Commons · CC0</a></figcaption>
-      </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://upload.wikimedia.org/wikipedia/commons/0/0f/Magdi_Yacoub_%28cropped%29.JPG")'>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Magdi_Yacoub_%28cropped%29.JPG" alt="Professor Sir Magdi Yacoub" loading="lazy" decoding="async">
-        <figcaption>Dr. Magdi Yacoub <small>Cardiac Surgeon · Egypt</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Magdi_Yacoub_(cropped).JPG" target="_blank" rel="noopener noreferrer">Photo: Raafat · CC BY-SA 3.0</a></figcaption>
-      </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://www.alyaum.com/uploads/images/2024/02/23/2255233.jpg")'>
-        <img src="https://www.alyaum.com/uploads/images/2024/02/23/2255233.jpg" alt="Dr. Hany El-Nazer" loading="lazy" decoding="async">
-        <figcaption>Dr. Hany El-Nazer <small>Medicine &amp; Research · Egypt</small></figcaption>
-      </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Ahmed_Zewail_%282010%29.jpg/960px-Ahmed_Zewail_%282010%29.jpg")'>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Ahmed_Zewail_%282010%29.jpg/960px-Ahmed_Zewail_%282010%29.jpg" alt="Dr. Ahmed Zewail" loading="lazy" decoding="async">
-        <figcaption>Ahmed Zewail <small>Nobel Laureate · Chemistry</small><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Ahmed_Zewail_(2010).jpg" target="_blank" rel="noopener noreferrer">Photo: Simon Fraser University · CC BY 2.0</a></figcaption>
-      </figure>
-      <figure class="egypt-scene" style='--scene-bg:url("https://static.srpcdigital.com/2024-08/745168.jpeg")'>
-        <img src="https://static.srpcdigital.com/2024-08/745168.jpeg" alt="Olympic champion Ahmed El-Gendy" loading="lazy" decoding="async">
-        <figcaption>Ahmed El-Gendy <small>Olympic Champion · Modern Pentathlon</small></figcaption>
-      </figure>
+    <div class="egypt-showcase executive-showcase" id="executiveShowcase" aria-label="Rotating photographs of Executive Board members">
       <div class="egypt-progress" aria-hidden="true"></div>
     </div>
   </div>
@@ -1901,6 +1869,27 @@ function renderBoard() {
   leadershipGrid.innerHTML = renderMember(boardMembers[2], 2);
   rapporteursGrid.innerHTML = boardMembers.slice(3, 8).map((m, i) => renderMember(m, i + 3)).join('') + boardMembers.slice(9).map((m, i) => renderMember(m, i + 9)).join('');
   renderMobileBoardCarousel(renderMember);
+  renderExecutiveShowcase();
+}
+
+function renderExecutiveShowcase() {
+  const host = $('executiveShowcase');
+  if (!host) return;
+  const members = boardMembers.filter(m => m && (m.name || m.photo));
+  const progress = '<div class="egypt-progress" aria-hidden="true"></div>';
+  if (!members.length) {
+    host.innerHTML = '<div class="egypt-scene executive-scene"><div class="showcase-initials">5D</div><figcaption>Executive Board<small>2026–2027</small></figcaption></div>' + progress;
+    return;
+  }
+  const duration = Math.max(12, members.length * 4);
+  host.innerHTML = members.map((m, i) => {
+    const name = m.name || (currentLang === 'ar' ? 'عضو المكتب' : 'Board Member');
+    const role = currentLang === 'ar' ? (m.roleAr || m.roleEn || 'عضو المكتب') : (m.roleEn || m.roleAr || 'Executive Board');
+    const photo = /^(data:image\/|https?:\/\/)/i.test(m.photo || '') ? m.photo : '';
+    const initials = esc((name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('') || String(i + 1)).toUpperCase());
+    const visual = photo ? '<img src="' + esc(photo) + '" alt="' + esc(name) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async">' : '<div class="showcase-initials">' + initials + '</div>';
+    return '<figure class="egypt-scene executive-scene" style="animation-duration:' + duration + 's;animation-delay:-' + (i * 4) + 's">' + visual + '<figcaption>' + esc(name) + '<small>' + esc(role) + '</small></figcaption></figure>';
+  }).join('') + progress;
 }
 
 function renderMobileBoardCarousel(renderMember) {
