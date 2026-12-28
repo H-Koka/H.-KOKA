@@ -2090,7 +2090,7 @@ body.su-loading{overflow:hidden}
       <a href="#achievements" data-i18n="navAch">Achievements</a>
       <a href="#activities" data-i18n="navAct">Activities</a>
       <a href="#gallery" data-i18n="navGallery">Gallery</a>
-      <a href="#admin" id="adminLink" hidden>Admin dashboard</a>
+      <a href="./admin-dashboard.html" id="adminLink" hidden>Admin dashboard</a>
       <button type="button" class="aside-action" id="loginOpenBtn">Admin login</button>
       <button type="button" class="aside-action" id="logoutBtn" hidden>Sign out</button>
     </nav>
@@ -3551,7 +3551,7 @@ $('modalEditBtn').onclick = () => {
   renderVideoInputs();
   $('formTitle').textContent = 'Edit post';
   $('save').textContent = 'Save changes';
-  location.hash = 'admin';
+  location.href = './admin-dashboard.html';
 };
 
 $('modalDeleteBtn').onclick = async () => {
@@ -3717,7 +3717,7 @@ onAuthStateChanged(auth, user => {
     postViewCounts = new Map();
   }
 
-  $('admin').hidden = !(admin && location.hash === '#admin');
+  $('admin').hidden = true;
   $('adminLink').hidden = !admin;
   $('loginOpenBtn').hidden = admin;
   $('logoutBtn').hidden = !admin;
@@ -3951,7 +3951,7 @@ $('loginForm').onsubmit = async e => {
     } else {
       $('loginForm').reset();
       $('loginModal').close();
-      location.hash = 'admin';
+      location.href = './admin-dashboard.html';
       showToast(currentLang === 'ar' ? 'تم تسجيل دخول المشرف' : 'Signed in as Admin');
     }
   } catch (err) {
@@ -3971,12 +3971,15 @@ function route() {
   }
 
   let v = rawHash.slice(1);
-  if (v === 'admin' && !admin) v = 'home';
-  if (!['activities', 'achievements', 'honour', 'gallery', 'admin', 'journey', 'board'].includes(v)) v = 'home';
+  if (v === 'admin') {
+    location.replace('./admin-dashboard.html');
+    return;
+  }
+  if (!['activities', 'achievements', 'honour', 'gallery', 'journey', 'board'].includes(v)) v = 'home';
 
-  // The admin dashboard must never remain in the document flow on public routes.
+  // The legacy embedded admin panel is retired; administration lives on its own page.
   const adminSection = $('admin');
-  if (adminSection) adminSection.hidden = !(admin && v === 'admin');
+  if (adminSection) adminSection.hidden = true;
 
   const isHome = v === 'home';
   document.querySelectorAll('.top,.stats').forEach(e => e.classList.toggle('off', !isHome));
