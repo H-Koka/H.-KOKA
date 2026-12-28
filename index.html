@@ -2648,6 +2648,98 @@ main.in>section:before{
   .card,.member-card,.journey-item,.panel{transition:none!important}
 }
 
+
+
+/* FINAL ROYAL SIGNATURE — refined details across the public experience */
+.card,.member-card,.journey-item,.panel{
+  background-image:
+    linear-gradient(var(--gold),var(--gold)),
+    linear-gradient(var(--gold),var(--gold)),
+    linear-gradient(var(--gold),var(--gold)),
+    linear-gradient(var(--gold),var(--gold));
+  background-size:18px 1px,1px 18px,18px 1px,1px 18px;
+  background-position:12px 12px,12px 12px,calc(100% - 12px) calc(100% - 12px),calc(100% - 12px) calc(100% - 12px);
+  background-repeat:no-repeat;
+  background-color:var(--card);
+}
+.card,.member-card,.journey-item,.panel{
+  box-shadow:inset 0 0 0 1px rgba(200,166,93,.055),0 8px 24px rgba(8,22,42,.055);
+}
+.section-bar{
+  position:relative;
+  padding-bottom:11px;
+  border-bottom:1px solid rgba(200,166,93,.18);
+}
+.section-bar h2:after{
+  background:linear-gradient(90deg,rgba(200,166,93,.08),var(--gold),rgba(200,166,93,.08));
+  height:1px;
+  box-shadow:0 0 9px rgba(200,166,93,.22);
+}
+.section-bar h2:before{
+  content:"𓋹";
+  display:inline-grid;
+  place-items:center;
+  width:27px;height:27px;flex:0 0 27px;
+  border:1px solid rgba(200,166,93,.55);
+  border-radius:50%;
+  color:var(--gold);
+  font-size:14px;
+  line-height:1;
+  background:rgba(200,166,93,.07);
+  box-shadow:inset 0 0 0 3px rgba(200,166,93,.045),0 0 14px rgba(200,166,93,.10);
+}
+.member-role{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid rgba(200,166,93,.38);
+  border-radius:999px;
+  padding:5px 11px;
+  background:rgba(200,166,93,.075);
+  box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+.member-role:before{content:"𓂀";color:var(--gold);font-size:12px;line-height:1}
+.stats>div{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(200,166,93,.22);border-radius:12px;
+  background:linear-gradient(145deg,rgba(200,166,93,.09),transparent 65%),var(--card);
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 7px 20px rgba(8,22,42,.045);
+}
+.stats>div:after{
+  content:"";position:absolute;inset-inline-end:10px;top:10px;
+  width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg);opacity:.65;
+}
+.stats .num{text-shadow:0 2px 14px rgba(200,166,93,.18)}
+#photos.gallery img{
+  padding:4px;
+  background:linear-gradient(145deg,rgba(200,166,93,.24),rgba(200,166,93,.035)),var(--card);
+  box-shadow:0 8px 22px rgba(8,22,42,.10),inset 0 0 0 1px rgba(200,166,93,.18);
+}
+#photos.gallery img:hover{box-shadow:0 12px 28px rgba(8,22,42,.16),0 0 0 1px rgba(200,166,93,.55)}
+.top-liked-feature,.top-liked-row{background-image:linear-gradient(110deg,rgba(200,166,93,.075),transparent 58%)}
+footer#siteFooter{position:relative;background:radial-gradient(ellipse at 50% 0,rgba(200,166,93,.075),transparent 62%)}
+footer#siteFooter:before{
+  content:"";display:block;width:min(180px,42vw);height:1px;margin:0 auto 18px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7;
+}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.member-card:hover,.journey-item:hover,.panel:hover{
+    box-shadow:inset 0 0 0 1px rgba(200,166,93,.16),0 16px 34px rgba(8,22,42,.12),0 0 22px rgba(200,166,93,.075);
+  }
+  .stats>div:hover{border-color:rgba(200,166,93,.58);box-shadow:0 12px 26px rgba(8,22,42,.10),0 0 18px rgba(200,166,93,.10)}
+}
+@media(max-width:600px){
+  .section-bar{padding-bottom:9px}
+  .section-bar h2:before{width:23px;height:23px;flex-basis:23px;font-size:12px}
+  .card,.member-card,.journey-item,.panel{
+    background-size:13px 1px,1px 13px,13px 1px,1px 13px;
+    background-position:9px 9px,9px 9px,calc(100% - 9px) calc(100% - 9px),calc(100% - 9px) calc(100% - 9px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.member-card,.journey-item,.panel,#photos.gallery img,.stats>div{transition:none!important}
+}
+
 </style>
 </head>
 <body>
