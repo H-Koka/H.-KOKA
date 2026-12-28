@@ -576,6 +576,17 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 .egypt-showcase{position:relative;flex:0 0 min(42%,390px);height:250px;overflow:hidden;border:1px solid rgba(216,182,111,.48);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(5,16,30,.72));box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12)}
 .egypt-showcase:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(238,211,151,.12) 48%,transparent 70%);transform:translateX(-100%);animation:legendSweep 7s ease-in-out infinite}
 .executive-showcase .executive-scene{animation-name:legendShow;animation-timing-function:linear;animation-iteration-count:infinite}
+/* Royal portrait frame: balanced crop, layered gold borders and corner ornaments */
+.executive-showcase{aspect-ratio:1.56/1;min-width:0;border:2px solid #d9b86f;outline:1px solid #d9b86f66;outline-offset:5px;border-radius:18px;box-shadow:0 22px 52px #0008,0 0 28px #d8b66f24,inset 0 0 0 5px #081321,inset 0 0 0 7px #d8b66f55}
+.executive-showcase .executive-scene{overflow:hidden;isolation:isolate}
+.executive-showcase .executive-scene:before{content:"";position:absolute;z-index:2;inset:11px;border:1px solid #e8cb8c99;box-shadow:inset 0 0 22px #050b1455;pointer-events:none}
+.executive-showcase .executive-scene:after{content:"𓂀  ✦  𓆣";position:absolute;z-index:2;top:17px;left:0;right:0;text-align:center;color:#f0d89b;font:700 11px/1 Georgia,serif;letter-spacing:.5em;text-shadow:0 2px 8px #000;pointer-events:none}
+.executive-showcase .executive-scene img{transform:scale(1.015);transition:transform 5s ease;filter:saturate(.92) contrast(1.04)}
+.executive-showcase .executive-scene figcaption{left:18px;right:18px;bottom:17px;border:1px solid #e3c47b77;border-radius:12px;padding:15px 12px 11px;background:linear-gradient(90deg,#071321ed,#15263be8,#071321ed);box-shadow:0 8px 24px #0006;backdrop-filter:blur(10px)}
+.executive-showcase .executive-scene figcaption small{font-size:10px;letter-spacing:.13em}
+.executive-showcase .showcase-initials{position:relative}
+.executive-showcase .showcase-initials:after{content:"𓋹";position:absolute;bottom:24%;font-size:24px;color:#e6c77f99}
+
 .executive-showcase .executive-scene img{width:100%;height:100%;object-fit:cover;object-position:center 30%;padding:0;background:linear-gradient(135deg,#101b2b,#1b2b43)}
 .executive-showcase .executive-scene figcaption{bottom:10px}
 .showcase-initials{width:100%;height:100%;display:grid;place-items:center;color:#e6c77f;font:800 clamp(42px,8vw,76px)/1 Fraunces,Georgia,serif;letter-spacing:.08em;background:radial-gradient(circle at 50% 35%,#c8a65d35,transparent 52%),linear-gradient(135deg,#101b2b,#1b2b43)}
@@ -1881,8 +1892,12 @@ function renderExecutiveShowcase() {
     host.innerHTML = '<div class="egypt-scene executive-scene"><div class="showcase-initials">5D</div><figcaption>Executive Board<small>2026–2027</small></figcaption></div>' + progress;
     return;
   }
-  const duration = Math.max(12, members.length * 4);
-  host.innerHTML = members.map((m, i) => {
+  // Showcase sequence: member #9 first, then #1, #2, and onward.
+  const orderedMembers = members.length >= 9
+    ? [members[8], ...members.slice(0, 8), ...members.slice(9)]
+    : members;
+  const duration = Math.max(12, orderedMembers.length * 4);
+  host.innerHTML = orderedMembers.map((m, i) => {
     const name = m.name || (currentLang === 'ar' ? 'عضو المكتب' : 'Board Member');
     const role = currentLang === 'ar' ? (m.roleAr || m.roleEn || 'عضو المكتب') : (m.roleEn || m.roleAr || 'Executive Board');
     const photo = /^(data:image\/|https?:\/\/)/i.test(m.photo || '') ? m.photo : '';
