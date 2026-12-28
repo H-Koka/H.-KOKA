@@ -1101,6 +1101,176 @@ button:focus-visible,a:focus-visible,.btn:focus-visible{
   .gallery img:hover,.journey-item:hover{transform:none}
 }
 
+
+
+/* PHARAONIC GRAPHICS EXPANSION — celestial gold, carved stone and temple geometry */
+:root{
+  --temple-gold:#e8ca87;
+  --temple-bronze:#9e773b;
+  --lapis:#152d4b;
+  --papyrus:#d9c79d;
+}
+@keyframes templeGlow{
+  0%,100%{opacity:.42;filter:drop-shadow(0 0 3px rgba(232,202,135,.18))}
+  50%{opacity:.9;filter:drop-shadow(0 0 12px rgba(232,202,135,.5))}
+}
+@keyframes orbitGlyph{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes goldSweep{
+  0%{background-position:-180% 0}
+  100%{background-position:180% 0}
+}
+@keyframes sandShimmer{
+  0%,100%{opacity:.14;transform:translateY(0)}
+  50%{opacity:.28;transform:translateY(-3px)}
+}
+/* A subtle papyrus-and-starlight texture behind the whole archive */
+body{
+  background-image:
+    radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.095),transparent 28%),
+    radial-gradient(ellipse at 92% 38%,rgba(30,67,105,.075),transparent 30%),
+    repeating-linear-gradient(0deg,transparent 0 42px,rgba(200,166,93,.018) 43px,transparent 44px);
+  background-attachment:fixed;
+}
+.top{
+  isolation:isolate;
+  border:1px solid rgba(232,202,135,.24);
+  box-shadow:0 24px 65px rgba(5,13,25,.24),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.top:before{
+  text-shadow:0 0 18px rgba(232,202,135,.5);
+  animation:templeGlow 5s ease-in-out infinite;
+}
+.top:after{
+  border-color:rgba(232,202,135,.32);
+  box-shadow:0 0 0 28px rgba(200,166,93,.045),0 0 0 58px rgba(200,166,93,.025),inset 0 0 34px rgba(232,202,135,.04);
+}
+/* Temple lintel above every main section */
+main.in>section>h2{
+  position:relative;
+  padding:13px 15px 15px;
+  border-top:1px solid rgba(200,166,93,.34);
+  border-bottom:1px solid rgba(200,166,93,.18);
+  background:linear-gradient(90deg,rgba(200,166,93,.075),transparent 72%);
+}
+main.in>section>h2:before{
+  content:"𓋹";
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;height:34px;
+  border:1px solid rgba(200,166,93,.48);
+  border-radius:50%;
+  color:var(--temple-gold);
+  font:700 18px/1 Georgia,serif;
+  text-shadow:0 0 12px rgba(232,202,135,.45);
+  box-shadow:inset 0 0 12px rgba(200,166,93,.09),0 0 16px rgba(200,166,93,.08);
+}
+main.in>section>h2:after{
+  height:2px;
+  background:linear-gradient(90deg,rgba(200,166,93,.6),rgba(200,166,93,.08),transparent);
+}
+/* Gold corner engraving on the journey panels */
+.journey-item{
+  background-image:
+    linear-gradient(var(--temple-gold),var(--temple-gold)),
+    linear-gradient(var(--temple-gold),var(--temple-gold)),
+    linear-gradient(var(--temple-gold),var(--temple-gold)),
+    linear-gradient(var(--temple-gold),var(--temple-gold));
+  background-repeat:no-repeat;
+  background-size:18px 1px,1px 18px,18px 1px,1px 18px;
+  background-position:top 8px left 9px,top 8px left 9px,bottom 8px right 9px,bottom 8px right 9px;
+}
+.journey-item:after{
+  content:"𓇳";
+  position:absolute;
+  inset-inline-end:13px;
+  top:10px;
+  color:rgba(200,166,93,.34);
+  font:18px/1 Georgia,serif;
+  pointer-events:none;
+  animation:sandShimmer 6s ease-in-out infinite;
+}
+/* Royal-card engraved top edge and faint lapis depth */
+.member-card{
+  background-image:linear-gradient(145deg,rgba(200,166,93,.055),transparent 42%);
+  box-shadow:0 12px 28px rgba(8,22,42,.09),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.member-avatar{
+  box-shadow:0 0 0 5px rgba(200,166,93,.08),0 0 24px rgba(200,166,93,.14);
+}
+/* Richer, museum-like image gallery frames */
+.gallery{
+  gap:14px;
+}
+.gallery img{
+  outline:1px solid rgba(232,202,135,.28);
+  outline-offset:-5px;
+  background:linear-gradient(135deg,#10213a,#263b58);
+}
+.egypt-showcase,.executive-showcase{
+  box-shadow:0 24px 65px rgba(0,0,0,.32),inset 0 0 0 1px rgba(232,202,135,.18),inset 0 0 60px rgba(200,166,93,.07)!important;
+}
+.egypt-showcase:after{
+  text-shadow:0 0 10px rgba(232,202,135,.55);
+}
+.egypt-scene figcaption,.executive-scene figcaption{
+  border-top:1px solid rgba(232,202,135,.35);
+}
+/* Animated sun-disc accent in the hero label */
+.hero-kicker{
+  position:relative;
+  text-shadow:0 0 14px rgba(232,202,135,.24);
+}
+.hero-kicker:after{
+  content:"";
+  width:7px;height:7px;
+  border:1px solid var(--temple-gold);
+  border-radius:50%;
+  box-shadow:0 0 0 4px rgba(232,202,135,.09),0 0 14px rgba(232,202,135,.45);
+  animation:templeGlow 3.8s ease-in-out infinite;
+}
+/* Polished buttons with a restrained metallic glint */
+.btn,.menu-toggle,.theme-switch,.mobile-board-controls button{
+  box-shadow:0 5px 16px rgba(5,13,25,.09);
+}
+.btn:hover{
+  box-shadow:0 8px 24px rgba(200,166,93,.24),inset 0 1px 0 rgba(255,255,255,.25);
+}
+#siteFooter{
+  position:relative;
+  overflow:hidden;
+  background-image:linear-gradient(90deg,transparent,rgba(200,166,93,.075),transparent);
+}
+#siteFooter:before{
+  content:"𓂀   𓋹   𓇳   𓆣   𓊹";
+  display:block;
+  padding:17px 10px 0;
+  color:rgba(200,166,93,.48);
+  font:16px/1.4 Georgia,serif;
+  letter-spacing:.65em;
+  text-align:center;
+  pointer-events:none;
+}
+#creatorWatermark{
+  border:1px solid rgba(232,202,135,.7);
+  background:linear-gradient(135deg,rgba(200,166,93,.12),rgba(200,166,93,.035));
+}
+/* Keep the ornamentation elegant and responsive */
+@media(max-width:600px){
+  main.in>section>h2{padding:10px 8px 12px}
+  main.in>section>h2:before{width:29px;height:29px;flex-basis:29px;font-size:16px}
+  .top:before{letter-spacing:.16em}
+  .journey-item{background-size:13px 1px,1px 13px,13px 1px,1px 13px}
+  #siteFooter:before{font-size:12px;letter-spacing:.32em}
+  .gallery img{outline-offset:-4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .top:before,.journey-item:after,.hero-kicker:after{animation:none!important}
+}
+
 </style>
 </head>
 <body>
