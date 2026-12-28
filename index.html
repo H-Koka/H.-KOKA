@@ -1965,15 +1965,11 @@ footer:before {
 }
 
 
-/* Royal experience pack: subtle particles, seals, cursor and transitions */
+/* Royal experience pack: subtle particles, seals and transitions */
 @keyframes suGoldDrift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-22px,0)}100%{transform:translate3d(-12px,14px,0)}}
 .royal-particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 12% 22%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 76% 18%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 42% 72%,#d8b76b 0 1.2px,transparent 2px),radial-gradient(circle at 88% 82%,#d8b76b 0 1px,transparent 2px),radial-gradient(circle at 22% 88%,#d8b76b 0 1px,transparent 2px);background-size:230px 210px,310px 280px,270px 240px,360px 300px,290px 260px;animation:suGoldDrift 24s ease-in-out infinite alternate}
 main.in>section h2:before{content:"𓂀";display:inline-grid;place-items:center;color:var(--gold);font:20px/1 Georgia,serif;text-shadow:0 0 12px #c8a65d66;flex:0 0 auto}
 .royal-page-transition main.in>section:not(.off){animation:suPageEnter .34s cubic-bezier(.2,.8,.2,1) both}
-#suRoyalCursor{position:fixed;left:0;top:0;width:18px;height:18px;border:1px solid #d8b76b;border-radius:50%;pointer-events:none;z-index:99990;transform:translate(-50%,-50%);opacity:0;box-shadow:0 0 13px #c8a65d66;transition:width .16s,height .16s,opacity .2s}
-#suRoyalCursor:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#d8b76b}
-body.su-cursor-active #suRoyalCursor{opacity:.8}
-body.su-cursor-active:has(a:hover,button:hover,[data-open]:hover) #suRoyalCursor{width:28px;height:28px}
 #suSoundToggle{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid #c8a65d;background:linear-gradient(145deg,#14294a,#081323);color:#e7c77e;box-shadow:0 8px 22px #0004;cursor:pointer;font-size:17px}
 #suSoundToggle[aria-pressed="true"]{background:linear-gradient(145deg,#c8a65d,#f2dfa8);color:#142238}
 #suGalleryLightbox{max-width:min(94vw,1100px);width:94vw;max-height:92vh;padding:12px;background:#091426;border:1px solid #c8a65d;overflow:hidden}
@@ -1984,8 +1980,7 @@ body.su-cursor-active:has(a:hover,button:hover,[data-open]:hover) #suRoyalCursor
 .su-lightbox-bar button{border:1px solid #c8a65d;background:#14294a;color:#f2dfb0;border-radius:999px;padding:7px 13px;cursor:pointer}
 #photos.gallery img{cursor:zoom-in;transition:transform .25s,filter .25s}
 #photos.gallery img:hover{transform:translateY(-4px) scale(1.015);filter:brightness(1.08)}
-@media(pointer:coarse),(max-width:700px){#suRoyalCursor{display:none}}
-@media(prefers-reduced-motion:reduce){.royal-particles{animation:none}#suRoyalCursor{display:none}.royal-page-transition main.in>section:not(.off){animation:none}}
+@media(prefers-reduced-motion:reduce){.royal-particles{animation:none}.royal-page-transition main.in>section:not(.off){animation:none}}
 
 /* Royal website loading screen */
 @keyframes suLoaderHalo{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
@@ -2269,7 +2264,6 @@ body.su-loading{overflow:hidden}
 
 
 <div class="royal-particles" aria-hidden="true"></div>
-<div id="suRoyalCursor" aria-hidden="true"></div>
 <button type="button" id="suSoundToggle" aria-label="Enable sound effects" aria-pressed="false" title="Sound effects off">♪</button>
 <dialog id="suGalleryLightbox" aria-label="Photo gallery viewer">
   <div class="su-lightbox-frame"><img id="suGalleryImage" alt=""></div>
@@ -4127,14 +4121,7 @@ route();
 /* Royal interactions: intentionally lightweight and opt-in where appropriate. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cursor = document.getElementById('suRoyalCursor');
-  if (cursor && matchMedia('(pointer:fine)').matches && !reduce) {
-    document.body.classList.add('su-cursor-active');
-    let raf = 0, x = 0, y = 0;
-    addEventListener('mousemove', e => { x=e.clientX; y=e.clientY; if(!raf) raf=requestAnimationFrame(()=>{cursor.style.left=x+'px';cursor.style.top=y+'px';raf=0;}); }, {passive:true});
-    addEventListener('mouseleave',()=>cursor.style.opacity='0');
-    addEventListener('mouseenter',()=>cursor.style.opacity='');
-  }
+}
   const soundButton = document.getElementById('suSoundToggle');
   let soundOn = localStorage.getItem('su-sound') === 'on';
   const paintSound = () => {
