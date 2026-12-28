@@ -3641,6 +3641,10 @@ onAuthStateChanged(auth, user => {
     location.hash = 'home';
   } else if (adminChanged && location.hash === '#admin') {
     route();
+  } else if (!location.hash) {
+    // Apply the default Home route on first load so an authenticated admin panel
+    // does not remain visible at the bottom of the public page.
+    route();
   }
 
   render();
