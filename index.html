@@ -2334,17 +2334,44 @@ main.in>section.su-reveal{transition:opacity .65s ease,transform .65s cubic-bezi
  .top,.top:after,.hero-actions .btn,.journey-item,.member-card,#posts>.card .card-media img{transition:none!important}
 }
 
+/* SIGNATURE PRELOADER — refined royal identity */
+#suLoadingScreen{background:radial-gradient(ellipse at 50% 43%,#29466d 0%,#122541 39%,#07111f 100%)}
+#suLoadingScreen:before{width:min(86vw,720px);border-color:#d8b86d38;box-shadow:0 0 90px #c8a65d0c}
+#suLoadingScreen:after{width:min(68vw,560px);border-style:dotted;animation:suLoaderHalo 42s linear infinite reverse}
+.su-loader-content{gap:15px}
+.su-loader-emblem{width:156px;height:156px}
+.su-loader-emblem:before{inset:9px;box-shadow:0 0 34px #c8a65d24,inset 0 0 30px #c8a65d18}
+.su-loader-emblem:after{inset:-8px}
+.su-loader-scarab{font-size:76px}
+.su-loader-title{letter-spacing:.13em;text-shadow:0 5px 28px #c8a65d30}
+.su-loader-subtitle{letter-spacing:.2em}
+.su-loader-rule{position:relative;overflow:hidden;width:min(250px,64vw);height:2px;background:#ffffff20;border-radius:99px}
+.su-loader-rule:after{content:"";position:absolute;inset:0;width:42%;background:linear-gradient(90deg,transparent,#e5c77d,transparent);animation:suLoaderShimmer 2.2s ease-in-out infinite}
+.su-loader-seal{color:#d8b86d;font-size:12px;letter-spacing:.34em;opacity:.72;margin-top:1px}
+.su-loader-orbit{position:absolute;inset:-17px;border:1px solid #d8b86d38;border-radius:50%;transform:rotate(-28deg) scaleY(.34);pointer-events:none}
+.su-loader-orbit:after{content:"";position:absolute;width:6px;height:6px;top:50%;left:4px;border-radius:50%;background:#f0d38b;box-shadow:0 0 12px #f0d38b}
+@media(max-width:520px){.su-loader-emblem{width:132px;height:132px}.su-loader-scarab{font-size:64px}}
+/* PHARAONIC SIGNATURE — subtle section markers that animate on reveal */
+main.in>section{position:relative}
+main.in>section>h2:before{content:"𓂀";display:inline-grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #c8a65d65;border-radius:50%;color:#c8a65d;font:500 17px/1 Georgia,serif;text-shadow:0 0 14px #c8a65d45;opacity:.78;transform:rotate(-12deg) scale(.92);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .65s,color .65s,box-shadow .65s}
+main.in>section.royal-visible>h2:before,main.in>section.su-visible>h2:before{transform:rotate(0) scale(1);opacity:1;color:#d8b86d;box-shadow:0 0 0 5px #c8a65d0b,0 0 22px #c8a65d20}
+main.in>section>h2:after{background:linear-gradient(90deg,#c8a65d55,var(--line) 28%,var(--line))}
+@media(max-width:520px){main.in>section>h2:before{flex-basis:29px;width:29px;height:29px;font-size:15px}main.in>section>h2{gap:10px}}
+@media(prefers-reduced-motion:reduce){.su-loader-emblem:after,.su-loader-orbit:after,.su-loader-rule:after{animation:none!important}main.in>section>h2:before{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div id="suLoadingScreen" role="status" aria-live="polite" aria-label="Loading the Student Union website">
   <div class="su-loader-content">
     <div class="su-loader-emblem" aria-hidden="true">
+      <div class="su-loader-orbit"></div>
       <div class="su-loader-corners"><span>𓋹</span><span>𓆣</span></div>
       <span class="su-loader-scarab">𓂀</span>
     </div>
     <p class="su-loader-title">5th District</p>
     <p class="su-loader-subtitle">Student Union · Executive Board</p>
+    <p class="su-loader-seal" aria-hidden="true">𓏏 · 𓊹 · 𓋹</p>
     <div class="su-loader-rule" aria-hidden="true"></div>
     <div class="su-loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
