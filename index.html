@@ -997,6 +997,32 @@ footer:after{content:"";display:block;width:min(240px,60%);height:1px;margin:16p
 @media(max-width:760px){.egypt-showcase:after{font-size:8px;top:8px}.egypt-scene:nth-child(2) img{padding:8px 10px 18px!important}.egypt-scene figcaption{padding:7px 5px 6px}}
 @media(prefers-reduced-motion:reduce){.egypt-showcase:before,.top:before,.legacy-ribbon-track{animation:none!important}}
 
+
+/* Clean portrait treatment: remove prominent protruding borders */
+.egypt-showcase{
+  border:0!important;
+  outline:0!important;
+  outline-offset:0!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.24)!important;
+  border-radius:18px;
+  overflow:hidden;
+}
+.egypt-showcase:after{display:none!important}
+.executive-showcase{
+  border:0!important;
+  outline:0!important;
+  outline-offset:0!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.28)!important;
+  border-radius:18px;
+  overflow:hidden;
+}
+.executive-showcase .executive-scene:before,
+.executive-showcase .executive-scene:after{display:none!important}
+.executive-showcase .executive-scene img{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
 </style>
 </head>
 <body>
