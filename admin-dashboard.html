@@ -155,6 +155,27 @@ td{padding:13px 14px}
  .grid{display:block}
 }
 
+
+/* REPUBLIC-LEVEL SIGNATURE DESIGN SYSTEM — private admin workspace */
+:root{--admin-gold:#d5b66f}
+body{background-image:radial-gradient(ellipse at 10% 0%,rgba(200,166,93,.1),transparent 30%),radial-gradient(ellipse at 95% 55%,rgba(33,63,105,.08),transparent 35%)}
+.sidebar{box-shadow:12px 0 38px rgba(3,10,20,.24);border-inline-end:1px solid rgba(232,202,135,.55)}
+header,.topbar,.admin-header{backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(4,12,24,.16)}
+.panel,.stat-card,.metric-card,.board-row,.settings-card{border:1px solid color-mix(in srgb,var(--line,#dfe4ec) 70%,#c8a65d 30%);box-shadow:0 12px 28px rgba(5,14,28,.07),inset 0 1px rgba(255,255,255,.42)}
+button,.btn{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+button:hover,.btn:hover{box-shadow:0 8px 20px rgba(5,14,28,.14),0 0 13px rgba(200,166,93,.13)}
+button:active,.btn:active{transform:translateY(1px) scale(.99)}
+input,select,textarea{transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#c8a65d!important;box-shadow:0 0 0 3px rgba(200,166,93,.13)!important;outline:none}
+.section-title:after,.panel-title:after{content:"𓋹";color:#c8a65d;font:16px Georgia,serif;margin-inline-start:10px}
+.stat-card,.metric-card{position:relative;overflow:hidden}
+.stat-card:after,.metric-card:after{content:"𓂀";position:absolute;inset-inline-end:12px;bottom:4px;color:rgba(200,166,93,.17);font:30px Georgia,serif;pointer-events:none}
+table thead th{background:linear-gradient(100deg,#14294a,#203d64)!important;color:#f1dfb1!important}
+tr:hover td{background:rgba(200,166,93,.055)}
+:focus-visible{outline:2px solid #c8a65d!important;outline-offset:3px}
+@media(max-width:700px){.panel,.stat-card,.metric-card{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){button,.btn,input,select,textarea{transition:none!important}}
+
 </style>
 </head>
 <body>
