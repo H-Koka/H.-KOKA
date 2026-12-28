@@ -572,7 +572,24 @@ body{background-image:radial-gradient(ellipse at 8% 12%,rgba(200,166,93,.075),tr
 .aside-action[hidden]{display:none}
 
 /* Creator signature watermark */
-#siteFooter{position:relative;display:flex;flex-direction:column;align-items:center;gap:13px;padding-bottom:24px}
+#siteFooter{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;padding:42px clamp(18px,5vw,48px) 0;text-align:center;isolation:isolate}
+.footer-identity{display:grid;justify-items:center;gap:11px;max-width:680px}
+.footer-kicker,.footer-social-label{color:#d8bd79;font:800 9px/1.5 Manrope,Arial,sans-serif;letter-spacing:.24em}
+.footer-kicker{padding:7px 13px;border:1px solid #c8a65d55;border-radius:999px;background:#c8a65d0d}
+.footer-description{max-width:620px;margin:0;color:#e7eaf0;font-size:clamp(13px,1.5vw,15px);line-height:1.9;opacity:.84}
+.footer-social-wrap{display:grid;justify-items:center;gap:8px;min-height:24px}
+.footer-social-label{font-size:8px;opacity:.7}
+.site-social-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;margin:0}
+.site-social-links a{display:inline-flex;align-items:center;justify-content:center;min-width:94px;padding:8px 14px;border:1px solid #c8a65d55;border-radius:999px;color:#f2dfb1;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.04em;transition:background .2s,border-color .2s,transform .2s}
+.site-social-links a:hover{background:#c8a65d1c;border-color:#d8bd79;transform:translateY(-2px)}
+.footer-signature{margin-top:2px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(100%,1040px);margin-top:7px;padding:15px 0 17px;border-top:1px solid #c8a65d38;color:#d7dce5;font:700 8px/1.5 Manrope,Arial,sans-serif;letter-spacing:.13em;opacity:.82}
+.footer-home-link{display:inline-flex;align-items:center;gap:8px;color:#e5c77f;text-decoration:none;white-space:nowrap}
+.footer-home-link span:last-child{display:grid;place-items:center;width:22px;height:22px;border:1px solid #c8a65d77;border-radius:50%;font-size:13px;transition:transform .2s}
+.footer-home-link:hover span:last-child{transform:translateY(-3px)}
+.footer-credit{color:#d8bd79}
+@media(max-width:620px){#siteFooter{gap:17px;padding:34px 16px 0}.footer-kicker{font-size:8px;letter-spacing:.15em}.footer-description{font-size:13px;max-width:340px}.footer-bottom{display:grid;grid-template-columns:1fr auto;gap:10px;text-align:start;font-size:7px}.footer-credit{grid-column:1/-1}.site-social-links a{min-width:88px;padding:8px 12px}.footer-signature{gap:8px}.footer-caption{font-size:7px;letter-spacing:.12em}.footer-seal{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.site-social-links a,.footer-home-link span:last-child{transition:none}}
 #creatorWatermark{display:inline-flex;align-items:center;gap:9px;margin:0 12px 0 auto;padding:6px 11px;border:1px solid #c8a65d55;border-radius:999px;background:linear-gradient(110deg,#c8a65d18,#ffffff08);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s,background .2s;white-space:nowrap;flex-shrink:0}
 #creatorWatermark:hover{transform:translateY(-2px);border-color:#c8a65d99;background:#c8a65d18}
 #creatorWatermark .creator-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1px solid #c8a65d99;color:var(--gold,#c8a65d);font:900 9px/1 Manrope,Arial,sans-serif;letter-spacing:-.06em;box-shadow:0 0 16px #c8a65d22}
@@ -2615,8 +2632,21 @@ main.in>section>h2:after{background:linear-gradient(90deg,#c8a65d55,var(--line) 
   </ul>
 </section>
 </main>
-<footer id="siteFooter" data-i18n="footerText">5th District Student Union, Fifth District Schools. Leadership, creativity, impact.<div id="siteSocialLinks" class="site-social-links"></div>
-  <div class="footer-signature" aria-hidden="true"><span class="footer-seal">𓋹</span><span class="footer-rule"></span><span class="footer-caption">LEAD WITH PURPOSE · LEAVE A LEGACY</span><span class="footer-seal">𓂀</span></div>
+<footer id="siteFooter">
+  <div class="footer-identity">
+    <span class="footer-kicker">𓂀 &nbsp; FIFTH DISTRICT · STUDENT UNION &nbsp; 𓂀</span>
+    <p class="footer-description" data-i18n="footerText">5th District Student Union, Fifth District Schools. Leadership, creativity, impact.</p>
+  </div>
+  <div class="footer-social-wrap">
+    <span class="footer-social-label">FOLLOW OUR JOURNEY</span>
+    <div id="siteSocialLinks" class="site-social-links"></div>
+  </div>
+  <div class="footer-signature" aria-hidden="true"><span class="footer-seal">𓋹</span><span class="footer-rule"></span><span class="footer-caption">LEAD WITH PURPOSE · LEAVE A LEGACY</span><span class="footer-rule"></span><span class="footer-seal">𓂀</span></div>
+  <div class="footer-bottom">
+    <span>© <span id="footerYear">2026</span> · FIFTH DISTRICT STUDENT UNION</span>
+    <a href="#home" class="footer-home-link"><span>BACK TO TOP</span><span aria-hidden="true">↑</span></a>
+    <span class="footer-credit">CRAFTED WITH PURPOSE</span>
+  </div>
 </footer>
 
 <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
@@ -2944,11 +2974,12 @@ let unsubscribeBoard = onSnapshot(doc(db, 'siteContent', 'executiveBoard'), snap
 }, err => console.warn('Could not load Executive Board:', err));
 let unsubscribeWebsiteSettings = onSnapshot(doc(db, 'siteContent', 'websiteSettings'), snap => {
  const settings=snap.exists()?snap.data():{};
+ const footerYear=document.getElementById('footerYear');if(footerYear)footerYear.textContent=String(new Date().getFullYear());
  const brand=String(settings.brandName||'5th District Student Union').slice(0,90);
  document.querySelectorAll('[data-i18n="brand"]').forEach(el=>{el.textContent=brand});
  const asideBrand=document.getElementById('asideBrand');if(asideBrand)asideBrand.textContent=brand;
  const footer=document.getElementById('siteFooter');
- if(footer){footer.firstChild.textContent=String(settings.footerText||'5th District Student Union, Fifth District Schools. Leadership, creativity, impact.').slice(0,240);const links=document.getElementById('siteSocialLinks');if(links){links.replaceChildren();[['Facebook',settings.facebookUrl],['Instagram',settings.instagramUrl]].forEach(([label,value])=>{try{const url=new URL(String(value||''));if(url.protocol==='https:'){const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.appendChild(a)}}catch{}})}}
+ if(footer){const footerDescription=footer.querySelector('.footer-description');if(footerDescription)footerDescription.textContent=String(settings.footerText||'5th District Student Union, Fifth District Schools. Leadership, creativity, impact.').slice(0,240);const links=document.getElementById('siteSocialLinks');if(links){links.replaceChildren();[['Facebook',settings.facebookUrl],['Instagram',settings.instagramUrl]].forEach(([label,value])=>{try{const url=new URL(String(value||''));if(url.protocol==='https:'){const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.appendChild(a)}}catch{}})}}
  const banner=document.getElementById('siteAnnouncement');const message=String(settings.announcementText||'').trim().slice(0,220);if(banner){banner.textContent=message;banner.hidden=!(settings.announcementEnabled&&message)}
 },err=>console.warn('Could not load Website Settings:',err));
 
